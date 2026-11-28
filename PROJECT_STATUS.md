@@ -2,7 +2,7 @@
 
 ## Current state
 - Phase 1 core infrastructure operational on Windows, CPython 3.13.17 x64, C:\GoldEdge. Original Git history restored, private GitHub repository synchronized, ChatGPT read/write access verified. PR #1 merged; first Windows/Linux CI run passed.
-- Local test suite: 30/30 passed in 0.249 s (user-reported after tick pilot integration). Earlier synthetic smoke attempt 0ebb3691-bc74-4085-b944-77f728297a03 completed; 1,000 invented paths, not trading evidence.
+- Local test suite: 35/35 passed in 0.206 s (user-reported after MARKET-003 integration). Earlier synthetic smoke attempt 0ebb3691-bc74-4085-b944-77f728297a03 completed; 1,000 invented paths, not trading evidence.
 - FTMO-Demo USD 100,000 demo, leverage 1:100. MT5 build 6361, API 5.0.6231, NumPy 2.5.5. Both automated trading protections verified by user. Read-only broker contract scanner successfully executed.
 - Snapshot observed 2026-11-28 21:58:54 UTC, stored locally under local/broker/. User-reported observations:
 
@@ -20,8 +20,8 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 ## Tick pilot
 - BROKER-PILOT-001: fixed 2027-01-04 15:00–16:00 UTC, manual capture after 16:05 UTC. Engineering only, no price analysis. Preserve original holdout. Windows preflight passed: FTMO-Demo build 6361, all four symbols available, market_data_requested=false. See docs/BROKER_TICK_PILOT.md. Real pilot remains pending.
 
-## Expanded discovery (proposed in PR)
-- MARKET-003: 28 fixed dates, four UTC hours, four instruments (448 instrument-hours). Two historical regimes. New coverage-only gate; previous inconclusive study unchanged. Offline canonical CSV importer, source provenance and SHA-256 manifests implemented; no new observations acquired. See docs/EXPANDED_DISCOVERY.md.
+## Expanded discovery
+- MARKET-003: 28 fixed dates, four UTC hours, four instruments (448 instrument-hours). Two historical regimes. New coverage-only gate; previous inconclusive study unchanged. Offline canonical CSV importer, source provenance and SHA-256 manifests implemented; calendar-only preflight passed (28 dates, 448 instrument-hours, market_data_read=false). No new observations acquired. See docs/EXPANDED_DISCOVERY.md.
 - Source licensing is an explicit blocker: Dukascopy general terms restrict storage and uses; dataset-specific authorization and alternative feed suitability not yet confirmed. No scaled downloads until resolved.
 - Expanding, three-year and one-year training windows proposed for inner development comparison; outer/lockbox unchanged. Freeze selection rule and trial family before any strategy runs.
 
@@ -40,3 +40,6 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 - CI runs synthetic/unit tests only, not market downloads, smoke runs against the committed registry, or holdout access.
 - Medium for routine setup and coding; High for preregistration, statistical design and final validation. Remind user before switching.
 - Update this status after milestones, distinguish verified results from pending work, and retain negative findings.
+
+## Source review — 2026-11-28
+- Dukascopy official historical export explicitly describes free tick CSVs for backtesting (https://www.dukascopy.com/swiss/english/marketwatch/historical/); general terms limit downloads to personal noncommercial use (https://www.dukascopy.com/swiss/english/legal-pages/terms-of-use/). Seek written clarification for local archival, automated acquisition and eventual personal FTMO use. HistData lists all four candidate categories and bid/ask Generic ASCII ticks (https://www.histdata.com/f-a-q/); exact venue, coverage and rights need qualification. TrueFX explicitly supports internal historical FX use (https://www.truefx.com/truefx-terms-and-conditions/) but is not a complete four-market replacement. No new price data acquired.

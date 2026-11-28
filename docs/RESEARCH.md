@@ -10,10 +10,10 @@ All intervals use UTC and exclude their ending boundary. Coverage is a hypothesi
 
 | Partition | Calendar period | Permitted use |
 |---|---|---|
-| Discovery | 2018–2020 | QA, economic mechanism, descriptive exploration, fit and candidate construction |
-| Walk-forward | 2021, 2022, 2023, 2024 | Four chronological annual tests. Train from Jan 2018 to the start of each year. Freeze the recipe before the first annual result |
-| Final lockbox | Jan–Dec 2025 | One evaluation of one frozen research pipeline, with a dated decision recorded beforehand |
-| Reserve | Jan 2026 onward | Untouched by v1. Distinguish historical reserve from truly prospective data observed after strategy freeze |
+| Discovery | 2015–2021 | QA, economic mechanism, descriptive exploration, fit and candidate construction |
+| Walk-forward | Jan–Jun and Jul–Dec of 2022 and 2023 | Four chronological half-year tests. Train from Jan 2015 to the start of each test. Freeze the recipe before the first result |
+| Final lockbox | Jan 2024–Dec 2026 | One evaluation of one frozen research pipeline, with a dated decision recorded beforehand |
+| Reserve | Jan 2027 onward | Untouched by v1. Distinguish historical reserve from truly prospective data observed after strategy freeze |
 
 Each fold may refit using earlier data by the frozen rule. Choose parameters using time-ordered inner splits *within training*. Changing a rule after viewing outer outcomes consumes those years for that idea. Label that change exploratory and find fresh confirmation. If coverage fails, document the defect and freeze a new design before viewing performance. Separate the final holdout physically and restrict the strategy loader to explicit manifests. Phase 1's pilot CLI only opens the preregistered discovery day. There is no general-purpose historical strategy loader in this release.
 
@@ -32,7 +32,7 @@ Primary endpoint for the first directional study is mean net daily USD P&L above
 
 For the predeclared family test one-sided hypotheses and use Holm adjustment at familywise 5%. Generate null p-values from a centered, block-resampled series at the specified null mean. Use enough replicates to resolve the familywise threshold. Report a matching lower confidence bound, trial count and choices. For one finalist, require a positive lower bound above the economic hurdle, positive absolute net walk-forward P&L, and positive net expectancy under the preregistered cost stress. Fail or label inconclusive when the evidence fails these criteria or when too few independent blocks support inference. Do not stop early on significance. Log methodological details and rejection rationale. The statistical tests and strategy runner are future deliverables.
 
-Before opening the 2025 lockbox, freeze and hash code, data manifests, fitted/refit recipe, risk sizing, thresholds, exact score and decision. Use it once. A disappointing result stays in the registry. No tweaking against this year. Passing earns an independent forward demo test under observed FTMO costs and account rules. Specify sample size, duration, acceptable breach upper bound, and stopping logic in advance based on the target use. Follow-up validation must cover adverse conditions. No capital, paid challenge or orders are part of Phase 1.
+After the full 2026 calendar year closes and before opening the 2024–2026 lockbox, freeze and hash code, data manifests, fitted/refit recipe, risk sizing, thresholds, exact score and decision. Use it once. A disappointing result stays in the registry. No tweaking against this year. Passing earns an independent forward demo test under observed FTMO costs and account rules. Specify sample size, duration, acceptable breach upper bound, and stopping logic in advance based on the target use. Follow-up validation must cover adverse conditions. No capital, paid challenge or orders are part of Phase 1.
 
 ## Path risk and Monte Carlo
 

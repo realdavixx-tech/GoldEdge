@@ -57,7 +57,7 @@ class Quotes(unittest.TestCase):
 class Causality(unittest.TestCase):
     def test_walk_forward(self):
         periods = list(folds())
-        self.assertEqual([b.year for a,b,c in periods], [2021,2022,2023,2024])
+        self.assertEqual([(b.year,b.month) for a,b,c in periods], [(2022,1),(2022,7),(2023,1),(2023,7)])
         self.assertEqual(periods[-1][-1], HOLDOUT_START)
         for prev, later in zip(periods, periods[1:]):
             self.assertEqual(prev[-1], later[1])

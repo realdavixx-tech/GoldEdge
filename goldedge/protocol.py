@@ -11,16 +11,18 @@ def utc_year(year):
     return datetime(year, 1, 1, tzinfo=UTC)
 
 
-DISCOVERY_START = utc_year(2018)
-DISCOVERY_END = utc_year(2021)
-HOLDOUT_START = utc_year(2025)
-HOLDOUT_END = utc_year(2026)
+DISCOVERY_START = utc_year(2015)
+DISCOVERY_END = utc_year(2022)
+HOLDOUT_START = utc_year(2024)
+HOLDOUT_END = utc_year(2027)
 
 
 def folds():
-    """Expanding calendar-year folds. All boundaries UTC and right-open."""
+    """Expanding half-year folds. All boundaries UTC and right-open."""
     for year in range(DISCOVERY_END.year, HOLDOUT_START.year):
-        yield DISCOVERY_START, utc_year(year), utc_year(year + 1)
+        midyear = datetime(year, 7, 1, tzinfo=UTC)
+        yield DISCOVERY_START, utc_year(year), midyear
+        yield DISCOVERY_START, midyear, utc_year(year + 1)
 
 
 def aware(stamp):

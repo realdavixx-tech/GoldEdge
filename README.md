@@ -27,7 +27,7 @@ python3.13 -m venv --without-pip .venv
 |---|---|
 | docs/RESEARCH.md | Precommitted partitions, hypothesis design, inference, promotion and retirement |
 | docs/DATA_AND_EXECUTION.md | First real-data task, quote contract, FTMO profile and calibration |
-| docs/STATUS.md | Decisions, verified results, limitations and next milestone |
+| PROJECT_MASTER.md and RESEARCH_JOURNAL.md | Decisions, verified results, limitations and next milestone |
 | experiments/registry.sqlite3 | Portable project history. Includes plans, technical failures and results |
 | experiments/*.json | Engineering and pilot registrations plus a template for a new hypothesis |
 | goldedge/ | CSV audit, execution arithmetic, chronological splits, risk simulation, journal and CLI |

@@ -35,7 +35,7 @@ public class GoldEdgeBulkCollector implements IStrategy {
     }
 
     public void onStart(IContext c) throws JFException {
-        int requests = 0, saved = 0, skipped = 0;
+        int requests = 0, saved = 0, skipped = 0, empty = 0, consecutiveEmpty = 0;
         Path log = ROOT.resolve("attempt-"+UUID.randomUUID()+".csv");
         try {
             if (maxRequests < 1 || maxRequests > 448) throw new IOException("Invalid request limit");
@@ -65,7 +65,9 @@ public class GoldEdgeBulkCollector implements IStrategy {
                     }
                     Path file = ROOT.resolve(key+".csv");
                     Path hash = ROOT.resolve(key+".sha256");
+                    Path missing = ROOT.resolve(key+".empty");
                     if (Files.exists(file) || Files.exists(hash)) {
+                        if (Files.exists(missing)) throw new IOException("Conflicting empty marker: "+key);
                         if (!Files.exists(file) || !Files.exists(hash) ||
                             !digest(file).equals(new String(Files.readAllBytes(hash),java.nio.charset.StandardCharsets.US_ASCII).trim()))
                             throw new IOException("Incomplete or changed archive: "+key);
@@ -73,14 +75,28 @@ public class GoldEdgeBulkCollector implements IStrategy {
                         record(log,key,"verified_cache");
                         continue;
                     }
+                    if (Files.exists(missing)) {
+                        record(log,key,"previous_empty_unverified");
+                        empty++;
+                        continue;
+                    }
                     record(log,key,"requested");
                     requests++;
                     long start = day.atTime(hour,0).toInstant(ZoneOffset.UTC).toEpochMilli();
                     List<ITick> ticks = c.getHistory().getTicks(instruments[i],start,start+3599999);
                     if (ticks.isEmpty()) {
-                        record(log,key,"empty_stop");
-                        throw new IOException("Empty response: "+key+"; investigate before resuming");
+                        record(log,key,"empty_unverified");
+                        empty++;
+                        consecutiveEmpty++;
+                        c.getConsole().getOut().println("GoldEdge missing (unverified): "+key);
+                        if (consecutiveEmpty >= 3)
+                            throw new IOException("Three consecutive empty responses; investigate provider connectivity before resuming");
+                        Files.createDirectories(missing.getParent());
+                        Files.write(missing,(Instant.now()+" empty response; cause unknown\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);
+                        Thread.sleep(2000);
+                        continue;
                     }
+                    consecutiveEmpty = 0;
                     long previous = -1;
                     for (ITick t:ticks) {
                         if (t.getTime()<start || t.getTime()>=start+3600000 || t.getTime()<previous ||
@@ -104,7 +120,7 @@ public class GoldEdgeBulkCollector implements IStrategy {
                     Thread.sleep(2000);
                 }
             }
-            c.getConsole().getOut().println("GoldEdge batch complete: requests="+requests+" saved="+saved+" cache="+skipped);
+            c.getConsole().getOut().println("GoldEdge batch complete: requests="+requests+" saved="+saved+" cache="+skipped+" empty_unverified="+empty);
         } catch (Exception e) {
             c.getConsole().getErr().println("GoldEdge STOP: "+e.getClass().getSimpleName()+": "+e.getMessage());
         } finally {

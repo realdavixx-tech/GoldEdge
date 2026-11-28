@@ -1,0 +1,37 @@
+{
+  "id": "ENG-002",
+  "kind": "engineering",
+  "question": "Does fixed-exposure day-block sampling detect intraday breaches reproducibly?",
+  "inputs": "Five invented flat-at-midnight trading days including an intraday daily-limit violation.",
+  "method": "Sample contiguous blocks of two days; check daily and total equity floors before updating the close.",
+  "decision_rule": "A fixed seed repeats counts. At least one path breaches. Output has no market interpretation.",
+  "close_trough_cents": [
+    [
+      10000,
+      -5000
+    ],
+    [
+      -8000,
+      -11000
+    ],
+    [
+      2000,
+      -540000
+    ],
+    [
+      13000,
+      -100
+    ],
+    [
+      -7000,
+      -12000
+    ]
+  ],
+  "simulation": {
+    "initial": 10000000,
+    "horizon": 4,
+    "block": 2,
+    "paths": 1000,
+    "seed": 271828
+  }
+}

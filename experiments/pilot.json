@@ -1,0 +1,9 @@
+{
+  "id": "DATA-001",
+  "kind": "data quality",
+  "day": "2019-06-04",
+  "question": "Can one ordinary historical Tuesday be imported as correctly ordered two-sided spot-gold quotes?",
+  "inputs": "Dukascopy XAU/USD one UTC day. Source and symbol confirmed in export UI. Keep original bytes.",
+  "method": "Hash bytes, check required header, source order, finite positive bid/ask, locked quotes and gaps. No return or trading signal.",
+  "decision_rule": "Reject schema, day, chronology or crossed-price failures. A clean parse goes to manual calendar, unit and coverage review. A day is insufficient for model calibration."
+}

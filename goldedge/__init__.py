@@ -1,0 +1,1 @@
+"""GoldEdge offline research infrastructure."""

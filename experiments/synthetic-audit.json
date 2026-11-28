@@ -1,0 +1,9 @@
+{
+  "id": "ENG-001",
+  "kind": "engineering",
+  "day": "2019-06-04",
+  "question": "Does CSV QA preserve valid ties and reject a crossed quote?",
+  "inputs": "fixtures/synthetic.csv and fixtures/crossed.csv, invented prices",
+  "method": "Run both through the same archive and validation pipeline. Technical errors persist.",
+  "decision_rule": "Good fixture has four rows, one tied pair and one long gap. Crossed fixture must fail."
+}

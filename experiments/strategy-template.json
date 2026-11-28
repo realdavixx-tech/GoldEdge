@@ -1,0 +1,11 @@
+{
+  "id": "REPLACE-WITH-UNIQUE-ID",
+  "kind": "strategy hypothesis",
+  "question": "Specify mechanism, direction and falsifiable prediction.",
+  "inputs": "Specify feed, immutable hashes, partitions, instrument, tradable sessions and calendar vintage.",
+  "method": "Specify features and availability times, holding horizon, decision and fill clock, risk sizing, baseline, cost model and code/config hashes.",
+  "decision_rule": "Specify economic effect size, confidence bound, multiple-test correction and risk rejection criteria before outcomes.",
+  "family": "Name family and all parameter trials, including informal exploration.",
+  "metrics": "Primary metric, sampling unit, block length and sensitivity, seed, planned decision date.",
+  "parent": "Record parent ID and change if this is a revision."
+}

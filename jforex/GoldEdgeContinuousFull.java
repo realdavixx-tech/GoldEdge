@@ -88,13 +88,8 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         empty++;
                         consecutiveEmpty++;
                         c.getConsole().getOut().println("GoldEdge missing (unverified): "+key);
-                        // Only isolated fixed-date major holidays may continue without review.
-                        boolean holidayCandidate = (day.getMonthValue()==1 && day.getDayOfMonth()==1) || (day.getMonthValue()==12 && day.getDayOfMonth()==25);
-                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY && !holidayCandidate)
+                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY)
                             throw new IOException("Empty weekday: "+key+"; investigate before resuming");
-                        // Keep weekday review requirement unchanged: do not auto-classify holiday empties.
-                        if (holidayCandidate && day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY)
-                            throw new IOException("Possible holiday empty: "+key+"; review before resuming");
                         if (consecutiveEmpty>=3) throw new IOException("Three consecutive empty days");
                         Files.createDirectories(missing.getParent());
                         Files.write(missing,(Instant.now()+" empty weekend response; cause unverified\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);

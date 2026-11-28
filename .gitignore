@@ -2,3 +2,31 @@
 __pycache__/
 *.pyc
 local/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local research data
+local/
+data/raw/
+data/cache/
+*.parquet
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+
+# Distribution files
+*.bundle
+MANIFEST.sha256
+
+# SQLite temporary files
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal

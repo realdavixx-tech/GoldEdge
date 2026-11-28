@@ -1,0 +1,60 @@
+{
+  "id": "MARKET-003",
+  "kind": "development-only descriptive data qualification",
+  "parent": "MARKET-001",
+  "universe": [
+    "XAUUSD",
+    "EURUSD",
+    "US500",
+    "US100"
+  ],
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "months": [
+    2,
+    5,
+    8,
+    11
+  ],
+  "weekday": "Tuesday",
+  "occurrence": 2,
+  "hours_utc": [
+    2,
+    8,
+    15,
+    19
+  ],
+  "regimes": {
+    "pre_pandemic": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "pandemic_recovery": [
+      2020,
+      2021
+    ]
+  },
+  "clock": {
+    "latency_ms": 250,
+    "max_wait_ms": 5000,
+    "max_age_ms": 10000
+  },
+  "qa": {
+    "minimum_fresh_minutes": 54,
+    "minimum_returns": 40,
+    "minimum_roundtrips": 35,
+    "minimum_common_date_fraction": 0.6
+  },
+  "decision_rule": "For each fixed UTC hour and regime, require at least 60% of planned dates with all four instrument-hours passing the unchanged MARKET-001 per-hour gate. This is descriptive data qualification only. No market selection, strategy inference, cost ranking, or threshold changes after inspection. Missing/failed dates retained, no replacements.",
+  "source_policy": "Offline imports only from a documented authorized source. Do not combine source identities without a separately registered proxy study. No 2022+ acquisition or access."
+}

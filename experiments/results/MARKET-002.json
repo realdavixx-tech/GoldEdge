@@ -1,0 +1,109 @@
+{
+  "attempt_id": "8c34415d-c2ef-464c-a728-d60b0214f01f",
+  "code_sha256": "6f81f2ac145b60d6b85fc08951319157233081cfcfe5d86926051b2969f421ee",
+  "comparisons": {
+    "EURUSD minus US100": {
+      "complete_blocks": 1,
+      "median_paired_difference": 0.012789079567826947,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    },
+    "EURUSD minus US500": {
+      "complete_blocks": 1,
+      "median_paired_difference": -0.054635040561740636,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    },
+    "US500 minus US100": {
+      "complete_blocks": 1,
+      "median_paired_difference": 0.059825350020460535,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 1
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    },
+    "XAUUSD minus EURUSD": {
+      "complete_blocks": 1,
+      "median_paired_difference": 0.21928665895878563,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 1
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    },
+    "XAUUSD minus US100": {
+      "complete_blocks": 1,
+      "median_paired_difference": 0.2807037887917082,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 1
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    },
+    "XAUUSD minus US500": {
+      "complete_blocks": 1,
+      "median_paired_difference": 0.22087843877124763,
+      "paired_dates": 6,
+      "primary": {
+        "nonzero_blocks": 1,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 1
+      },
+      "year_sensitivity": {
+        "nonzero_blocks": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "positive_blocks": 0
+      }
+    }
+  },
+  "run_status": "inconclusive"
+}

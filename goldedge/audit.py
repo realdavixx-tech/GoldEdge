@@ -50,7 +50,7 @@ def timestamp(value, canonical):
     return datetime.strptime(value, "%d.%m.%Y %H:%M:%S.%f").replace(tzinfo=UTC)
 
 
-def inspect(path, expected_day):
+def inspect(path, expected_day, instrument=None):
     """Report pilot quality only. Reject non-discovery dates before reporting prices."""
     if not DISCOVERY_START.date() <= expected_day < DISCOVERY_END.date():
         raise ValueError("pilot must be in the discovery partition")
@@ -74,7 +74,7 @@ def inspect(path, expected_day):
                 stamp = timestamp(row[keys[0]], canonical)
                 if stamp.date() != expected_day:
                     raise ValueError("row outside declared UTC pilot day")
-                quote = Quote(stamp, Decimal(row[keys[1]]), Decimal(row[keys[2]]))
+                quote = Quote(stamp, Decimal(row[keys[1]]), Decimal(row[keys[2]]), instrument)
                 spread = quote.ask - quote.bid
                 if previous:
                     gap = (quote.time - previous.time).total_seconds()
@@ -98,5 +98,5 @@ def inspect(path, expected_day):
     return {"rows": count, "first_utc": first.isoformat(), "last_utc": previous.time.isoformat(),
             "same_timestamp_pairs": ties, "identical_consecutive_quotes": duplicates,
             "locked_quotes": locked, "gaps_over_60s": long_gaps, "max_gap_seconds": max_gap,
-            "mean_spread_usd_per_oz_quote_weighted": str(total / count),
-            "max_spread_usd_per_oz": str(max_spread), "coverage_status": "requires calendar review"}
+            "mean_spread_price_units_quote_weighted": str(total / count),
+            "max_spread_price_units": str(max_spread), "coverage_status": "requires calendar review"}

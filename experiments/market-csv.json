@@ -1,0 +1,7 @@
+{
+ "id":"MARKET-QA-001","kind":"four-market CSV adapter","day":"2019-06-04",
+ "question":"Can original UTC pilot-day CSVs pass schema, order and price checks for each declared instrument?",
+ "inputs":"One original Dukascopy tick CSV and an explicit instrument ID from the registry.",
+ "method":"Archive and validate the supplied UTC day; measure spread in native price units. The source label and instrument declaration require confirmation against the export UI.",
+ "decision_rule":"Record technical errors; a passing parse still requires instrument, unit and calendar validation."
+}

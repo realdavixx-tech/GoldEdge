@@ -12,6 +12,7 @@ class Quote:
     time: datetime
     bid: Decimal
     ask: Decimal
+    instrument: str | None = None
 
     def __post_init__(self):
         aware(self.time)
@@ -23,7 +24,7 @@ def next_fill(quotes, decision, latency, side, slippage, max_wait):
     """Input quotes in verified source order. Staleness bound includes latency."""
     aware(decision)
     if side not in ('buy', 'sell') or not slippage.is_finite() or slippage < 0:
-        raise ValueError("invalid side or adverse slippage in USD/oz")
+        raise ValueError("invalid side or adverse slippage in quote-price units")
     if latency < timedelta(0) or max_wait < latency:
         raise ValueError("invalid latency or maximum wait")
     for quote in quotes:
@@ -38,7 +39,7 @@ def next_fill(quotes, decision, latency, side, slippage, max_wait):
 
 
 def pnl_usd(direction, entry, exit_price, ounces, fees, signed_carry):
-    """Fees are total round-trip USD. Carry is signed USD. Spread is already in fills."""
+    """Legacy unit-exposure helper. Multi-instrument callers use Contract and Position."""
     if direction not in ('long', 'short'):
         raise ValueError("invalid position direction")
     if not all(x.is_finite() for x in (entry, exit_price, ounces, fees, signed_carry)):

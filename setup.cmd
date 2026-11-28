@@ -14,4 +14,4 @@ if errorlevel 1 exit /b 1
 if errorlevel 1 exit /b 1
 ".venv\Scripts\python.exe" -m goldedge smoke
 if errorlevel 1 exit /b 1
-echo GoldEdge Phase 1 ready.
+echo GoldEdge research workspace ready.

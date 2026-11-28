@@ -7,6 +7,8 @@ import sys
 
 from . import ledger
 from .audit import archive, inspect
+from .instruments import MARKETS
+from .screen import run_screen
 from .protocol import folds
 from .risk import Day, breach_simulation
 
@@ -26,25 +28,27 @@ def tracked(plan, inputs, work):
     attempt = ledger.start(plan["id"], inputs)
     evidence = {}
     try:
-        work(evidence)
+        status = work(evidence) or "completed"
     except Exception as exc:
         ledger.finish(attempt, "error", {**evidence, "error": str(exc)})
         raise
-    ledger.finish(attempt, "completed", evidence)
-    show({"attempt": attempt, **evidence})
+    ledger.finish(attempt, status, evidence)
+    show({"attempt": attempt, "status":status, **{k:v for k,v in evidence.items() if k != "hours"}})
 
 
 def audit(args):
-    plan_name = "pilot" if args.source == "dukascopy" else "synthetic-audit"
+    if args.source == "dukascopy" and args.instrument is None:
+        raise ValueError("supply --instrument for a historical CSV")
+    plan_name = "market-csv" if args.source == "dukascopy" else "synthetic-audit"
     plan = read_json(ROOT / "experiments" / (plan_name + ".json"))
     if args.day.isoformat() != plan["day"]:
         raise ValueError("day differs from preregistered engineering pilot")
     def work(evidence):
         key, copy = archive(args.csv, ROOT / "local" / "raw")
         evidence.update({"sha256": key, "bytes": copy.stat().st_size})
-        evidence["quality"] = inspect(copy, args.day)
+        evidence["quality"] = inspect(copy, args.day, args.instrument)
     tracked(plan, {"filename": args.csv.name, "declared_source": args.source,
-                   "symbol": "XAUUSD", "utc_day": str(args.day)}, work)
+                   "symbol": args.instrument or "synthetic fixture", "utc_day": str(args.day)}, work)
 
 
 def smoke():
@@ -61,6 +65,12 @@ def main():
     cmd.add_parser("smoke")
     cmd.add_parser("folds")
     cmd.add_parser("history")
+    cmd.add_parser("markets")
+    pairs = cmd.add_parser("paired-costs")
+    pairs.add_argument("--attempt", help="MARKET-001 attempt UUID; defaults to the released snapshot")
+    screen = cmd.add_parser("screen")
+    screen.add_argument("study", choices=("pilot","sample"))
+    screen.add_argument("--download", action="store_true", help="fetch missing discovery hours from Dukascopy")
     add = cmd.add_parser("register")
     add.add_argument("plan", type=Path)
     begin = cmd.add_parser("start")
@@ -73,10 +83,39 @@ def main():
     check = cmd.add_parser("audit")
     check.add_argument("csv", type=Path)
     check.add_argument("--source", required=True, choices=("dukascopy", "synthetic"))
+    check.add_argument("--instrument", choices=tuple(MARKETS))
     check.add_argument("--day", type=date.fromisoformat, default=date(2019, 6, 4))
     args = parser.parse_args()
     if args.action == "audit":
         audit(args)
+    elif args.action == "paired-costs":
+        from .inference import paired_costs
+        from .screen import schedule
+        from hashlib import sha256
+        plan = read_json(ROOT/"experiments"/"paired-cost.json")
+        source = ROOT/"experiments"/"results"/"MARKET-001.json"
+        design = read_json(ROOT/"experiments"/"market-screen.json")
+        days = [str(day) for day, _ in schedule(design)]
+        if args.attempt:
+            runs = [r for r in ledger.history() if r["attempt"] == args.attempt and r["plan"] == design["id"]]
+            if len(runs) != 1 or runs[0]["status"] not in ("completed","inconclusive"):
+                raise ValueError("expected a completed or inconclusive MARKET-001 attempt")
+            data = runs[0]["evidence"]
+            meta = {"source_attempt":args.attempt}
+        else:
+            data = read_json(source)
+            meta = {"screen_sha256":sha256(source.read_bytes()).hexdigest()}
+        def work(evidence):
+            evidence["comparisons"] = paired_costs(data, days, design["universe"])
+            return "completed" if all(r["complete_blocks"] >= 6 for r in evidence["comparisons"].values()) else "inconclusive"
+        tracked(plan, meta, work)
+    elif args.action == "markets":
+        show(MARKETS)
+    elif args.action == "screen":
+        plan_name = "market-pilot" if args.study == "pilot" else "market-screen"
+        plan = read_json(ROOT/"experiments"/(plan_name+".json"))
+        tracked(plan, {"source":"Dukascopy", "universe":plan["universe"]},
+                lambda evidence: run_screen(plan, ROOT/"local"/"ticks", args.download, evidence))
     elif args.action == "smoke":
         smoke()
     elif args.action == "folds":

@@ -1,0 +1,6 @@
+{
+  "XAUUSD": {"asset":"metal","research_symbol":"XAU/USD","feed":"XAUUSD","price_divisor":1000,"price_unit":"USD per troy ounce","profit_currency":"USD","ftmo_symbol":"XAUUSD"},
+  "EURUSD": {"asset":"FX","research_symbol":"EUR/USD","feed":"EURUSD","price_divisor":100000,"price_unit":"USD per EUR","profit_currency":"USD","ftmo_symbol":"EURUSD"},
+  "US500": {"asset":"index CFD","research_symbol":"USA500.IDX/USD","feed":"USA500IDXUSD","price_divisor":1000,"price_unit":"index points","profit_currency":"USD","ftmo_symbol":"US500.cash"},
+  "US100": {"asset":"index CFD","research_symbol":"USATECH.IDX/USD","feed":"USATECHIDXUSD","price_divisor":1000,"price_unit":"index points","profit_currency":"USD","ftmo_symbol":"US100.cash"}
+}

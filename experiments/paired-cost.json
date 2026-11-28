@@ -1,0 +1,7 @@
+{
+ "id":"MARKET-002","parent":"MARKET-001","kind":"paired cost inference",
+ "question":"Within this prespecified common session, does the normalized modeled execution drag systematically differ across paired markets?",
+ "inputs":"MARKET-001 daily base_fraction for all four instruments, eligible matched dates only. No strategy P&L.",
+ "method":"Keep the original calendar, pair adjacent scheduled quarterly observations into ten nonoverlapping two-date blocks. Exclude a whole block if either date lacks any market. For all six pairs compute median date-level difference and exact two-sided binomial sign tests of within-block mean differences, omit exact zero blocks. Holm-adjust all six p-values. Sensitivity repeats by complete calendar year. At least six complete primary blocks required; sensitivity is descriptive at five or fewer. Shared dates preserve cross-asset dependence; test assumes independent fair block signs under each null.",
+ "decision_rule":"Report effect sizes, signs, usable blocks, raw and adjusted p-values. Sampled-session cost claim only at Holm 0.05. Treat a claim as fragile if year-block evidence is weak. Fixed intraday slice, possible cross-block dependence, uncalibrated fees or lack of strategy evidence preclude market selection."
+}

@@ -1,8 +1,8 @@
-# GoldEdge research protocol v1 | frozen 2026-11-28
+# GoldEdge research protocol v2 | frozen 2026-11-28
 
 ## What constitutes an edge?
 
-A candidate needs a positive expected net payoff at a specified size and clock, sufficient independent observations, and a survivable equity path under the chosen account rules. A rising gold price can make a long-only backtest look skilled. Compare with a long-exposure benchmark matched by session, holding time and risk, plus a flat benchmark. For direction signals also shuffle directions within comparable sessions or use a prespecified placebo. Apply the same quote-side costs to active benchmarks.
+A candidate needs a positive expected net payoff at a specified size and clock, sufficient independent observations, and a survivable equity path under the chosen account rules. A rising underlying price can make a long-only backtest look skilled. Compare with a long-exposure benchmark matched by session, holding time and risk, plus a flat benchmark. For direction signals also shuffle directions within comparable sessions or use a prespecified placebo. Apply the same quote-side costs to active benchmarks.
 
 ## Data partitions fixed before inspecting market outcomes
 
@@ -13,15 +13,15 @@ All intervals use UTC and exclude their ending boundary. Coverage is a hypothesi
 | Discovery | 2015–2021 | QA, economic mechanism, descriptive exploration, fit and candidate construction |
 | Walk-forward | Jan–Jun and Jul–Dec of 2022 and 2023 | Four chronological half-year tests. Train from Jan 2015 to the start of each test. Freeze the recipe before the first result |
 | Final lockbox | Jan 2024–Dec 2026 | One evaluation of one frozen research pipeline, with a dated decision recorded beforehand |
-| Reserve | Jan 2027 onward | Untouched by v1. Distinguish historical reserve from truly prospective data observed after strategy freeze |
+| Reserve | Jan 2027 onward | Reserved for future research. Distinguish historical reserve from truly prospective data observed after strategy freeze |
 
-Each fold may refit using earlier data by the frozen rule. Choose parameters using time-ordered inner splits *within training*. Changing a rule after viewing outer outcomes consumes those years for that idea. Label that change exploratory and find fresh confirmation. If coverage fails, document the defect and freeze a new design before viewing performance. Separate the final holdout physically and restrict the strategy loader to explicit manifests. Phase 1's pilot CLI only opens the preregistered discovery day. There is no general-purpose historical strategy loader in this release.
+Each fold may refit using earlier data by the frozen rule. Choose parameters using time-ordered inner splits *within training*. Changing a rule after viewing outer outcomes consumes those years for that idea. Label that change exploratory and find fresh confirmation. If coverage fails, document the defect and freeze a new design before viewing performance. Separate the final holdout physically and restrict the strategy loader to explicit manifests. Phase 0 research loaders restrict all pilot and sample dates to the discovery partition. There is no general-purpose historical strategy loader in this release.
 
 ## From observation to a falsifiable experiment
 
 1. On discovery data only, characterize spread, update cadence, missingness, volatility, and sessions. Record each exploratory cut and every signal family inspected. Quote update frequency measures activity on one feed.
-2. Identify one observed regularity and a credible reason a trader could earn compensation after paying the spread. Write the predicted direction, expiry horizon and a condition that would disprove it. For example, a narrower spread in a session predicts lower entry costs; it does not, by itself, predict which way gold will go.
-3. Freeze features, label end times, entries/exits, order sizes, planned variants, abstention conditions, null, primary statistic, block lengths, cost stresses and decision thresholds. Count discarded notebooks and manual variants in the search budget. In the first confirmatory family allow one primary specification and at most two prespecified variants. A wider search requires a newly logged family.
+2. Identify one observed regularity and a credible reason a trader could earn compensation after paying the spread. Write the predicted direction, expiry horizon and a condition that would disprove it. For example, a narrower spread in a session predicts lower entry costs; it does not, by itself, predict which way the market will move.
+3. Freeze features, label end times, entries/exits, order sizes, planned variants, abstention conditions, null, primary statistic, block lengths, cost stresses and decision thresholds. Count discarded notebooks and manual variants in the search budget. Record every market, signal and parameter trial in the confirmatory family. The initial cost comparison has six pairs. For the first edge study freeze one primary strategy specification and at most two prespecified parameter variants across the eligible instrument universe. A wider search requires a newly logged family.
 4. Freeze the assessment before joining outcomes. Use past-only rolling features and as-of joins on actual publication times. A bar [t,t+Δ) becomes available at t+Δ plus measured processing delay. Fit scaling, percentiles, imputation and model selection on training data. Record signal time, earliest usable time, order time and fill time. No backward fills, revised releases, full-sample z-scores or same-bar close fills.
 5. Purge training samples whose labels or positions reach the test start. Add the prespecified embargo for uncertainty in observation/label times. Warm rolling features from observable history. Start each fold flat or replay a frozen, documented carry-in state. Keep labels and trades wholly inside their scored fold; handle end-of-fold liquidation with executable quotes. Test that appending future quotes cannot alter earlier decisions, orders or fills.
 6. Pool disjoint walk-forward result paths once and retain per-fold and stress-regime results, including no-trade days. Report gross/net USD P&L, net USD per trade, daily return on initial capital, turnover, exposure, drawdown, tails, trade/day counts and dependence. Report whether removing the single best day or fold reverses the conclusion.
@@ -43,3 +43,5 @@ For strategy evaluation, build daily summaries from complete chronological quote
 A pass-probability engine must track the order of mark-to-market losses and flat-account target achievement, trading-day counts, and transition to a fresh Verification account. Report pass, breach and unresolved by a *research* horizon, plus time to outcome. Position sizing based on current equity, or positions carried over a reset, require full event replay on every simulated path. Do not apply the fixed-size day-summary sampler to those situations. The tolerable breach rate is a research decision to settle before strategy selection.
 
 Further reading on selection bias is in [Bailey and López de Prado](https://ssrn.com/abstract=2460551).
+
+The Phase 0 market-selection rule, family scope, and portfolio constraints are specified in **docs/MARKET_SELECTION.md**.

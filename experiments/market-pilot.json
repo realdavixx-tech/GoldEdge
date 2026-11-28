@@ -1,0 +1,10 @@
+{
+  "id": "MARKET-000",
+  "kind": "four-market feasibility pilot",
+  "question": "Can all four research feeds be identified and compared at a common clock using the same quote and cost definitions?",
+  "inputs": "XAUUSD, EURUSD, US500, US100. Original Dukascopy bid/ask ticks on 2019-06-04 UTC; compare the fixed 14:00–15:00 UTC overlap. Declare any proxy separately.",
+  "method": "Evaluate fresh minute-end quotes on a common grid, five-minute risk, spread drag, tail moves, quote gaps and illustrative or calibrated execution costs. Retain all markets and missing observations.",
+  "decision_rule": "Engineering pilot only. Any missing quote source or FTMO specification leaves the corresponding dimension pending. No market selection or profitability decision from a one-day pilot.",
+  "day": "2019-06-04",
+  "universe": ["XAUUSD", "EURUSD", "US500", "US100"]
+}

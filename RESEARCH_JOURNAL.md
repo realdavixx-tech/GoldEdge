@@ -13,3 +13,16 @@
 **Next decision.** If the original CSV and calendar review agree, expand the audit to representative sessions, holidays, both DST transitions and periods of stress before selecting a strategy family. If they disagree, retain the error, log a versioned adapter or data-source change, and repeat the pilot.
 
 **Append after each research session.** Record experiment and attempt IDs, predicted versus observed outcome, data and code identity, what failed, what was learned and the next decision. For full attempt records run **python -m goldedge history** inside the configured environment.
+
+## Phase 0 methodology amendment | 28 November 2026
+
+Davi changed the mandate to independent FTMO edge discovery across instruments. XAUUSD, EURUSD, US500 and US100 form the first research universe. The previous gold-only DATA-001 registration and engineering results remain in the registry for provenance. The active pilot and screen have new IDs.
+
+- MARKET-000 retrieved original Dukascopy bid/ask ticks across all four instruments for the same development hour after the first datafeed hostname returned HTTP 503. The official www.dukascopy.com historical endpoint succeeded. The daily reference-price fallback (MARKET-REF-001) was retired before any comparative analysis of those series.
+- MARKET-001 froze 20 first-Tuesday hours before inspecting comparative outcomes. The first acquisition hit HTTP 429 on part of the schedule. The partial run and its unavailable dates are retained. Cached inputs supported later recovery with backoff. The released snapshot contains per-date inclusion, counts, URLs and hashes.
+- MARKET-002 froze the paired test and the family of six comparisons before inspecting the sample statistics. A comparison that misses its block-count requirement remains inconclusive.
+- Confirmed instrument identity on fills, tick/lot sizing, account-currency P&L, stale/future FX rejection and shared portfolio valuation with regression tests. No strategy P&L, FTMO fill quality or pass probability has been established.
+
+**Current empirical decision and exact sample coverage:** see docs/PHASE_0_RESULTS.md. Keep the four candidates pending broader historical coverage and broker calibration.
+
+Release acquisition recovered 62 of 80 scheduled instrument-hours. Three later probes for the first missing hour returned HTTP 429 without a Retry-After value, including retries separated by at least 60 seconds. The original publisher links remain in the evidence for a later resume. Six common dates met the frozen thresholds. One complete two-date block remained for the formal paired analysis, below six required. No market was promoted or removed.

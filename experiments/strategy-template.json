@@ -5,7 +5,9 @@
   "inputs": "Specify feed, immutable hashes, partitions, instrument, tradable sessions and calendar vintage.",
   "method": "Specify features and availability times, holding horizon, decision and fill clock, risk sizing, baseline, cost model and code/config hashes.",
   "decision_rule": "Specify economic effect size, confidence bound, multiple-test correction and risk rejection criteria before outcomes.",
-  "family": "Name family and all parameter trials, including informal exploration.",
+  "family": "Count markets, parameter variants, signal horizons, cost choices, portfolio searches, abandoned variants and prior related trials.",
   "metrics": "Primary metric, sampling unit, block length and sensitivity, seed, planned decision date.",
-  "parent": "Record parent ID and change if this is a revision."
+  "parent": "Record parent ID and change if this is a revision.",
+  "universe": "List the frozen instrument IDs, selection procedure and decision time.",
+  "portfolio": "List strategy IDs, shared account, sizing, netting, joint exposure and portfolio variants."
 }

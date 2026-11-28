@@ -24,13 +24,13 @@ class Quotes(unittest.TestCase):
 
     def test_source_adapter_reads_sides_by_name(self):
         result = self.check_csv("Gmt time,Ask,Bid,AskVolume,BidVolume\n04.06.2019 12:01:00.123,1300.5,1300.2,1,1\n")
-        self.assertEqual(result["max_spread_usd_per_oz"], "0.3")
+        self.assertEqual(result["max_spread_price_units"], "0.3")
         self.assertEqual(result["first_utc"], "2019-06-04T12:01:00.123000+00:00")
 
     def test_ties_gaps_spread(self):
         r = inspect(ledger.ROOT / "fixtures/synthetic.csv", DAY)
         self.assertEqual((r["rows"],r["same_timestamp_pairs"],r["gaps_over_60s"]), (4,1,1))
-        self.assertEqual(D(r["mean_spread_usd_per_oz_quote_weighted"]), D(".225"))
+        self.assertEqual(D(r["mean_spread_price_units_quote_weighted"]), D(".225"))
 
     def test_invalid_inputs(self):
         for row in ("2019-06-04T12:00:00Z,NaN,2", "2019-06-04T12:00:00Z,2,1",

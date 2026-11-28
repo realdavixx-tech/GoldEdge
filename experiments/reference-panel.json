@@ -1,0 +1,8 @@
+{
+  "id": "MARKET-REF-001",
+  "kind": "historical reference-price diagnostics",
+  "question": "How do the four markets differ on matched historical dates in a small development-period reference panel?",
+  "inputs": "Daily spot/reference gold and EURUSD, S&P 500 and Nasdaq-100 index levels. Use 2019-06-03 to 2019-06-28 inclusive when available. Require daily observations for all four, preserve original source and clock.",
+  "method": "Use within-series close-to-close log returns on consecutive common business observations. Report count, daily standard deviation, median absolute daily move and largest absolute daily move divided by daily standard deviation. Ignore first common date as warm-up. Exclude gaps from unscheduled missing records and document calendar closures.",
+  "decision_rule": "Descriptive only. Daily levels cannot establish intraday spread, slippage, FTMO execution or statistical superiority. No ranking or promotion."
+}

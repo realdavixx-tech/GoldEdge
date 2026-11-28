@@ -1,6 +1,6 @@
-# GoldEdge | Phase 1
+# GoldEdge | Four-market research workspace
 
-**Goal.** Determine whether a repeatable, independently discovered XAU/USD effect survives executable prices, uncertainty and FTMO drawdown limits. This release provides the research bench. All sample prices and sample P&L paths were invented.
+**Goal.** Independently discover sustainable automated edges suitable for FTMO. Phase 0 compares XAUUSD, EURUSD, US500 and US100. See **docs/PHASE_0_RESULTS.md** for actual historical evidence, exclusions and the decision. The engineering fixtures are synthetic. The market screen uses original Dukascopy quotes.
 
 ## Start on Windows
 
@@ -11,7 +11,7 @@
 .\setup.cmd
 ~~~
 
-3. Expect 13 tests passing, a JSON result labelled **synthetic_only**, and **GoldEdge Phase 1 ready.** Running setup again appends a separate reproducibility run. The counts describe invented scenarios. They do not estimate gold returns or challenge odds.
+3. Expect 21 tests passing, a JSON result labelled **synthetic_only**, and **GoldEdge research workspace ready.** Running setup again appends a separate reproducibility run. The counts describe invented scenarios. They do not estimate trading returns or challenge odds.
 
 **Environment.** CPython 3.13 x64, CPU only, an isolated virtual environment and zero package downloads after Python installation. The Ubuntu/Debian equivalent from this folder is below. The exact interpreter build is recorded on every attempt, useful if results ever differ across machines.
 
@@ -25,6 +25,8 @@ python3.13 -m venv --without-pip .venv
 
 | Location | Purpose |
 |---|---|
+| docs/MARKET_SELECTION.md and docs/PHASE_0_RESULTS.md | Four-market design and measured evidence |
+| experiments/results/ | Frozen aggregate results and hashes of underlying instrument-hours |
 | docs/RESEARCH.md | Precommitted partitions, hypothesis design, inference, promotion and retirement |
 | docs/DATA_AND_EXECUTION.md | First real-data task, quote contract, FTMO profile and calibration |
 | PROJECT_MASTER.md and RESEARCH_JOURNAL.md | Decisions, verified results, limitations and next milestone |
@@ -48,6 +50,21 @@ Run these from the project root in PowerShell. Activation is optional.
 The second fixture, **fixtures/crossed.csv**, deliberately fails an audit and records an error. Tests use temporary journals. The smoke run and the audit commands write to the project journal.
 
 **Preserving work.** Keep this working directory and back it up after each research session with the CLI closed. Keep the database and any private data together. Unzip newer releases into a separate directory before migrating code so your journal and inputs survive. For project handoff, include a private backup of the registry, code, configs and research notes. Share feed files only within provider permissions. Source fingerprints identify revisions. Keep the corresponding code for every experiment you intend to reproduce.
+
+## Reproduce Phase 0
+
+List the instrument registry and rerun the primary source pilot or the full discovery sample. The first two screen commands below download missing files to a private cache. The same commands without **--download** run offline from that cache. A rate-limited or missing source produces explicit missing observations. The SQLite journal preserves every attempt and all per-hour errors.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m goldedge markets
+.\.venv\Scripts\python.exe -m goldedge screen pilot --download
+.\.venv\Scripts\python.exe -m goldedge screen sample --download
+.\.venv\Scripts\python.exe -m goldedge paired-costs
+~~~
+
+The last command reads the released sample snapshot. To analyze a new sample attempt, append **--attempt YOUR-UUID**. The raw tick archives are excluded from the ZIP. Their official source URLs and SHA-256 digests are recorded in the results. The comparison rejects changes to already fingerprinted inputs. Unknown broker fees, contract terms and actual fills are pending calibration.
+
+**Existing installations.** Extract this release into a new folder. Keep any previous database, configs and local research. If you have private runs to extend, copy your old registry.sqlite3 into a separate working copy of this release with its CLI closed, then register the new studies by running their commands. Keep the shipped registry as the historical evidence snapshot. The database schema is compatible. The CSV audit now takes an explicit **--instrument** for real market data and reports spreads in native price units.
 
 ## Record an experiment
 

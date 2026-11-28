@@ -1,0 +1,10 @@
+{
+ "id":"MARKET-001","kind":"descriptive market selection screen","parent":"MARKET-000",
+ "question":"How costly is a five-minute round trip relative to typical five-minute movement on the same sampled hours for all markets?",
+ "inputs":"First Tuesdays of February, May, August and November in 2017–2021, 15:00–16:00 UTC; 20 dates fixed without return inspection. Four matched Dukascopy research feeds. Record incomplete windows, no replacements.",
+ "universe":["XAUUSD","EURUSD","US500","US100"],
+ "method":"Strictly preceding quotes at 60 minute boundaries, at most 10s old. Five-minute log returns on same hour; RMS of all overlapping valid five-minute returns in bp. Compute median quote-side entry+exit half-spreads and conservative direction-averaged adverse side movement to the first quote at least 250ms after intent, no more than 5s later. Report cost over within-hour RMS. Sensitivity: double spread, double measured adverse drift, and add 1bp round-trip fee. Report coverage, delay misses, tails and serial behaviour. No inferred alpha. Aggregate equal-weight daily medians over common eligible dates only.",
+ "decision_rule":"For descriptive comparisons require at least 54/60 fresh grid marks, 40/55 valid five-minute returns and 35 eligible round trips per instrument-hour, at least 12 complete matched dates. Preserve all failures. No inferred winner from the pilot screen, or without independently calibrated costs, broader sessions and risk validation. For any confirmatory pairwise cost claim, test all six comparisons with synchronized day blocks and Holm familywise 5%. For later edge discovery, count instruments, signals, horizons, tuning and portfolios in the family.",
+ "clock":{"latency_ms":250,"max_wait_ms":5000,"max_age_ms":10000},
+ "years":[2017,2018,2019,2020,2021],"months":[2,5,8,11],"hour_utc":15
+}

@@ -17,9 +17,12 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 - Phase 0 remains inconclusive: 62/80 scheduled hours retrieved; 6/20 common eligible dates versus 12 required. All four markets remain eligible. See docs/PHASE_0_RESULTS.md.
 - No strategy validated, no capital committed. Preserve 2015–2021 discovery, 2022–2023 walk-forward, 2024–2026 sealed final test.
 
+## Tick pilot (proposed in PR)
+- BROKER-PILOT-001: fixed 2027-01-04 15:00–16:00 UTC, manual capture after 16:05 UTC. Engineering only, no price analysis. Preserve original holdout. Preflight can run now without tick requests. See docs/BROKER_TICK_PILOT.md. Synthetic tests and real pilot remain pending.
+
 ## Next actions
 1. Verify commission terms and broker sessions for the exact account. Recheck specifications on an open market.
-2. Design and preregister a prospective spread/quote acquisition experiment, including timing verification, matched sessions, missingness, stale marks, immutable raw archive and cost-only outputs. Do not inspect any raw 2024–2026 price series for research; prospective calibration must be outside the sealed dates or explicitly embargo overlapping dates by a documented prospective amendment before acquisition/inspection. Prefer 2027+ for definitive forward calibration if keeping the original partition intact. No orders.
+2. Review and test the tick pilot module; preflight on Windows without requesting prices. Keep 2024–2026 sealed. Register the full spread calibration protocol separately, after engineering QA and before collecting representative observations. No orders.
 3. Preregister a larger session-stratified historical development calendar, coverage thresholds and separate spread calibration sample; verify provider cadence and licensing. See docs/PHASE_0_RESULTS.md and docs/DATA_AND_EXECUTION.md.
 4. Evaluate all-in costs, freshness and risk-sized lot granularity across all four candidates. No selection without adequate evidence.
 

@@ -2,7 +2,7 @@
 
 ## Current state
 - Phase 1 core infrastructure operational on Windows, CPython 3.13.17 x64, C:\GoldEdge. Original Git history restored, private GitHub repository synchronized, ChatGPT read/write access verified. PR #1 merged; first Windows/Linux CI run passed.
-- Local test suite: 25/25 passed in 0.321 s (user-reported after broker scanner integration). Earlier synthetic smoke attempt 0ebb3691-bc74-4085-b944-77f728297a03 completed; 1,000 invented paths, not trading evidence.
+- Local test suite: 30/30 passed in 0.249 s (user-reported after tick pilot integration). Earlier synthetic smoke attempt 0ebb3691-bc74-4085-b944-77f728297a03 completed; 1,000 invented paths, not trading evidence.
 - FTMO-Demo USD 100,000 demo, leverage 1:100. MT5 build 6361, API 5.0.6231, NumPy 2.5.5. Both automated trading protections verified by user. Read-only broker contract scanner successfully executed.
 - Snapshot observed 2026-11-28 21:58:54 UTC, stored locally under local/broker/. User-reported observations:
 
@@ -17,14 +17,17 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 - Phase 0 remains inconclusive: 62/80 scheduled hours retrieved; 6/20 common eligible dates versus 12 required. All four markets remain eligible. See docs/PHASE_0_RESULTS.md.
 - No strategy validated, no capital committed. Preserve 2015–2021 discovery, 2022–2023 walk-forward, 2024–2026 sealed final test.
 
-## Tick pilot (proposed in PR)
-- BROKER-PILOT-001: fixed 2027-01-04 15:00–16:00 UTC, manual capture after 16:05 UTC. Engineering only, no price analysis. Preserve original holdout. Preflight can run now without tick requests. See docs/BROKER_TICK_PILOT.md. Synthetic tests and real pilot remain pending.
+## Tick pilot
+- BROKER-PILOT-001: fixed 2027-01-04 15:00–16:00 UTC, manual capture after 16:05 UTC. Engineering only, no price analysis. Preserve original holdout. Windows preflight passed: FTMO-Demo build 6361, all four symbols available, market_data_requested=false. See docs/BROKER_TICK_PILOT.md. Real pilot remains pending.
 
 ## Next actions
 1. Verify commission terms and broker sessions for the exact account. Recheck specifications on an open market.
-2. Review and test the tick pilot module; preflight on Windows without requesting prices. Keep 2024–2026 sealed. Register the full spread calibration protocol separately, after engineering QA and before collecting representative observations. No orders.
+2. Tick pilot local tests and preflight complete; actual capture pending until registered January window. Keep 2024–2026 sealed. Register the full spread calibration protocol separately, after engineering QA and before collecting representative observations. No orders.
 3. Preregister a larger session-stratified historical development calendar, coverage thresholds and separate spread calibration sample; verify provider cadence and licensing. See docs/PHASE_0_RESULTS.md and docs/DATA_AND_EXECUTION.md.
 4. Evaluate all-in costs, freshness and risk-sized lot granularity across all four candidates. No selection without adequate evidence.
+
+## Open methodology question: regime change
+- User raised potential post-COVID structural changes. Proposed review: compare fixed historical regimes and predeclared expanding versus rolling training windows inside chronological walk-forward validation. Require recent out-of-sample evidence; do not select window or regime thresholds using the final lockbox. No partition change authorized or implemented, no new market prices examined. Decide and register procedure before expanded research.
 
 ## Operating rules
 - PROJECT_MASTER.md defines the mandate; RESEARCH_JOURNAL.md and experiments/registry.sqlite3 preserve experiments.

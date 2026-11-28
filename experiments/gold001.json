@@ -1,0 +1,44 @@
+{
+  "id": "GOLD-001",
+  "kind": "development-only data qualification",
+  "question": "Does XAUUSD meet the unchanged per-hour QA and 60% coverage gate on new discovery dates?",
+  "inputs": "112 XAUUSD hourly tick windows from authorized Dukascopy JForex embedded history; no 2022+ data",
+  "method": "Third Wednesday of January, April, July, October 2015–2021 at 02,08,15,19 UTC; verify archive SHA-256; apply unchanged MARKET-003 per-hour QA; report all planned dates including missing; no economic outcomes",
+  "decision_rule": "All eight regime/hour strata must pass: >=12/20 dates in 2015–2019 and >=5/8 dates in 2020–2021. Otherwise inconclusive. No replacements, threshold changes or strategy inference.",
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "months": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "weekday": "Wednesday",
+  "occurrence": 3,
+  "hours_utc": [
+    2,
+    8,
+    15,
+    19
+  ],
+  "clock": {
+    "latency_ms": 250,
+    "max_wait_ms": 5000,
+    "max_age_ms": 10000
+  },
+  "qa": {
+    "minimum_fresh_minutes": 54,
+    "minimum_returns": 40,
+    "minimum_roundtrips": 35,
+    "minimum_common_date_fraction": 0.6
+  },
+  "parent": "MARKET-003",
+  "selection": "Exploratory XAUUSD prioritization based on original project goal and observed data QA; not profitability."
+}

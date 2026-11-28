@@ -22,13 +22,13 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 
 ## Expanded discovery
 - MARKET-003: 28 fixed dates, four UTC hours, four instruments (448 instrument-hours). Two historical regimes. New coverage-only gate; previous inconclusive study unchanged. Offline canonical CSV importer, source provenance and SHA-256 manifests implemented; calendar-only preflight passed (28 dates, 448 instrument-hours, market_data_read=false). No new observations acquired. See docs/EXPANDED_DISCOVERY.md.
-- Source licensing is an explicit blocker: Dukascopy general terms restrict storage and uses; dataset-specific authorization and alternative feed suitability not yet confirmed. No scaled downloads until resolved.
+- User confirms intended data use is permitted (2026-11-28); independent licence verification remains outstanding. MARKET-003 BI5 acquisition proposed on a separate branch, with explicit authorization flag, serial downloads, cache hashes, throttle stop and SQLite attempt logging. No new data acquired yet. See docs/MARKET003_ACQUISITION.md.
 - Expanding, three-year and one-year training windows proposed for inner development comparison; outer/lockbox unchanged. Freeze selection rule and trial family before any strategy runs.
 
 ## Next actions
 1. Verify commission terms and broker sessions for the exact account. Recheck specifications on an open market.
 2. Tick pilot local tests and preflight complete; actual capture pending until registered January window. Keep 2024–2026 sealed. Register the full spread calibration protocol separately, after engineering QA and before collecting representative observations. No orders.
-3. Preregister a larger session-stratified historical development calendar, coverage thresholds and separate spread calibration sample; verify provider cadence and licensing. See docs/PHASE_0_RESULTS.md and docs/DATA_AND_EXECUTION.md.
+3. Verify acquisition CI, merge and synchronize locally, then execute MARKET-003 acquisition only under applicable authorization. Review complete coverage results before interpreting market behaviour. Register separate calibration and subsequent statistical studies. See docs/MARKET003_ACQUISITION.md.
 4. Evaluate all-in costs, freshness and risk-sized lot granularity across all four candidates. No selection without adequate evidence.
 
 ## Open methodology question: regime change

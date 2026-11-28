@@ -1,0 +1,8 @@
+{
+  "id": "DATA-CONT-002",
+  "kind": "engineering only",
+  "question": "Can all discovery calendar days be accounted for and valid ticks converted reproducibly?",
+  "inputs": "XAUUSD embedded JForex, 2015-01-01 inclusive to 2022-01-01 exclusive UTC, 2557 calendar dates",
+  "method": "Serial daily requests, at least five seconds between successful/empty weekend requests, maximum 100 requests per operator run. Stop on empty weekday, exceptions or three consecutive empty new responses; review missing days without fabricating data. Preserve source CSV, SHA256 and logs; convert one day at a time to Zstd Parquet with typed roundtrip checks, gap evidence and UTC midpoint bars.",
+  "decision_rule": "Every day accounted for as verified data or documented empty; no unresolved weekday empty, invalid files or unrequested days. Engineering audit only; separate historical session and completeness review required before strategy discovery. No holdout requests or strategy metrics."
+}

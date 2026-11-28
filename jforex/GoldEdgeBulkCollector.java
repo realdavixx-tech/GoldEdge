@@ -57,6 +57,12 @@ public class GoldEdgeBulkCollector implements IStrategy {
                 for (int hour:HOURS) for (int i=0;i<4;i++) {
                     if (c.isStopped() || requests>=maxRequests) break outer;
                     String key = IDS[i]+"/"+day+"/"+String.format(Locale.ROOT,"%02d",hour);
+                    // Manual UTC export begins at 06:00; API returned empty at 02:00.
+                    // Keep this observation missing, never synthesize quotes.
+                    if (key.equals("US500/2015-05-12/02")) {
+                        record(log,key,"manual_export_indicates_missing");
+                        continue;
+                    }
                     Path file = ROOT.resolve(key+".csv");
                     Path hash = ROOT.resolve(key+".sha256");
                     if (Files.exists(file) || Files.exists(hash)) {

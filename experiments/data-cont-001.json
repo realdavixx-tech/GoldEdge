@@ -1,0 +1,8 @@
+{
+  "id": "DATA-CONT-001",
+  "kind": "engineering only",
+  "question": "Can daily tick requests be archived and converted losslessly to compressed Parquet?",
+  "inputs": "XAUUSD, Dukascopy embedded JForex, UTC 2019-01-07 inclusive to 2019-01-12 exclusive",
+  "method": "Five daily requests, separate raw archive with SHA256; validate ordered UTC millisecond quotes, finite prices and volumes, exact roundtrip of typed data; report gaps and UTC midpoint bars without forward filling; measure storage and conversion time.",
+  "decision_rule": "All five daily archives nonempty and valid, checksum and Parquet roundtrip pass; report gaps without declaring closure; no strategy analysis, no holdout access. Any failure blocks scaling."
+}

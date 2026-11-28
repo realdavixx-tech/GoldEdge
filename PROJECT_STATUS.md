@@ -20,6 +20,11 @@ All spreads floating. Weekend snapshot only; margin zeros not proof of zero marg
 ## Tick pilot
 - BROKER-PILOT-001: fixed 2027-01-04 15:00–16:00 UTC, manual capture after 16:05 UTC. Engineering only, no price analysis. Preserve original holdout. Windows preflight passed: FTMO-Demo build 6361, all four symbols available, market_data_requested=false. See docs/BROKER_TICK_PILOT.md. Real pilot remains pending.
 
+## Expanded discovery (proposed in PR)
+- MARKET-003: 28 fixed dates, four UTC hours, four instruments (448 instrument-hours). Two historical regimes. New coverage-only gate; previous inconclusive study unchanged. Offline canonical CSV importer, source provenance and SHA-256 manifests implemented; no new observations acquired. See docs/EXPANDED_DISCOVERY.md.
+- Source licensing is an explicit blocker: Dukascopy general terms restrict storage and uses; dataset-specific authorization and alternative feed suitability not yet confirmed. No scaled downloads until resolved.
+- Expanding, three-year and one-year training windows proposed for inner development comparison; outer/lockbox unchanged. Freeze selection rule and trial family before any strategy runs.
+
 ## Next actions
 1. Verify commission terms and broker sessions for the exact account. Recheck specifications on an open market.
 2. Tick pilot local tests and preflight complete; actual capture pending until registered January window. Keep 2024–2026 sealed. Register the full spread calibration protocol separately, after engineering QA and before collecting representative observations. No orders.

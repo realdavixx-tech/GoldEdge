@@ -14,7 +14,7 @@ public class GoldEdgeContinuousFull implements IStrategy {
     private static final int[] HOURS = {0};
 
     @Configurable("Maximum new requests per run")
-    public int maxRequests = 7;
+    public int maxRequests = 100;
 
     private static String digest(Path path) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -37,7 +37,7 @@ public class GoldEdgeContinuousFull implements IStrategy {
         int requests = 0, saved = 0, skipped = 0, empty = 0, consecutiveEmpty = 0;
         Path log = ROOT.resolve("attempt-"+UUID.randomUUID()+".csv");
         try {
-            if (maxRequests < 1 || maxRequests > 100) throw new IOException("Invalid request limit");
+            if (maxRequests < 1 || maxRequests > 2557) throw new IOException("Invalid request limit");
             Files.createDirectories(ROOT);
             Instrument[] instruments = new Instrument[IDS.length];
             Set<Instrument> subscriptions = new HashSet<Instrument>(c.getSubscribedInstruments());
@@ -57,8 +57,9 @@ public class GoldEdgeContinuousFull implements IStrategy {
                     Path file = ROOT.resolve(key+".csv");
                     Path hash = ROOT.resolve(key+".sha256");
                     Path missing = ROOT.resolve(key+".empty");
+                    Path approved=ROOT.resolve(key+".reviewed-empty");
                     if (Files.exists(file) || Files.exists(hash)) {
-                        if (Files.exists(missing)) throw new IOException("Conflicting empty marker: "+key);
+                        if (Files.exists(missing) || Files.exists(approved)) throw new IOException("Conflicting empty marker: "+key);
                         if (!Files.exists(file) || !Files.exists(hash) ||
                             !digest(file).equals(new String(Files.readAllBytes(hash),java.nio.charset.StandardCharsets.US_ASCII).trim()))
                             throw new IOException("Incomplete or changed archive: "+key);
@@ -67,11 +68,11 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         continue;
                     }
                     if (Files.exists(missing)) {
+                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY) throw new IOException("Unreviewed weekday empty: "+key);
                         record(log,key,"previous_empty_unverified");
                         empty++;
                         continue;
                     }
-                    Path approved=ROOT.resolve(key+".reviewed-empty");
                     if (Files.exists(approved)) {
                         if (Files.size(approved)==0) throw new IOException("Empty review evidence: "+key);
                         record(log,key,"reviewed_empty");
@@ -87,8 +88,13 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         empty++;
                         consecutiveEmpty++;
                         c.getConsole().getOut().println("GoldEdge missing (unverified): "+key);
-                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY)
+                        // Only isolated fixed-date major holidays may continue without review.
+                        boolean holidayCandidate = (day.getMonthValue()==1 && day.getDayOfMonth()==1) || (day.getMonthValue()==12 && day.getDayOfMonth()==25);
+                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY && !holidayCandidate)
                             throw new IOException("Empty weekday: "+key+"; investigate before resuming");
+                        // Keep weekday review requirement unchanged: do not auto-classify holiday empties.
+                        if (holidayCandidate && day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY)
+                            throw new IOException("Possible holiday empty: "+key+"; review before resuming");
                         if (consecutiveEmpty>=3) throw new IOException("Three consecutive empty days");
                         Files.createDirectories(missing.getParent());
                         Files.write(missing,(Instant.now()+" empty weekend response; cause unverified\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);
@@ -115,7 +121,7 @@ public class GoldEdgeContinuousFull implements IStrategy {
                     Files.write(hash,(sha+"\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);
                     saved++;
                     record(log,key,"saved_"+ticks.size()+"_"+sha);
-                    c.getConsole().getOut().println("GoldEdge saved "+key+" ticks="+ticks.size());
+                    c.getConsole().getOut().println("GoldEdge saved "+key+" ticks="+ticks.size()+" processed="+(java.time.temporal.ChronoUnit.DAYS.between(LocalDate.of(2015,1,1),day)+1)+"/2557");
                     Thread.sleep(5000);
                 }
             }

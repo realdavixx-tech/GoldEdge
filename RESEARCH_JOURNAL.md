@@ -179,3 +179,6 @@ Streaming strict range trigger, fixed noon execution, matched breakout/long/plac
 
 ## HYP-004 continuous runner components
 Added coverage hash/ledger binding and daily reconciliation, continuous account paths, matched records and risk summaries, strict single-candidate promotion gates, five synthetic tests. No historical CLI or registry mutation. CI pending; final freeze/orchestration next.
+
+## HYP-004 final protocol and orchestration
+Frozen single-candidate discovery plan, exact source and ORB evidence binding, full historical CLI and seven artifact hashes plus partial evidence, three guard tests. CI/local qualification pending. No historical run, no reserved data, no registration performed remotely. Single-process operator execution; no concurrent attempt guarantee from shared ledger API.

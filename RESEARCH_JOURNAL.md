@@ -167,3 +167,6 @@ LIT-002 merged; deferred unregistered payroll proposal, not empirically rejected
 
 ## ORB-COV-001 protocol and implementation | 2026-11-29
 Fixed NY 09:30–10 range, 10–11 observation, noon exit timing diagnostic. Primary 10s endpoints and no >60s internal gaps; 60 minute entry proxies and one exit per ready day per base/stress scenario. Annual 95/99/99 gates. Seven synthetic tests. No historical outcome or registration yet; proposed clock decisions not optimized. See docs/research/ORB_COV_001.md. HYP-003 payroll remains deferred.
+
+## ORB-COV-001 completed | 2026-11-29
+Operator report 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa timing_gate_pass, 299464400 timestamps in17.10s, 1800/1827 ready, all seven annual gates pass, zero missing noon exit proxies. Record GE-MKT-009, evidence hashes in docs/research/ORB_COV_001.md. HYP-004 separate E0 breakout design proposal, no registration or execution; power and execution semantics pending. HYP-003 payroll deferred. No reserved data.

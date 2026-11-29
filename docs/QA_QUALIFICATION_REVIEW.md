@@ -13,3 +13,6 @@ Operator previously attested intended use authorization; independent confirmatio
 - https://wiki.dukascopy.com/en/development/strategy-api/historical-data/overview-historical-data
 ## Next steps
 Verify local registry/hash evidence for all QA stages and test count. Review existing cross-day and edge inventory (no new quote processing). Obtain provider clarification. Keep FTMO calibration and intended-use acceptance criteria unresolved. Research design and synthetic tests may continue without price access. No paid challenge or trading.
+
+## Operator-reported provider response — 2026-11-29
+Operator reports Dukascopy confirmed personal use is permitted. This supersedes the temporary pause on private research to the extent the response covers our disclosed acquisition, storage and processing. Retain the actual reply privately. Exact wording, applicable entity, bulk acquisition and third-party evaluation/funded use have not been independently verified. Do not infer broader rights or redistribution permission. No new acquisition needed. Proceed with private discovery-only QA and research design within confirmed scope; final statistical eligibility and FTMO deployment permissions remain separate gates.

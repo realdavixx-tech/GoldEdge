@@ -1,5 +1,6 @@
 """Synthetic fixed-clock signal scheduler. No archive loader or trading strategy."""
 from dataclasses import dataclass, replace
+from collections import Counter
 from .execution import Order, check
 
 
@@ -40,7 +41,7 @@ class SignalClock:
     Quotes at the boundary are processed by the account but excluded from the
     signal's observation. Decisions and orders use a fixed template.
     """
-    def __init__(self,account,spec,template,strategy):
+    def __init__(self,account,spec,template,strategy,*,recorder=None):
         check(account.clock is None,"Account must be unused")
         check(isinstance(template,Order),"Order template required")
         check(callable(strategy),"Strategy callback required")
@@ -48,6 +49,8 @@ class SignalClock:
         self.spec=spec
         self.template=template
         self.strategy=strategy
+        self.recorder=recorder
+        self.decision_counts=Counter()
         self.decisions=[]
         self.used=False
 
@@ -105,7 +108,11 @@ class SignalClock:
                         accepted=self.account.submit(replace(self.template,decision_ms=t,direction=direction))
                         row["accepted"]=accepted
                         row["status"]="submitted" if accepted else "rejected"
-            self.decisions.append(row)
+            self.decision_counts[row['status']]+=1
+            if self.recorder is None:
+                self.decisions.append(row)
+            else:
+                self.recorder.write('decisions',row)
         # No decisions at the exclusive end. Process terminal quotes through
         # cutoff, then certify the clock; unresolved exposure stays open.
         while pending is not None and pending.ts<=cutoff:
@@ -113,4 +120,5 @@ class SignalClock:
             pending=pull()
         self.account.advance(cutoff)
         return {"decisions":[dict(r) for r in self.decisions],
+                "decision_counts":dict(self.decision_counts),
                 "account":self.account.snapshot()}

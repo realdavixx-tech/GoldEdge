@@ -94,3 +94,6 @@ PR36 Actions run 46270414420: both OS jobs ran 111 tests, four errors (missing P
 
 ## BT-001 E1 bounded recording | 2026-11-29
 Operator reports PR36 done and saved Stage D report SHA matches. Master knowledge and checkpoint confirmed on main. Added optional bounded account recorder: streamed event/trade JSONL and minute equity summaries, per-quote risk calculations unchanged, cross-midnight account persistence tested synthetically. Five tests pending execution. Historical scheduler still needs bounded decision output and cross-day orchestration. No historical strategy results or reserved data accessed. Exact full-suite result not yet inspected.
+
+## BT-001 E2 continuous replay | 2026-11-29
+Operator reports E1 regression suite 116 tests OK in .730s. E2 streams decisions and continuous account across UTC dates, validates per-day inventory/counts and writes hashed output; fixed 28-day flat-only engineering CLI and six synthetic tests added. No new historical outcomes inspected; actual CI and smoke pending. HYP-001 must freeze before directional evaluation.

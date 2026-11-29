@@ -33,3 +33,6 @@ Attempt 76974c53-1741-4e0b-a82b-6e412aab430e completed diagnostic but failed fix
 
 ### Failure review checkpoint
 No-prior slots cluster entirely on holiday-associated dates; partial provider confirmation only. Original gate unchanged; HYP-001 blocked. Run full regression suite (132 expected) and python -m goldedge.hyp_cov_review --confirm-authorized. This is retrospective timing-only review of original 250 missing exits with parent hash binding; no new eligibility threshold, no directional outcomes. Review delay distribution before proposing any new preregistered design.
+
+### Latest checkpoint — delayed exit review completed
+Original HYP-COV-001 report/slots/ledger hash binding passed per operator output; 250 delayed exit proxies all later same day, max 39.61s, 247 within 30s. HYP-001 remains blocked. See docs/HYP_002_DESIGN.md and experiments/hyp-cov-002.json for distinct half-hour timing-only preregistration. Register exact plan first, then implement/run timing diagnostic; no P&L or reserved data. No repeated original review needed. If new gate fails, pause rather than parameter-search until pass. Exact test count and saved review report hash independently unverified remotely.

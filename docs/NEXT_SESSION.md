@@ -91,3 +91,6 @@ Fixed timestamp-only morning range diagnostic implemented, plan experiments/orb-
 
 ### Current checkpoint — ORB-COV-001 passed
 Operator all7 annual timing gates, 1800/1827 ready, base/stress minute entry proxies >99.98%, all noon exit proxies. Verify local report/days/ledger hashes. See research/ORB_COV_001.md and GE-MKT-009. HYP-004 distinct breakout design proposed in research/HYP_004_DESIGN.md, not registered; High reasoning for synthetic power and final execution/statistical design review before outcomes. New fixed noon exit semantics require intended-use qualification; no reuse of HYP-002 hold-from-fill as-is. No historical strategy run, no reserved data. General encyclopedia separate.
+
+### Current checkpoint — HYP-004 power review completed
+Read research/HYP_004_POWER.md and HYP_004_DESIGN.md. Synthetic 1500 panels/7500 scenario evaluations, conditional power only. Retain proposed design and gates, one candidate only. Next Medium reasoning: implement fixed-noon execution, strict cutoff and causal breakout signal, single-arm bootstrap, local coverage binding and adversarial synthetic tests. Final protocol and registration after review. No historical strategy execution yet, no reserved access. No local NumPy installation required unless reproducing optional planning script.

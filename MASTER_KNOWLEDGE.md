@@ -49,3 +49,6 @@ Read master and index, consult canonical evidence, check checkpoint and registry
 
 ## ORB-COV-001 result
 GE-MKT-009 E3 descriptive operator-reported: fixed NY 09:30–10 range, 10–11 entry clock probes, noon exit; 1800/1827 primary-ready, >99.98% entry proxies, 100% exit proxies, all seven annual gates pass. [Evidence](docs/research/ORB_COV_001.md). No return or actual fill evidence. [HYP-004 design proposal](docs/research/HYP_004_DESIGN.md) E0; HYP-003 payroll deferred, not rejected. No directional test yet.
+
+## HYP-004 planning checkpoint
+[Synthetic power assessment](docs/research/HYP_004_POWER.md) supports proceeding to implementation of a single breakout candidate, not a claim of actual power or positive returns. Moderate synthetic profile statistical pass 63.2% at $5/day and 99.6% at $7.50/day; joint gate depends heavily on costs, no intraday risk simulated. Retain $2.50/day paired hurdle, positive base/stress absolute net, single-arm 95% lower bound, no tuning. Execution qualification and final registration pending.

@@ -57,3 +57,6 @@ PR49 expanded to include multicore synthetic benchmark. After reference attempt 
 
 ### Performance B2 checkpoint
 PR49 includes bounded synthetic daily batch replay with chronological exact risk reduction and carry fallback. Expected 170 tests after merge. After current HYP-002 finishes and evidence preserved, verify tests and benchmark A, B1, B2; B2 command python -m goldedge.batch_replay --days 10 --ticks-per-trade 3000 --workers 1 2 4 8 16. No production or historical repeat. Keep original code frozen while reference run active.
+
+### Current checkpoint — HYP-002 rejected
+Reference attempt aec7fa96-6b46-416b-9a78-49fa6faddb0a completed in 1768.54s, both hypotheses rejected. See docs/HYP_002_RESULTS.md and GE-MKT-008. Verify report/plan/code/artifact hashes and registry locally before pulling PR49, preserve evidence. Then CI and expected 170 tests plus synthetic benchmarks A/B1/B2. No historical rerun; High reasoning for independently motivated next hypothesis with economic hurdle and literature review. No holdout or paid challenge. Result documentation appended to PR49 to avoid conflicting journal/checkpoint branches; experimental engine remains unqualified.

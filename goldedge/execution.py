@@ -1,6 +1,7 @@
 """Synthetic-only single-order replay. No market loader, broker adapter or FTMO approval."""
 from dataclasses import dataclass
 import math
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 
 
 def check(condition,message):
@@ -31,6 +32,7 @@ class Order:
     slippage_price: float
     commission_per_lot_side: float
     stop_distance: float | None = None
+    tick_size: float | None = None
     def __post_init__(self):
         check(self.direction in (-1,1),"Direction must be -1 or +1")
         for n in ("decision_ms","hold_ms","entry_latency_ms","exit_latency_ms","entry_window_ms"):
@@ -41,6 +43,8 @@ class Order:
             v=getattr(self,n)
             check(math.isfinite(v) and v>=0,"Invalid "+n)
         check(self.lots>0 and self.contract_size>0,"Positive size required")
+        if self.tick_size is not None:
+            check(math.isfinite(self.tick_size) and self.tick_size>0,"Invalid tick size")
         if self.stop_distance is not None:
             check(math.isfinite(self.stop_distance) and self.stop_distance>0,"Invalid stop distance")
 
@@ -49,7 +53,7 @@ class Replay:
     """Process strictly increasing quote timestamps, one order, no lookahead.
 
     Time units milliseconds. Price P&L in quote currency, fixed base quantity.
-    Commission in same currency; no FX conversion, margin, swaps or size rounding.
+    Commission in same currency; optional adverse tick rounding; no FX conversion, margin, swaps or lot rounding.
     """
     def __init__(self,order):
         self.order=order
@@ -70,9 +74,18 @@ class Replay:
     def event(self,kind,ts,**fields):
         self.events.append({"kind":kind,"ts":ts,**fields})
 
+    def side_price(self,q,side):
+        o=self.order
+        raw=q.ask if side==1 else q.bid
+        if o.tick_size is None:
+            return raw+side*o.slippage_price
+        tick=Decimal(str(o.tick_size))
+        price=Decimal(str(raw))+side*Decimal(str(o.slippage_price))
+        return float((price/tick).to_integral_value(rounding=ROUND_CEILING if side==1 else ROUND_FLOOR)*tick)
+
     def exit_price(self,q):
         o=self.order
-        price=q.bid-o.slippage_price if o.direction==1 else q.ask+o.slippage_price
+        price=self.side_price(q,-o.direction)
         check(math.isfinite(price) and price>0,"Invalid exit fill price")
         return price
 
@@ -92,7 +105,7 @@ class Replay:
                 return
             if q.ts<=o.decision_ms or q.ts<self.entry_ready:
                 return
-            price=q.ask+o.slippage_price if o.direction==1 else q.bid-o.slippage_price
+            price=self.side_price(q,o.direction)
             check(math.isfinite(price) and price>0,"Invalid entry fill price")
             self.entry=(q.ts,price)
             self.event("entry_fill",q.ts,price=price,bid=q.bid,ask=q.ask)

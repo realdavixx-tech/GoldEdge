@@ -128,3 +128,6 @@ Rechecked Xu et al. (2020), https://doi.org/10.1016/j.resourpol.2020.101830, pub
 
 ## HYP-002 synthetic implementation A
 Operator reports registered. Added fixed signal and matched-order core, adverse tick rounding (legacy default unchanged), base/stress scenarios, deterministic placebo, paired block bootstrap/Holm/removal tests. Twelve synthetic tests pending. Best paired year means highest total paired USD contribution, ties earliest; fixed before outcomes. No historical P&L. Daily risk, flat, full archive/coverage reconciliation and promotion gates remain for orchestration; no executable historical CLI yet. No reserved access.
+
+## HYP-002 implementation B | 2026-11-29
+Operator reports core done, main confirmed. Added discovery runner with fixed source and coverage bindings, calendar/slot reconciliation, continuous matched orders, daily equity risk, exact active-mark gzip files, complete fixed inference and promotion gates. Five synthetic tests pending. Original registered plan unchanged. No directional outcomes accessed remotely. First local experiment only after clean merged code and full regression pass; preserve result even if negative. No reserved access or live orders.

@@ -69,3 +69,6 @@ Profiler passed per operator, 2.632x gzip-inclusive synthetic. Fixed-point arith
 
 ### C2b checkpoint
 Grid benchmark exact both patterns. Native Polars price preparation component implemented; expected 182 tests, then benchmark_native_prices diverse/repeated. Price-only, not complete replay; no new dependency. Decide integration based on measurements, then separate preregistered historical engineering qualification and HYP-003 literature/design. No reserved data or historical rerun.
+
+### Current checkpoint — C2b closed
+182 tests verified locally; native price exact but not adopted due to measured overhead. See performance document. Proposed bounded historical engineering qualification in docs/PERFORMANCE_QUALIFICATION.md; implementation and registration pending. No Windows action until new qualification code and plan reviewed. Do not rerun HYP-002 or open reserved data. Return to new research after qualification.

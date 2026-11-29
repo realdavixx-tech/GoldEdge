@@ -78,3 +78,7 @@ Merge runner PR after CI; full suite expected 186 tests. Register python -m gold
 
 ### Current checkpoint — PERF-QUAL-001 passed
 Operator historical engineering exact match, 2.72x total cached, 2.71x grid, 28 days/1801550 ticks. Preserve report and ledger evidence; see docs/PERFORMANCE_QUALIFICATION.md. Cached provisional candidate only for compatible fixed-size time-only configurations; reference remains canonical, new designs require intended-use tests. Stop micro-optimization. Next High reasoning for HYP-003 independent literature screening (pre-2022 only), economic mechanism and preregistration before directional outcomes. No reserved data or paid challenge.
+
+### Current checkpoint · LIT-002 research handoff, 29 November 2026
+
+The [trading research library](research/lit-002/README.md) completes the next literature milestone. The first proposed directional question uses the externally observed payroll surprise. Its [84-date discovery inventory](research/lit-002/release-inventory.md) is ready for an availability-only audit. Start with original survey timestamps, coverage and rights. Run the sparse-design power check before any market-data join. Defer if the documented [HYP-003 gates](research/lit-002/hyp-003.md) fail. No strategy engine run or Windows command is due at this checkpoint. Use Medium for source collation and High for statistical design review. Consult the [ranked alternatives](research/lit-002/roadmap.md) if the proposal cannot proceed.

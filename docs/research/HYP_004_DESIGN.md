@@ -17,3 +17,6 @@ Power must be evaluated on synthetic event/day panels with abstention, serial de
 
 ## Next work
 Verify ORB-COV-001 local report/days hashes and ledger binding. Freeze synthetic power plan and quantify plausible effects and limitations. Review execution clock, entry cutoffs, cross-day carry, benchmark definitions and risk accounting. Implement synthetic adversarial tests (prefix invariance, strict range edges, cutoff, missing quotes, gap fills, delayed noon exit, no-trade and matched controls). Qualify intended-use optimizations separately or use original reference. Freeze final plan before price outcomes. No reserved data. No historical execution or registration in this documentation change.
+
+## Power review and design decisions
+See [HYP_004_POWER.md](HYP_004_POWER.md) for completed synthetic planning assessment and decision rationale. Retain proposed fixed signal, costs, size and research gates; no opposite arm, one candidate versus matched long, 95% one-sided basic lower bound and 20k draws. Positive absolute base and stress mean required without new income hurdle; no separate claim of economic sufficiency. Best-day/year removal positive mean each. Scenario-specific entry expiry is permitted, within-scenario matched clocks mandatory. Implementation and final registered protocol remain pending; no directional outcomes accessed.

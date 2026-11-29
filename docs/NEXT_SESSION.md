@@ -18,3 +18,6 @@ Operator reports PR36 done and Stage D saved report hash matches. E1 bounded acc
 
 ### E2 checkpoint
 E1 operator-confirmed 116 tests OK. E2 continuous replay implementation pending verification; run full regression suite (expected 122) and fixed 28-day flat-only CLI goldedge.continuous_replay --confirm-authorized. Expect 8064 decisions, zero orders, unchanged equity. Verify report and files. Then High reasoning for HYP-001 coverage/cost/risk and hypothesis preregistration; no directional historical P&L before freeze.
+
+### Current checkpoint — E2 flat pass
+Operator reports E2 continuous_flat_pass, 1801550 ticks, 8064 decisions, 27266 equity buckets, zero orders, 3.7036426s. Report and checksums in docs/BT_001.md. Verify report/artifact hashes and provide regression summary (122 expected); do not rerun successful smoke for documentation. Next High reasoning: consult master knowledge, review economic mechanism and counterevidence, freeze HYP-001 intended-use coverage, strategy, execution and inference before directional P&L. No reserved access, no new acquisition or live orders. Broker calibration outstanding.

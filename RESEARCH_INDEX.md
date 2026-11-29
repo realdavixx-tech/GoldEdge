@@ -38,3 +38,6 @@ E3 descriptive, operator-reported HYP-COV-001 attempt 76974c53-1741-4e0b-a82b-6e
 
 ### GE-MKT-006 supplemental timing review
 Parent review 7790ad96-9050-4dca-98cf-dbb23e171c20; 189/250 late exits within >5–10s, 58 >10–30s, 3 >30–60s; max 39.61s; no same-day censoring. Operator-reported, parent artifacts verified locally by review. Does not change gate, prove fillability or establish causal mechanism. [Review details](docs/HYP_001_DESIGN.md); [new intended-use proposal](docs/HYP_002_DESIGN.md).
+
+## GE-MKT-007 — half-hour timing feasibility
+E3 descriptive, operator-reported HYP-COV-002 c24a1976-774d-4930-ad6f-fb750ee0e024, [plan](experiments/hyp-cov-002.json), [results/hashes](docs/HYP_002_DESIGN.md). 2015–2021 XAUUSD, three NY morning slots, 30m observation/hold, 10s freshness, 250ms latency, 30s service windows. 5377/5481 joint-ready (98.10%), 5377/5377 timely exit proxies, 21 observed >60s gaps. All seven annual gates passed. 5s sensitivity fails 2015 entry readiness; primary unchanged. No guaranteed fills, profits, independent validation, or FTMO suitability; original failed HYP-COV-001 retained. HYP-002 is a new E0 directional research probe, [plan](experiments/hyp-002.json); not tested. Last review 2026-11-29.

@@ -1,0 +1,37 @@
+# GoldEdge Master Knowledge
+Last review: 2026-11-29. Read this first for relevant research, then retrieve only the supporting entries in [RESEARCH_INDEX.md](RESEARCH_INDEX.md). This is version-controlled external memory, not model retraining or execution authorization.
+
+## Established principles
+- Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
+- [Frozen research protocol](docs/RESEARCH.md) governs: preregistration, chronological splits, causal features, matched baselines, dependence-aware inference, multiplicity correction, economic hurdles and independent validation.
+- Directional predictability is not net profitability. Costs, execution, risk and exposure must be modeled independently. Observed equity is not a guarantee against unseen intragap losses.
+- Knowledge entries never approve trades. Deterministic independent risk and execution controls remain mandatory.
+- Preserve all raw data privately within applicable permissions; do not publish provider data or copyrighted full texts.
+
+## Current intelligence
+| ID | Finding | Evidence / limitation |
+|---|---|---|
+| GE-MKT-001 | XAUUSD chosen for V1 data suitability, not superiority of trading edge | E3; four-market screen inconclusive |
+| GE-MKT-002 | Weak five-minute midpoint reversal, pooled Pearson -0.02846; negative in seven years and four session groups | E3 descriptive; no significance or net returns established |
+| GE-MKT-003 | Extreme quoted spreads larger in volatile observed hours | E3 retrospective association, not prospective signal |
+| GE-MKT-004 | NY18 reopening proxy has elevated quoted spread tails | E3 reference-clock association, not confirmed universal schedule |
+| GE-MKT-005 | London/NY overlap has relatively high fresh-quote coverage | E3 provisional schedule and feed-specific |
+| GE-STAT-001 | Control search bias, temporal dependence and leakage | E1/E2; protocol, not strategy evidence |
+| GE-LIT-001–007 | Initial literature on intraday behavior, momentum, volatility, macro news and negative technical-rule evidence | E2 reported publications; access limitations, transfer untested |
+
+Local findings reflect operator-supplied outputs and hash checks, not remote inspection of the local archive or SQLite. See [index](RESEARCH_INDEX.md) for evidence and attempt IDs. No E4/E5 strategy finding, no demonstrated profitable strategy, no FTMO/deployment approval.
+
+## Evidence discipline
+E0 hypothesis/unverified; E1 mathematical/theoretical; E2 published empirical; E3 GoldEdge discovery support; E4 independent out-of-sample support; E5 prospective forward support. These are provenance categories, not an automatic ladder. Tag claim type and scope; separately assess statistical support, net profitability, robustness, FTMO suitability and deployment. Mark untested/inconclusive explicitly. See [knowledge policy](docs/KNOWLEDGE_POLICY.md).
+
+## Open questions and current gates
+- Does any mechanism survive paired quote-side costs, latency, additional fees and adverse fills? Five-minute effect is small; longer horizons mixed. No direction or parameter chosen solely from descriptive rankings.
+- DATA-QA-001 technical integrity passed; descriptive use limited; trading suitability inconclusive. Historical session and gap uncertainty persists.
+- BT-001 A–D implemented; seven-day flat integration passed per operator. Full strategy replay, independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).
+- Provider permission for private use operator-reported; funded use and expanded rights unverified.
+
+## Protected data
+2015–2021 discovery; 2022–2023 four walk-forward folds; 2024–2026 final sealed evaluation; 2027+ reserve, prospective only after freeze. No local reserved prices accessed per project record. Incidental public aggregate search exposure documented in LIT-001; do not claim total blindness. Screen literature before extracting period-specific findings. Preserve negative results and never recycle failed holdouts.
+
+## Session workflow
+Read master and index, consult canonical evidence, check checkpoint and registry, retrieve new sources only when needed, preregister empirical tests before outcomes, log results and update knowledge with limitations. Markdown/Git/SQLite first; defer vector search, RAG, ML and dashboard until justified.

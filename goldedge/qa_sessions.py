@@ -31,7 +31,9 @@ def ny(t):
 def local_to_utc(d,h):
     # Only 13/17/18/midnight endpoints, never ambiguous DST transition hours.
     naive=datetime.combine(d,time(h),UTC)
-    return naive-timedelta(hours=ny_offset(naive+timedelta(hours=6)))
+    options=[naive-timedelta(hours=o) for o in (-4,-5) if ny_offset(naive-timedelta(hours=o))==o]
+    require(len(options)==1,"Ambiguous or nonexistent local schedule endpoint")
+    return options[0]
 
 def holiday_name(d):
     y=d.year

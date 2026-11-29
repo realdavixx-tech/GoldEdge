@@ -85,3 +85,6 @@ The [trading research library](research/lit-002/README.md) completes the next li
 
 ### Current checkpoint — mechanism triage 001
 LIT-002 merged. Payroll HYP-003 remains proposed only, deferred on practical feasibility grounds, not rejected. See research/MECHANISM_TRIAGE_001.md for power illustration, new source review and separate E0 session-range breakout candidate. Next freeze an outcome-blind timestamp-only intended-use protocol for that candidate; no price crossing/return study yet. Use High for design, Medium for implementation. General trading encyclopedia to continue separately when Work allowance permits. No Windows action until a new registered diagnostic is ready.
+
+### Current checkpoint — ORB-COV-001
+Fixed timestamp-only morning range diagnostic implemented, plan experiments/orb-cov-001.json, method research/ORB_COV_001.md. Merge after CI, expected 193 regression tests. Register python -m goldedge.orb_cov --register then run with --confirm-authorized --confirm-frozen. No price outcomes, no payroll audit, no reserved data. Evaluate annual timing gate before any directional design. No rerun to tune coverage.

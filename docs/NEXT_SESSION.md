@@ -27,3 +27,6 @@ See docs/HYP_001_DESIGN.md and experiments/hyp-cov-001.json. Proposed conditiona
 
 ### HYP-COV-001 implementation checkpoint
 Operator reports plan registered. Run full regression suite (129 expected), then python -m goldedge.hyp_cov --confirm-authorized. Preserve all yearly gate results and dated slot records; no tuning coverage after outcomes or directional evaluation. See docs/HYP_001_DESIGN.md.
+
+### Current checkpoint — HYP-COV-001 inconclusive
+Attempt 76974c53-1741-4e0b-a82b-6e412aab430e completed diagnostic but failed fixed annual gates in 2015, 2018, 2019. See docs/HYP_001_DESIGN.md for exact metrics and hashes. HYP-001 P&L blocked. Verify report and slots hashes and inspect existing timestamp-only failure inventory by date and clock, without changing the original thresholds or deleting years. No new quote processing needed for this review. Document confirmed provider closures separately; any changed design requires new registered plan. No reserved access.

@@ -28,8 +28,8 @@ def prepare_prices(bids, asks, stress=False):
     # Guard before integer conversion; large off-grid rows cannot overflow.
     for side in ("bid", "ask"):
         df = df.with_columns(
-            pl.when(pl.col(side) <= MAX_PRICE).then(pl.col(side)).otherwise(0.0)
-            .mul(SCALE).round(0).cast(pl.Int64).alias(side + "_u"))
+            (pl.when(pl.col(side) <= MAX_PRICE).then(pl.col(side)).otherwise(0.0)
+            * SCALE).round(0).cast(pl.Int64).alias(side + "_u"))
     b, a = pl.col("bid_u"), pl.col("ask_u")
     valid = ((pl.col("bid") <= MAX_PRICE) & (pl.col("ask") <= MAX_PRICE) &
              (pl.col("bid") == b / SCALE) & (pl.col("ask") == a / SCALE))
@@ -41,10 +41,7 @@ def prepare_prices(bids, asks, stress=False):
         # outside its accepted positive bounded domain.
         valid = valid & (b > 0) & (a <= int(MAX_PRICE*SCALE))
     shift = 200 if stress else 100
-    df = df.with_columns(valid.alias("native"),
-        (b/SCALE).alias("adjusted_bid"), (a/SCALE).alias("adjusted_ask"),
-        (((a+shift+19)//20)/100).alias("buy"),
-        (((b-shift)//20)/100).alias("sell"))
+    df = df.with_columns(valid.alias("native"))
     # Polars division by constants can use reciprocal multiplication.
     # Preserve Python's exact correctly rounded float semantics using integer
     # output columns and conversion in Python, not trusting native float output.
@@ -53,13 +50,11 @@ def prepare_prices(bids, asks, stress=False):
     out=[]
     native=0
     slip=.10 if stress else .05
-    for row in df.select("bid","ask","native","ab_u","aa_u","buy_c","sell_c").iter_rows():
-        bid,ask,ok,bu,au,bc,sc=row
+    for row in df.select("bid","ask","native","bid_u","ask_u","ab_u","aa_u","buy_c","sell_c").iter_rows():
+        bid,ask,ok,bi,ai,bu,au,bc,sc=row
         # Revalidate grid using Python division, not native float equality.
         # Native false negatives go through Decimal. No approximate inputs.
         if ok:
-            bi=round(bid*SCALE)
-            ai=round(ask*SCALE)
             ok=(bid==bi/SCALE and ask==ai/SCALE)
         if ok:
             adj_b,adj_a=bu/SCALE,au/SCALE

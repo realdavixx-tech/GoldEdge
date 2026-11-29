@@ -1,0 +1,8 @@
+{
+  "id": "PERF-QUAL-002",
+  "kind": "engineering",
+  "question": "Does checkpointed breakout execution exactly reproduce reference state and active mark bytes on a bounded historical engineering workload?",
+  "inputs": "Fixed verified discovery archive, 2019-01-07 through 2019-02-03 inclusive, 1801550 ticks, 28 days, 20 weekdays. No reserved partition.",
+  "method": "Reference and eight-worker checkpointed replay, then verified checkpoint reuse. Time-only synthetic orders every weekday at 10:00 New York, alternating ordinal parity, matched long and short placebo; fixed 11:00 cutoff and noon exit. No market-derived signals. Compare canonical full state and decompressed mark SHA256, record overlapping loading/reduction and wall time. Fail closed on unsafe carry. One registered attempt.",
+  "decision_rule": "Completed only if all three executions match exact hashes and counts, each scenario has 20 submitted signal groups and nonzero closed groups, full tick and calendar counts, unchanged code/plan/manifest. No profitability, trading suitability or universal equivalence claim."
+}

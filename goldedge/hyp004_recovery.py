@@ -11,9 +11,7 @@ import time
 import multiprocessing as mp
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import ExitStack,contextmanager,closing
-from pathlib import Path
-from uuid import uuid4
+from contextlib import ExitStack,contextmanager
 from . import ledger
 from . import hyp004_runner as h
 from .continuous_checkpoint import pack,restore,paths
@@ -26,7 +24,6 @@ from .perf_qual_continuous import ID as QUAL_ID
 CHUNK=7
 QUAL_ATTEMPT="ecdd00a5-8a77-448c-8408-2f2d54f96358"
 QUAL_SHA="2f4fd8d7eac96fffacc52092d7bf585b8d48ac184344510322ff8af9918bd1fc"
-ORIGINAL_PLAN_SHA=""
 
 @contextmanager
 def controller_lock(path):
@@ -55,7 +52,7 @@ def authorize(records,plan,base=h.BASE,qual_root=None):
     old=old[0]
     incident=base/(ATTEMPT+".incident.json")
     sha=digest(incident)
-    require(old["evidence"]["incident_sha256"]==sha,"Incident hash mismatch")
+    require(old["evidence"]["incident_sha256"]==sha and old["metadata"]["manifest_sha256"]==h.MANIFEST_SHA and old["metadata"]["coverage_report_sha256"]==h.REPORT_SHA and old["metadata"]["coverage_days_sha256"]==h.DAYS_SHA,"Incident provenance mismatch")
     e=json.loads(incident.read_bytes())
     require(e["attempt"]==ATTEMPT and e["classification"]=="operator_reported_native_crash" and
             e["strategy_conclusion"] is None and e["original_metadata"]==old["metadata"],"Incident mismatch")
@@ -119,7 +116,6 @@ def chain(root,identity,days=h.DAYS,execute=None):
     ticks=0
     dates=[]
     counts=Counter()
-    missing=False
     total=(len(days)+CHUNK-1)//CHUNK
     # Reject a hole before launching any worker or overwriting a fragment.
     present=[(root/f"{i:06d}.json").exists() for i in range(total)]
@@ -206,6 +202,7 @@ def run(resume):
                 digest(h.SOURCE/"manifest.json")==h.MANIFEST_SHA,"Provenance changed")
         h.bind_coverage(list(ledger.history()))
         authorize(list(ledger.history()),plan)
+        # Never expose a result before the full denominator and provenance gates.
         result=h.evaluate(runs,dates)
         winner="breakout" if result["status"]=="accepted" else None
         report={**result,"attempt":attempt,"recovery_identity":identity,"checkpoint_tail_sha256":tail,

@@ -103,3 +103,6 @@ Operator output continuous_flat_pass, Jan 7–Feb 3 2019 inclusive, 28 days (24 
 
 ## HYP-001 design and pre-P&L coverage gate | 2026-11-29
 PR39 merged per operator; knowledge/checkpoint confirmed on main. Consulted existing QA and LIT-001, added two pre-2022 mechanism sources (abstract/metadata only): Nagel 2012 and Hendershott/Menkveld 2014. Proposed conditional five-minute reversal after large spread-relative moves, fixed NY daytime clock; no strategy frozen or evaluated. HYP-COV-001 preregistration file freezes timing-only diagnostic and explicit per-year engineering tolerances before new coverage outcomes; registration and implementation pending. No strategy P&L, reserved prices or new market acquisition. E2 hashes and exact local test count still to verify.
+
+## HYP-COV-001 implementation
+Operator reports registered. Timestamp-only diagnostic implemented without price movement or P&L calculations. Exact frozen schedule/age/latency windows and annual gates, per-slot dated records and hashes. Seven synthetic tests pending CI/local; no outcomes yet. Any annual gate failure blocks proposed HYP-001 design. No reserved access.

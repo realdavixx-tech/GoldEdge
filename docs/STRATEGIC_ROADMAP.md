@@ -27,3 +27,6 @@ ML after simple baselines: logistic regression, RF, XGBoost, LightGBM, HMM for f
 
 ## Operations
 Windows i9-13900KF/32GB/RTX3080; Polars, Parquet, bounded CPU parallelism, GPU only if justified. Pi4 optional later monitoring; VPS only if deployment merits. Plus: Medium/Instant routine, High critical research/statistics/risk, stronger only as needed; no subscription upgrade absent bottleneck. Prefer free/open-source. Preserve Git/registry/raw/failed attempts. Review academic/current official sources where material. Distinguish reported vs independently verified facts, proposals, blockers and user actions. Update docs after milestones.
+
+## GoldEdge Knowledge
+Permanent external research memory: MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/KNOWLEDGE_POLICY.md. Evidence classifications E0–E5 with separate statistical/economic/robustness/FTMO/deployment axes. Preserve contrary evidence and leakage disclosures. Reuse canonical literature and experiment records; no RAG/vector infrastructure until justified, no AI execution authority. Integrate incremental knowledge updates without delaying backtesting gates.

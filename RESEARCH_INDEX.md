@@ -35,3 +35,6 @@ Canonical metadata, source URLs, authors, publication dates, sample details wher
 
 ## GE-MKT-006 — intended-use timing feasibility
 E3 descriptive, operator-reported HYP-COV-001 attempt 76974c53-1741-4e0b-a82b-6e412aab430e; [frozen plan](experiments/hyp-cov-001.json), [outcome and hashes](docs/HYP_001_DESIGN.md). XAUUSD 2015–2021, 12 NY weekday slots/day, 5m observation/hold, 10s freshness, 250ms delay and 5s quote-arrival windows. 21282/21924 joint-ready, 21032/21282 exit proxy available; annual gates fail 2015/2018/2019. Provisional schedule; no actual fills, P&L, stop risk, or causal reason for missing quotes established. Profitability untested, robustness limited, FTMO inconclusive, deployment not approved. Original design blocked. Reviewed 2026-11-29.
+
+### GE-MKT-006 supplemental timing review
+Parent review 7790ad96-9050-4dca-98cf-dbb23e171c20; 189/250 late exits within >5–10s, 58 >10–30s, 3 >30–60s; max 39.61s; no same-day censoring. Operator-reported, parent artifacts verified locally by review. Does not change gate, prove fillability or establish causal mechanism. [Review details](docs/HYP_001_DESIGN.md); [new intended-use proposal](docs/HYP_002_DESIGN.md).

@@ -25,7 +25,7 @@ Local findings reflect operator-supplied outputs and hash checks, not remote ins
 E0 hypothesis/unverified; E1 mathematical/theoretical; E2 published empirical; E3 GoldEdge discovery support; E4 independent out-of-sample support; E5 prospective forward support. These are provenance categories, not an automatic ladder. Tag claim type and scope; separately assess statistical support, net profitability, robustness, FTMO suitability and deployment. Mark untested/inconclusive explicitly. See [knowledge policy](docs/KNOWLEDGE_POLICY.md).
 
 ## Open questions and current gates
-- HYP-COV-001 timing gate inconclusive (GE-MKT-006): 4/7 years passed; original five-minute conditional reversal design blocked pending coverage review. No directional performance tested.
+- HYP-COV-001 timing gate inconclusive (GE-MKT-006): 4/7 years passed; original five-minute conditional reversal design blocked. All 250 late exits had a later same-day quote (max 39.61s); original 2015 readiness failure persists. New half-hour intended-use proposal HYP-COV-002, not yet tested. No directional performance tested.
 - Does any mechanism survive paired quote-side costs, latency, additional fees and adverse fills? Five-minute effect is small; longer horizons mixed. No direction or parameter chosen solely from descriptive rankings.
 - DATA-QA-001 technical integrity passed; descriptive use limited; trading suitability inconclusive. Historical session and gap uncertainty persists.
 - BT-001 A–E2 implemented; seven-day and 28-day continuous flat integration passed per operator. Full strategy replay, independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).

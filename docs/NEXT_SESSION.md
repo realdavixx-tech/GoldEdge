@@ -94,3 +94,6 @@ Operator all7 annual timing gates, 1800/1827 ready, base/stress minute entry pro
 
 ### Current checkpoint — HYP-004 power review completed
 Read research/HYP_004_POWER.md and HYP_004_DESIGN.md. Synthetic 1500 panels/7500 scenario evaluations, conditional power only. Retain proposed design and gates, one candidate only. Next Medium reasoning: implement fixed-noon execution, strict cutoff and causal breakout signal, single-arm bootstrap, local coverage binding and adversarial synthetic tests. Final protocol and registration after review. No historical strategy execution yet, no reserved access. No local NumPy installation required unless reproducing optional planning script.
+
+### HYP-004 core implementation
+Core and single-candidate inference implemented; expected 206 tests. Merge after CI, run regression suite. No historical CLI yet. Next continuous account runner, coverage binding and promotion gates; review before final registration. Keep original execution engine unchanged; use new reference arithmetic, no optimization claims.

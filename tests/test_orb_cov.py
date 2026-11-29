@@ -34,7 +34,8 @@ class ORBCoverageTests(unittest.TestCase):
     def test_full_day_and_empty(self):
         day=date(2019,1,7)
         (a,b,c,d),_=clocks(day)
-        stamps=list(range(a,d+1000,1000))
+        # Noon itself cannot satisfy the positive exit latency.
+        stamps=list(range(a,d+2000,1000))
         row=day_row(day,stamps,[])
         counts=Counter()
         add(counts,row)
@@ -63,4 +64,18 @@ class ORBCoverageTests(unittest.TestCase):
         counts=Counter()
         add(counts,row)
         self.assertEqual(summary(counts)["reference_closed"],1)
+        self.assertFalse(summary(counts)["gate_pass"])
+
+    def test_noon_quote_is_not_exit_fill(self):
+        day=date(2019,1,7)
+        (a,b,c,d),_=clocks(day)
+        stamps=list(range(a,d+1000,1000))
+        row=day_row(day,stamps,[])
+        self.assertEqual(row["range_10s"],"range_ready")
+        counts=Counter()
+        add(counts,row)
+        for name in ("base","stress"):
+            self.assertFalse(row[name+"_exit_available"])
+            self.assertTrue(row[name+"_exit_censored"])
+            self.assertIsNone(row[name+"_exit_delay_ms"])
         self.assertFalse(summary(counts)["gate_pass"])

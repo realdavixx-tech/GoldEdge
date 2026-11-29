@@ -155,3 +155,6 @@ Grid synthetic gzip exact on both price patterns: diverse 3.756x reference and 1
 
 ## C2b measured / engineering qualification proposal
 Operator confirms 182 tests and exact native price equivalence. Native slower than best scalar in both workloads; rejected integration, preserved code and timings. Proposed separate 28-day discovery-only engineering comparison of reference/grid/cached with outcome-independent orders and no aggregate financial outcomes. See docs/PERFORMANCE_QUALIFICATION.md. Not registered or run; no reserved access. Next implement/freeze qualification, then HYP-003 independent research.
+
+## PERF-QUAL-001 implementation
+Frozen 28-day outcome-independent engineering plan, reference/cached/grid comparison, verified archive, gzip and canonical state hashes, no aggregate profitability or inference. Four synthetic tests including carry, missing day and mismatch. Expected 186 tests. Pending CI, local registration and execution. No HYP-002 rerun or reserved data.

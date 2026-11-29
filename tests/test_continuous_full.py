@@ -52,3 +52,27 @@ class ContinuousFullTests(unittest.TestCase):
             path.with_suffix(".holiday-empty").write_text("unverified")
             with self.assertRaises(ValueError):
                 inspect(day,root)
+
+    def test_resume_hashes(self):
+        from goldedge.continuous_full import reuse_day, digest, write_json, FRAMES
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            day=date(2015,1,1)
+            raw=root/"00.csv"
+            raw.write_bytes(b"synthetic")
+            raw.with_suffix(".sha256").write_text(digest(raw))
+            source=root/"source"
+            source.mkdir()
+            target=root/"target"
+            self.assertIsNone(reuse_day(day,raw,source,target))
+            names=["ticks.parquet",*(f"M{m}.parquet" for m in FRAMES)]
+            for name in names:
+                (source/name).write_bytes(name.encode())
+            row={"date":str(day),"raw_sha256":digest(raw),"raw_bytes":raw.stat().st_size,
+                 "ticks":1,"files":{name:digest(source/name) for name in names}}
+            write_json(source/"day.json",row)
+            self.assertEqual(reuse_day(day,raw,source,target),row)
+            self.assertEqual(digest(target/"ticks.parquet"),row["files"]["ticks.parquet"])
+            (source/"ticks.parquet").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                reuse_day(day,raw,source,root/"other")

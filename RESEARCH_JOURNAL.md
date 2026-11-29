@@ -173,3 +173,6 @@ Operator report 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa timing_gate_pass, 299464400
 
 ## HYP-004 synthetic power review | 2026-11-29
 Executed standalone synthetic planning analysis with NumPy2.3.5, 1500 panels and five paired mean scenarios, 1999 circular bootstrap draws, no historical data. Preserved script and outputs in docs/research/HYP_004_POWER.md. Statistical detectability conditional on synthetic noise/turnover/cost assumptions; no intraday risk simulation. Retain single candidate, fixed paired hurdle and original proposed gates; next implement noon-clock execution and single-arm inference, qualify synthetically before registration. No reserved access.
+
+## HYP-004 core implementation
+Streaming strict range trigger, fixed noon execution, matched breakout/long/placebo, single-arm inference and twelve synthetic tests added. No archive loader or historical run. CI pending, runner/coverage binding/final preregistration outstanding. Existing HYP-002 unchanged.

@@ -37,3 +37,6 @@ User-reported qualification output: attempt 3eaeb11d-ce3a-4c8d-b518-06413bc00d6a
 
 ## DATA-CONT-001 and DATA-CONT-002
 User reports engineering_pass for attempt 845c9cb7-5757-42f0-8110-49a5235fef8f: 515264 ticks, five valid days, 29377293 raw bytes, 2563296 tick Parquet bytes, 1.89572 seconds conversion. Recurring ~3609-second gaps Mon–Thu, Friday last quote 21:59:56 UTC; closure classification unverified. No tied timestamp pairs. Local manifest not independently inspected. DATA-CONT-002 freezes 2557 calendar days (2015–2021), bounded serial requests and explicit missing evidence; no reserved-period access. Engineering accounting does not prove completeness. No strategy inference.
+
+## DATA-CONT-002 completion and DATA-QA-001 design | 2026-11-29
+Operator reported complete archive accounting (2176 saved, 369 weekend empty, 10 holiday empty, 2 reviewed empty, 0 pending) and verified checksums. Parallel attempt 44abfe93-04b1-45c2-988c-42307e33be72: 299464400 ticks, 17052970209 raw bytes, 1538381059 tick Parquet bytes, 154.6575272 s, 8 workers. Local registry and manifest reconciliation pending. Original sequential run interrupted; preserve it. Strategic roadmap added; DATA-QA-001 proposed before inspecting new distributions. Coverage thresholds remain unresolved, not fabricated. No new price data or strategy outcomes inspected.

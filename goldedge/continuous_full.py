@@ -1,5 +1,6 @@
 """DATA-CONT-002: offline discovery-only archive audit and conversion."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -19,17 +20,33 @@ def digest(path):
         return hashlib.file_digest(f,"sha256").hexdigest()
 
 
+def holiday_candidates():
+    with (ROOT/"experiments"/"xauusd-holiday-candidates.csv").open(encoding="utf-8",newline="") as f:
+        rows=list(csv.DictReader(f))
+    result={date.fromisoformat(r["date"]):r["holiday"] for r in rows}
+    if len(result)!=len(rows) or any(d not in DAYS or not name.strip() for d,name in result.items()):
+        raise ValueError("Invalid holiday candidate calendar")
+    return result
+
+
 def inspect(day,raw=RAW,verify=False):
     path=raw/"XAUUSD"/str(day)/"00.csv"
     sha=path.with_suffix(".sha256")
     empty=path.with_suffix(".empty")
     reviewed=path.with_suffix(".reviewed-empty")
+    holiday=path.with_suffix(".holiday-empty")
+    if sum(p.exists() for p in (empty,reviewed,holiday))>1:
+        raise ValueError("Conflicting missing markers: "+str(day))
     if path.exists() or sha.exists():
-        if empty.exists() or reviewed.exists() or not path.is_file() or not sha.is_file():
+        if empty.exists() or reviewed.exists() or holiday.exists() or not path.is_file() or not sha.is_file():
             raise ValueError("Incomplete/conflicting archive: "+str(day))
         if verify and digest(path)!=sha.read_text(encoding="ascii").strip():
             raise ValueError("Checksum mismatch: "+str(day))
         return "saved",path
+    if holiday.exists():
+        if day not in holiday_candidates() or not holiday.read_text(encoding="utf-8").strip():
+            raise ValueError("Invalid holiday evidence: "+str(day))
+        return "holiday_empty_unverified",holiday
     if reviewed.exists():
         if not reviewed.read_text(encoding="utf-8").strip():
             raise ValueError("Missing review evidence: "+str(day))

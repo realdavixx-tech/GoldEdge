@@ -191,6 +191,7 @@ def run(resume):
             attempt=ledger.start(h.ID,{"recovery_identity":identity,"user_attested_authorization":True})
         out=h.BASE/attempt
         out.mkdir(parents=True,exist_ok=True)
+        require(not (out/"report.json").exists(),"Final report already exists; reconcile ledger manually, no repeat evaluation")
         print("HYP-004 recovery attempt "+attempt,flush=True)
         start=time.monotonic()
         # An interrupted controller leaves this same attempt unfinished. No automatic retry.

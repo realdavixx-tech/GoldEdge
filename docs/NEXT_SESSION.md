@@ -24,3 +24,6 @@ Operator reports E2 continuous_flat_pass, 1801550 ticks, 8064 decisions, 27266 e
 
 ### HYP-001 design checkpoint
 See docs/HYP_001_DESIGN.md and experiments/hyp-cov-001.json. Proposed conditional reversal only, not frozen HYP-001. Register HYP-COV-001 before implementing/running the timing-only diagnostic; no strategy returns. Verify E2 artifact hashes and regression count. If coverage gate passes, review residual gaps and freeze complete directional hypothesis, cost stress, risk, baseline and inference before P&L. If inconclusive, preserve result and redesign prospectively or remediate. No reserved access.
+
+### HYP-COV-001 implementation checkpoint
+Operator reports plan registered. Run full regression suite (129 expected), then python -m goldedge.hyp_cov --confirm-authorized. Preserve all yearly gate results and dated slot records; no tuning coverage after outcomes or directional evaluation. See docs/HYP_001_DESIGN.md.

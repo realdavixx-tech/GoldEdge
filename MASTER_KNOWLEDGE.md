@@ -37,3 +37,9 @@ E0 hypothesis/unverified; E1 mathematical/theoretical; E2 published empirical; E
 
 ## Session workflow
 Read master and index, consult canonical evidence, check checkpoint and registry, retrieve new sources only when needed, preregister empirical tests before outcomes, log results and update knowledge with limitations. Markdown/Git/SQLite first; defer vector search, RAG, ML and dashboard until justified.
+
+## LIT-002 research decision · 29 November 2026
+
+[Trading research library](docs/research/lit-002/README.md) adds 18 E2 study cards, nine candidate mechanisms and their competing explanations. The [four-market transfer assessment](docs/research/lit-002/market-transfer.md) keeps instrument selection open. On gold, the fast initial futures reaction to public releases limits the case for a later executable drift. Publication-level support for volatility forecasting, venue leadership or an immediate price jump does not establish net directional predictability.
+
+**HYP-003 is an E0 proposal.** Audit the 2015–2021 payroll release and contemporaneous survey records before any price join. All 84 release dates are indexed. Uniform forecast provenance, power, delayed net drift and funded-account suitability are open. HYP-002 remains rejected. The [hypothesis memo](docs/research/lit-002/hyp-003.md), [negative library](docs/research/lit-002/negative.md) and [ranked backlog](docs/research/lit-002/roadmap.md) record what would stop or advance each idea.

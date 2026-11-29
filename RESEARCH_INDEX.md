@@ -44,3 +44,30 @@ E3 descriptive, operator-reported HYP-COV-002 c24a1976-774d-4930-ad6f-fb750ee0e0
 
 ## GE-MKT-008 — negative directional discovery
 E3 negative evidence; [HYP-002 results and hashes](docs/HYP_002_RESULTS.md), [frozen plan](experiments/hyp-002.json). Operator-reported 3388 matched trades per arm, 1827 weekdays, 2015–2021 XAUUSD. Reversal and continuation rejected: base net -$15968.80/-$16850.40, stress -$31976.90/-$32765.60, Holm adjusted p=1 both, drawdown fails. Reversal midpoint gross +$439.095 versus modeled friction $16407.895. No independent validation, actual cost calibration, FTMO suitability or deployment approval. Narrow result only; no retuning or holdout access. Reviewed 2026-11-29.
+
+## LIT-002 · trading intelligence, reviewed 29 November 2026
+
+Each entry is E2 for the published study and its specified population. Access, sample, statistical inference, cost assumptions, contradictory findings and economic limits are recorded on the linked card. None has an independently validated GoldEdge payoff. The separate [methods and practitioner register](docs/research/lit-002/methods.md) identifies the theoretical and practitioner claims.
+
+| Project ID | Original source | Evidence card |
+|---|---|---|
+| GE-LIT-010 | Elder, Miao & Ramchander (2012) | [S01 · Gold and scheduled information](docs/research/lit-002/empirical.md#s01) |
+| GE-LIT-011 | Roache & Rossi (2009) | [S02 · Daily macro sensitivity as a competing interpretation](docs/research/lit-002/empirical.md#s02) |
+| GE-LIT-012 | Andersen et al. (2002/2003) | [S03 · FX information arrival](docs/research/lit-002/empirical.md#s03) |
+| GE-LIT-013 | Hauptfleisch, Putniņš & Lucey (2016) | [S04 · Where gold information enters prices](docs/research/lit-002/empirical.md#s04) |
+| GE-LIT-014 | Krohn, Mueller & Whelan (2021 working paper) | [S05 · Inventory around institutional clocks](docs/research/lit-002/empirical.md#s05) |
+| GE-LIT-015 | Evans & Lyons (2002) | [S06 · Signed FX flow](docs/research/lit-002/empirical.md#s06) |
+| GE-LIT-016 | Cont, Kukanov & Stoikov (2010/2014) | [S07 · Order-book imbalance](docs/research/lit-002/empirical.md#s07) |
+| GE-LIT-017 | Moskowitz, Ooi & Pedersen (2012) | [S08 · Slow trend across asset classes](docs/research/lit-002/empirical.md#s08) |
+| GE-LIT-018 | Huang et al. (2020) | [S09 · Slow trend under a stronger null](docs/research/lit-002/empirical.md#s09) |
+| GE-LIT-019 | Gatev, Goetzmann & Rouwenhorst (2006) | [S10 · Relative-value convergence](docs/research/lit-002/empirical.md#s10) |
+| GE-LIT-020 | Do & Faff (2012) | [S11 · Convergence after realistic frictions](docs/research/lit-002/empirical.md#s11) |
+| GE-LIT-021 | Brock, Lakonishok & LeBaron (1992) | [S12 · Range-break rules and the size of the search](docs/research/lit-002/empirical.md#s12) |
+| GE-LIT-022 | Park & Irwin (2010) | [S13 · Rule-mining counterexample in futures](docs/research/lit-002/empirical.md#s13) |
+| GE-LIT-023 | Corsi (2009) | [S14 · Volatility across horizons](docs/research/lit-002/empirical.md#s14) |
+| GE-LIT-024 | DeMiguel, Garlappi & Uppal (2007/2009) | [S15 · Portfolio estimation risk](docs/research/lit-002/empirical.md#s15) |
+| GE-LIT-025 | Moreira & Muir (2017) | [S16 · Volatility as a sizing input](docs/research/lit-002/empirical.md#s16) |
+| GE-LIT-026 | Cederburg et al. (2020) | [S17 · Real-time challenge to volatility timing](docs/research/lit-002/empirical.md#s17) |
+| GE-LIT-027 | Hasbrouck (2003) | [S18 · Where US equity indices incorporate news](docs/research/lit-002/empirical.md#s18) |
+
+Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal queue](docs/research/lit-002/roadmap.md). [HYP-003](docs/research/lit-002/hyp-003.md) has a public [release inventory](docs/research/lit-002/release-inventory.md) and no registered market-data result. The [negative library](docs/research/lit-002/negative.md) records rejection scope, contrary evidence and reopening conditions. Use the dated [FTMO operations reference](docs/research/lit-002/provider.md) solely for account constraints.

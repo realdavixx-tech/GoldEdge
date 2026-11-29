@@ -131,3 +131,6 @@ Operator reports registered. Added fixed signal and matched-order core, adverse 
 
 ## HYP-002 implementation B | 2026-11-29
 Operator reports core done, main confirmed. Added discovery runner with fixed source and coverage bindings, calendar/slot reconciliation, continuous matched orders, daily equity risk, exact active-mark gzip files, complete fixed inference and promotion gates. Five synthetic tests pending. Original registered plan unchanged. No directional outcomes accessed remotely. First local experiment only after clean merged code and full regression pass; preserve result even if negative. No reserved access or live orders.
+
+## Performance Engine V2 stage A | 2026-11-29
+Operator confirms 155 tests passed; HYP-002 reference experiment running. Separate branch adds synthetic-only fast replay sharing identical-direction execution states, cached exact Decimal rounding and NY dates, avoids per-tick snapshot allocation, compares full trade/risk state and exact CSV mark hash. Six tests and two synthetic benchmark patterns. No historical results inspected, no speed benchmark performed yet, no change to reference runner or plan. Do not merge/pull while HYP-002 active because code hash includes new modules. See docs/PERFORMANCE_ENGINE.md.

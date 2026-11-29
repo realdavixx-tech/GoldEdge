@@ -1,0 +1,30 @@
+# GoldEdge Research Index
+Last review 2026-11-29. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+
+## Market intelligence
+All entries E3 descriptive operator-reported; no independent statistical confirmation or profitable trade test. Net profitability untested, FTMO suitability inconclusive, deployment not approved.
+
+- **GE-MKT-001 — instrument selection.** GOLD-001, 102/112 qualified hours, all 8 strata pass on XAUUSD 2015–2021. MARKET-003 common cross-market comparison inconclusive. Source [Phase 0](docs/PHASE_0_RESULTS.md), [journal](RESEARCH_JOURNAL.md), [protocol](experiments/gold001.json). Data coverage not expected return. No validated market superiority.
+- **GE-MKT-002 — short-horizon reversal.** BEHAV-001, attempt f1a402ad-20b5-4db2-b0f4-e5ce0e2f4717, report at local/behav-001/results/<attempt>/report.json; operator reported registry hash match. 2015–2021 XAUUSD, UTC aligned nonoverlapping midpoint log returns, latest strictly prior quote, 10s primary freshness, provisional open reference, retrospective exclusion of >60s internal quote gaps. 454880 usable 5m blocks, 438970 adjacent pairs, Pearson -0.028459; negative in all seven UTC years and four session groups; ages 5/10/60s -0.02669/-0.02846/-0.02960. Longer horizons mixed yearly sign. Not independent replicates, no inference, missingness may bias, no economic costs applied. Mean absolute 5m move 3.443 log bps vs aggregate reference spread 2.292 bps (not paired costs). Possible liquidity pressure or quote effects E0, not proven; HYP-001 not frozen. [BEHAV protocol](experiments/behav-001.json), [method](docs/BEHAV_001.md), [journal](RESEARCH_JOURNAL.md). Robustness limited to descriptive group/age/gap comparisons.
+- **GE-MKT-003 — volatility and spread tails.** DATA-QA-001 spread_activity attempt bde1c40d-5bdb-46d3-8d89-e0fc324d909d. 299464400 quotes; observed UTC hour realized log variance quartiles, 2015–2021. Top quartile quote-weighted spread P99 USD [1.21,1.22] vs bottom [.49,.50]. Full-hour rank uses hindsight; feed specific, not causal volatility filter. 2020 mean spread higher than 2019, no causal attribution. [method](docs/QA_SPREAD_METHOD.md), [journal](RESEARCH_JOURNAL.md). No economic strategy test.
+- **GE-MKT-004 — reopening proxy.** Same attempt, NY18 hour P99 USD [1.71,1.72] vs other hours excluding NY16/17/18 [.82,.83]. Proxy, no confirmed universal provider reopening schedule. Quote-weighted, not fill cost or trade recommendation. [method](docs/QA_SPREAD_METHOD.md).
+- **GE-MKT-005 — quote freshness.** DATA-QA-001 decision_clock d274b401-ae17-46b0-a1d1-c3fb1eb69563, 2015–2021, strict prior quote, 10s age; overlap 98.35% vs all provisional open marks 94.86% (2511090 open marks). Calendar not fully verified; freshness not executability. [method](docs/QA_CLOCK_METHOD.md), [qualification](docs/QA_QUALIFICATION_REVIEW.md).
+
+## Literature
+Canonical metadata, source URLs, authors, publication dates, sample details where accessible, access limitations and negative evidence in [LIT-001](docs/LIT_001.md). E2 means published empirical evidence as reported by screened source, not independently reproduced or fully reviewed. All last reviewed 2026-11-29; no transfer of ETF/futures effects to XAUUSD assumed. Cost assumptions and details not available from abstracts remain unknown. No local validation or deployment.
+| ID | Canonical row in LIT-001 | Relevance / counterweight |
+|---|---|---|
+| GE-LIT-001 | Batten et al. 2017 | Precious-metal intraday seasonality; different feed and period; BEHAV/QA |
+| GE-LIT-002 | Xu et al. 2020 | Commodity ETF intraday predictability; venue and timing differences; possible HYP-001 |
+| GE-LIT-003 | Gao et al. 2018 | Equity ETF early/late momentum incl overnight; no next-bar gold proof |
+| GE-LIT-004 | Andersen & Bollerslev 1997 | Clock-time volatility adjustment; no directional edge |
+| GE-LIT-005 | What moves the gold market? 2001 | Macro releases and COMEX volatility; direction unproven |
+| GE-LIT-006 | China's gold technical trading study | Negative OOS/cost evidence, different venue; source full-text blocked; publication year/metadata recheck before reuse given pre-2022 screening constraint |
+| GE-LIT-007 | Sullivan et al. 1999 | Data snooping and bootstrap; GE-STAT-001 |
+
+## Methodology and engineering
+- **GE-STAT-001** E1/E2: [research protocol](docs/RESEARCH.md) and GE-LIT-007. Predeclare family, matched exposure baseline, chronological purging, block resampling and Holm adjustment. No guarantee of validity absent assumptions; implementation/inference pending.
+- **GE-EXEC-001** engineering evidence, not financial E4/E5: [BT-001](docs/BT_001.md), quote-side replay, latency, observed equity and gaps. No broker calibration. Stage D flat-only pass.
+- Risk and FTMO assumptions: [data and execution](docs/DATA_AND_EXECUTION.md), [roadmap](docs/STRATEGIC_ROADMAP.md), [protocol](docs/RESEARCH.md). Verify current rules before deployment.
+- Negative/inconclusive: initial common-market screen and MARKET-003 inconclusive; see [Phase 0](docs/PHASE_0_RESULTS.md). No directional hypotheses rejected or accepted yet. Preserve future failures in registry and journal.
+- Canonical registry: experiments/registry.sqlite3; plans experiments/*.json; [journal](RESEARCH_JOURNAL.md); [checkpoint](docs/NEXT_SESSION.md). Local database not independently inspected remotely.

@@ -115,3 +115,6 @@ Operator reports PR64 merged/local steps done, exact incident hash not supplied.
 
 ### PERF-QUAL-002
 Synthetic scaling passed all worker counts, provisional eight workers. New fixed historical engineering qualification (not HYP-004): python -m goldedge.perf_qual_v3 --register then python -X faulthandler -m goldedge.perf_qual_v3 --confirm-authorized --confirm-frozen. Expected228 tests. Compare full state and audit hashes; no profitability output. Historical continuous carry and controlled recovery authorization still pending; do not rerun HYP-004. Record report hash and timings after local run.
+
+### Continuous recovery
+PERF-QUAL-002 passed operator report; see PERFORMANCE_ENGINE.md for hashes and timings. Continuous checkpoint prototype now preserves active positions and exact account state across isolated synthetic chunks. Four tests expected232; CI pending. Next qualify continuous historical adapter on fixed engineering interval and bound state storage, then explicitly authorize linked HYP-004 recovery. No historical hypothesis rerun yet.

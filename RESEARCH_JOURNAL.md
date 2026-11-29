@@ -185,3 +185,6 @@ Frozen single-candidate discovery plan, exact source and ORB evidence binding, f
 
 ## HYP-004 native interruption | 2026-11-29
 Operator reported attempt 770f2e52-1c2d-4cce-8a1e-7c9ffce9d806 access violation in python313.dll, 1700/2557 progress, last decision 2019-10-21, no report. No empirical conclusion. Preserve partial bytes; local incident recorder pending operator execution. Atomic checkpoint foundation added; actual resume/worker orchestration and equivalence qualification pending. No strategy modification or outcome inspection.
+
+### HYP-004 recovery policy (2026-11-29)
+PERF-QUAL-003 operator-reported pass, attempt ecdd00a5-8a77-448c-8408-2f2d54f96358, report SHA 2f4fd8d7eac96fffacc52092d7bf585b8d48ac184344510322ff8af9918bd1fc. Authorize one explicitly confirmed linked recovery attempt after recorded native-crash error, not a research retest. Frozen HYP-004 plan, discovery partition, original decision/evaluation functions unchanged; no interim outcome review or tuning. Original partial files verified and retained, new attempt starts from day one. Same-attempt checkpoint resume only; no extra attempts or post-result rerun. CI and full run pending. See PERFORMANCE_ENGINE.md for engineering limits.

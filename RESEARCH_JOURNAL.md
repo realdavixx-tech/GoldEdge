@@ -79,3 +79,6 @@ Operator reports BEHAV-001 hash OK. 5m Pearson negative 7/7 UTC years and 4/4 cl
 
 ## BT-001 Stage B account replay
 Operator reported Stage A done; exact regression count not supplied. Added synthetic single-instrument chronological account replay: one active order, overlap rejection, explicit expiry, net settled balance, observed liquidation equity and drawdown, trade/event records, fixed lot cap and latched equity floor entry guard. Eight new tests; local/CI execution not yet verified. No forced liquidation, broker cash accounting, daily reset or FTMO risk certification. No historical or reserved price access. Next independent synthetic signal scheduling and risk policy before historical P&L.
+
+## BT-001 Stage C signal clock
+Operator reports Stage B done; exact test count not supplied. Added synthetic fixed-clock scheduler with strictly preceding fresh quotes, immutable consecutive observation history, stale reset, independent direction callback and account order guard, recorded abstentions and terminal unresolved state. Eight synthetic tests added, execution pending. Callback purity required, no sandbox. No historical prices or reserved data accessed. No directional strategy or FTMO approval.

@@ -71,3 +71,8 @@ Each entry is E2 for the published study and its specified population. Access, s
 | GE-LIT-027 | Hasbrouck (2003) | [S18 · Where US equity indices incorporate news](docs/research/lit-002/empirical.md#s18) |
 
 Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal queue](docs/research/lit-002/roadmap.md). [HYP-003](docs/research/lit-002/hyp-003.md) has a public [release inventory](docs/research/lit-002/release-inventory.md) and no registered market-data result. The [negative library](docs/research/lit-002/negative.md) records rejection scope, contrary evidence and reopening conditions. Use the dated [FTMO operations reference](docs/research/lit-002/provider.md) solely for account constraints.
+
+## Supplemental mechanism triage
+- GE-LIT-028 E2 published evidence: Holmberg, Lönnbark & Lundström (2013), crude oil futures 1983–2011 ORB threshold rule, DOI 10.1016/j.frl.2012.09.001. Abstract and published paper excerpts reviewed; PDF visual inspection unavailable. Daily OHLC-based threshold-fill assumptions, no executable GoldEdge evidence. See [triage and limitations](docs/research/MECHANISM_TRIAGE_001.md).
+- GE-LIT-029 E1/E2 methodology: Patton (2011), volatility forecast comparison using imperfect volatility proxies, abstract review; https://ideas.repec.org/a/eee/econom/v160y2011i1p246-256.html . Risk model methodology, not directional edge.
+- [Mechanism triage 001](docs/research/MECHANISM_TRIAGE_001.md) E0: defer payroll proposal, review independent session-range breakout feasibility before any directional outcomes, keep all LIT-002 candidates and negative evidence.

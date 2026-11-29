@@ -158,3 +158,6 @@ Operator confirms 182 tests and exact native price equivalence. Native slower th
 
 ## PERF-QUAL-001 implementation
 Frozen 28-day outcome-independent engineering plan, reference/cached/grid comparison, verified archive, gzip and canonical state hashes, no aggregate profitability or inference. Four synthetic tests including carry, missing day and mismatch. Expected 186 tests. Pending CI, local registration and execution. No HYP-002 rerun or reserved data.
+
+## PERF-QUAL-001 completed
+Operator report fc7933ab-98e1-49ca-82b1-e46073a33e14 engineering_exact_match. 28 days, 1801550 ticks per engine, exact hashes, zero issues, 20 closed groups each scenario. Total 2.72x cached/2.71x grid; single measurements fixed order. Bounded engineering only; no profitability inference or deployment approval. See docs/PERFORMANCE_QUALIFICATION.md. Pause optimization and return to HYP-003 independent research. Report/registry hash confirmation pending.

@@ -1,12 +1,17 @@
-"""HYP-004 discovery runner components. No historical CLI until protocol freeze."""
+"""HYP-004 frozen discovery-only runner. No broker or reserved data access."""
+import argparse
 import csv
+import gzip
+import time
+from contextlib import ExitStack
 import json
 import math
 from collections import Counter
 from datetime import datetime,timezone
 from . import ledger
-from .continuous_full import DAYS,digest
-from .data_qa import SOURCE_ID,require
+from .continuous_full import DAYS,digest,write_json
+from .data_qa import SOURCE,SOURCE_ID,require
+from .discovery_replay import DiscoveryArchive,bounds
 from .hyp002_runner import EquityPath,local_date,process_day,MANIFEST_SHA
 from .hyp004_core import ARMS,SCENARIOS,RangeSignal,MatchedBreakout
 from .orb_cov import day_row
@@ -204,3 +209,139 @@ def evaluate(runs,dates):
     inference=None if any(issues.values()) else infer(dates,differences)
     status,checks=promotion(summaries,inference,issues)
     return {"status":status,"summaries":summaries,"issues":issues,"inference":inference,"checks":checks}
+
+
+ID="HYP-004"
+PLAN=ledger.ROOT/"experiments"/"hyp-004.json"
+BASE=ledger.ROOT/"local"/"hyp-004"/"results"
+
+
+def registered_plan(records,plan):
+    require(plan["id"]==ID and any(r["plan"]==ID and r["spec"]==plan for r in records),
+            "Register exact HYP-004 plan first")
+    require(not any(r["plan"]==ID and r["attempt"] is not None for r in records),
+            "Existing HYP-004 attempt; review before any repeat")
+
+
+def replay_archive(archive,coverage,runs,writer,days=DAYS,progress=None):
+    """Fixed calendar only; coverage is consumed once, including no-trade days."""
+    require(tuple(days)==tuple(DAYS),"Discovery calendar must remain fixed")
+    counts=Counter()
+    dates=[]
+    ticks=0
+    for i,day in enumerate(days,1):
+        status,n,stream=archive.day(day)
+        quotes=list(stream)
+        require(len(quotes)==n,"Daily tick count mismatch")
+        ticks+=n
+        row=None
+        if day.weekday()<5:
+            d=str(day)
+            dates.append(d)
+            row=decision(day,quotes,status,coverage.pop(d))
+            counts[row["reason"]]+=1
+            writer.write(json.dumps(row,allow_nan=False)+"\n")
+        replay_day(day,quotes,row,runs)
+        if progress is not None:
+            progress(i,ticks)
+    require(ticks==299464400 and len(dates)==1827 and not coverage and
+            sum(counts.values())==1827,"Archive/day denominator mismatch")
+    for r in runs.values():
+        r.terminal(bounds(days[-1])[1]-1)
+        require(r.counts["signal"]==counts["signal"],"Signal denominator mismatch")
+    return dates,counts,ticks
+
+
+def preserve(out,runs,partial=False):
+    prefix="partial_" if partial else ""
+    for k,r in runs.items():
+        write_json(out/(k+"_"+prefix+"trades.json"),r.records)
+        write_json(out/(k+"_"+prefix+"daily.json"),{a:p.daily for a,p in r.paths.items()})
+        if partial and r.active is not None:
+            t=r.active.last_ts if r.active.last_ts is not None else r.active.decision_ms
+            write_json(out/(k+"_partial_active.json"),r.active.snapshot(t))
+
+
+def run():
+    plan=json.loads(PLAN.read_text(encoding="utf-8"))
+    records=list(ledger.history())
+    registered_plan(records,plan)
+    plan_sha=digest(PLAN)
+    code_sha=ledger.code_hash()
+    require(digest(SOURCE/"manifest.json")==MANIFEST_SHA,"Manifest mismatch")
+    coverage=bind_coverage(records)
+    archive=DiscoveryArchive()
+    attempt=ledger.start(ID,{"plan_sha256":plan_sha,"manifest_sha256":MANIFEST_SHA,
+        "coverage_attempt":COV_ID,"coverage_report_sha256":REPORT_SHA,
+        "coverage_days_sha256":DAYS_SHA,"source_attempt":SOURCE_ID,
+        "user_attested_authorization":True})
+    out=BASE/attempt
+    out.mkdir(parents=True)
+    path=out/"report.json"
+    started=time.monotonic()
+    runs={k:BreakoutRun(v) for k,v in SCENARIOS.items()}
+    progress_state={"days":0,"ticks":0}
+    def progress(i,ticks):
+        progress_state.update(days=i,ticks=ticks)
+        if i%100==0 or i==len(DAYS):
+            print(f"{ID} replay {i}/{len(DAYS)} calendar days",flush=True)
+    try:
+        with ExitStack() as stack:
+            f=stack.enter_context((out/"decisions.jsonl").open("x",encoding="utf-8"))
+            for k,r in runs.items():
+                stream=stack.enter_context(gzip.open(out/(k+"_active_marks.csv.gz"),
+                    "xt",encoding="utf-8",newline="",compresslevel=1))
+                r.mark_writer=csv.writer(stream)
+                r.mark_writer.writerow(["quote_ms","decision_ms",*ARMS])
+            dates,counts,ticks=replay_archive(archive,coverage,runs,f,progress=progress)
+        preserve(out,runs)
+        result=evaluate(runs,dates)
+        require(digest(PLAN)==plan_sha and ledger.code_hash()==code_sha and
+                digest(SOURCE/"manifest.json")==MANIFEST_SHA,"Provenance changed during run")
+        bind_coverage(list(ledger.history()))
+        winner="breakout" if result["status"]=="accepted" else None
+        report={**result,"attempt":attempt,"provisional_candidate":winner,
+            "source_attempt":SOURCE_ID,"coverage_attempt":COV_ID,"ticks":ticks,
+            "weekday_rows":len(dates),"signal_counts":dict(counts),
+            "scenario_counts":{k:dict(r.counts) for k,r in runs.items()},
+            "plan_sha256":plan_sha,"code_sha256":code_sha,"manifest_sha256":MANIFEST_SHA,
+            "coverage_report_sha256":REPORT_SHA,"coverage_days_sha256":DAYS_SHA,
+            "files":{p.name:digest(p) for p in sorted(out.iterdir())},
+            "elapsed_seconds":time.monotonic()-started,"trading_suitability":"inconclusive",
+            "limitations":"Discovery only; fixed size, hypothetical costs, no protective stop. Observed equity is not a continuous risk bound. No FTMO or deployment approval."}
+        write_json(path,report)
+        ledger.finish(attempt,result["status"],{"report_sha256":digest(path),
+            "candidate":winner,"trading_suitability":"inconclusive"})
+    except BaseException as exc:
+        preserve(out,runs,partial=True)
+        write_json(path,{"status":"error","attempt":attempt,"detail":str(exc),
+            "progress":progress_state,"issues":{k:r.issues for k,r in runs.items()}})
+        ledger.finish(attempt,"error",{"report_sha256":digest(path),"error_type":type(exc).__name__})
+        raise
+    print(json.dumps({**report,"report":str(path),"report_sha256":digest(path)},indent=2))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--register",action="store_true")
+    p.add_argument("--verify-coverage",action="store_true")
+    p.add_argument("--confirm-authorized",action="store_true")
+    p.add_argument("--confirm-frozen",action="store_true")
+    a=p.parse_args()
+    if a.verify_coverage:
+        coverage=bind_coverage(list(ledger.history()))
+        print(json.dumps({"status":"coverage_verified","days":len(coverage),
+            "report_sha256":REPORT_SHA,"days_sha256":DAYS_SHA},indent=2))
+        return
+    if a.register:
+        bind_coverage(list(ledger.history()))
+        ledger.register(json.loads(PLAN.read_text(encoding="utf-8")))
+        print("Registered "+ID)
+        return
+    if not a.confirm_authorized or not a.confirm_frozen:
+        p.error("Confirm private research authorization and frozen tested implementation")
+    run()
+
+
+if __name__=="__main__":
+    main()

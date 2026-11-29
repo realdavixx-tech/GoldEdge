@@ -51,3 +51,6 @@ Core merged per operator/main. Full fixed historical runner implemented, expecte
 
 ### Parallel engineering checkpoint — Performance Engine V2 A
 HYP-002 running, 155 tests passed per operator. Experimental fast replay and synthetic benchmark on separate branch; do not merge/pull until current run ends and evidence preserved. See docs/PERFORMANCE_ENGINE.md. Expected 161 tests after merge, benchmark both repeated/diverse patterns; no historical rerun, no deployment or performance claim before equivalence. Continue HYP-002 interpretation independently.
+
+### Performance B1 checkpoint
+PR49 expanded to include multicore synthetic benchmark. After reference attempt completes and evidence is preserved, merge if CI passes, expected 164 tests; run both Stage A benchmark patterns and python -m goldedge.parallel_benchmark --workers 1 2 4 --replicates 20000. No production integration or full historical repeat yet.

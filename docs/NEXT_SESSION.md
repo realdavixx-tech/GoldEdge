@@ -103,3 +103,6 @@ Continuous account/coverage/promotion components implemented, five tests, expect
 
 ### Current checkpoint — HYP-004 frozen discovery runner
 Final protocol and CLI implemented, expected 214 tests. Merge after CI, pull and test, verify coverage using python -m goldedge.hyp004_runner --verify-coverage, register with --register, then execute once with --confirm-authorized --confirm-frozen. Do not modify code or run concurrent attempts. Preserve report and seven artifact hashes; High reasoning for outcome review. No reserved data or funded trading.
+
+### Parallel engineering checkpoint — V3
+While HYP-004 reference runs, reusable shared execution and cached breakout adapter plus synthetic gzip benchmark implemented on separate PR. Do not merge/pull until reference result and hashes preserved. Expected 218 tests, then benchmark_breakout diverse/repeated. No historical qualification yet, no strategy changes. Reusable batching and risk reduction later if useful.

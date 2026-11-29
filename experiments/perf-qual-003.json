@@ -1,0 +1,8 @@
+{
+  "id": "PERF-QUAL-003",
+  "kind": "engineering",
+  "question": "Does interrupted continuous checkpoint replay exactly reproduce the reference on the previously fixed historical engineering interval?",
+  "inputs": "Verified discovery archive January 7 to February 3 2019 inclusive, 1801550 ticks, 28 days, 20 weekday time-only groups; no reserved data.",
+  "method": "Use PERF-QUAL-002 predetermined directions and clocks, reference replay, seven-calendar-day sequential isolated chunks. Deliberately terminate second chunk before checkpoint, restart and verify committed first chunk unchanged, load only missing chunks. Compare full serialized state, decompressed audit hashes, coverage and order counts.",
+  "decision_rule": "Completed only for exact equality, full denominators, nonvacuous closed groups, exactly one reused chunk, unchanged first checkpoint and provenance. No profitability inference or HYP-004 authorization."
+}

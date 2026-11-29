@@ -85,3 +85,9 @@ Operator reports Stage B done; exact test count not supplied. Added synthetic fi
 
 ## BT-001 Stage D discovery integration
 Stage C files confirmed on main; local regression count not reported. Added fixed discovery-only manifest/QA/BEHAV-bound quote loader and Jan 7–13 2019 flat-only integration smoke. Strict bytes SHA, schema, counts, day bounds, chronological order; missing dates explicit. Eight synthetic tests pending. No directional historical callback in CLI, no strategy P&L, no reserved data access. Account equity storage bounded by daily smoke; full replay requires streaming state and frozen strategy/coverage/cost protocol.
+
+## BT-001 Stage D pass and GoldEdge Knowledge | 2026-11-29
+Operator reports PR35 merged and flat_integration_pass Jan7–13 2019, 516659 ticks, 2016 decisions, zero orders, .978943s; report UUID 3868c799-0b8d-4fd2-a2e6-e6913528234c, SHA256 7b6a26e66d51e8badb8cd62dc534b67056cb8af4cabb86d6d21366ef1e6b8211. Local report not independently inspected; test count not supplied. No strategy evidence. User mandates GoldEdge Knowledge external memory; master/index/policy link canonical LIT-001, QA and BEHAV evidence, separate evidence and deployment axes, literature leakage screening, preserve negative results. No advanced AI infrastructure. Updated stale handoff. Next bounded historical replay architecture and preregistration; no reserved access.
+
+## CI dependency correction — 2026-11-29
+PR36 Actions run 46270414420: both OS jobs ran 111 tests, four errors (missing Polars in discovery replay tests) and three skips. Workflow previously installed Python only. Added pinned Polars 2.2.0 installation (recorded local version) and runtime import check before full suite on both OSs. No test exclusions or research code changes. New CI result pending; do not merge until checks pass. Historical flat smoke result unchanged.

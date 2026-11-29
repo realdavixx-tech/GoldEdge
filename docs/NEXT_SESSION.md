@@ -112,3 +112,6 @@ Native crash operator report, no final result. Preserve original partial artifac
 
 ### V3 checkpointed batches prototype
 Operator reports PR64 merged/local steps done, exact incident hash not supplied. New synthetic spawn/checkpoint/reducer prototype and four tests, expected225. Merge after CI, test and run checkpoint_breakout with --days 10 --ticks-per-trade 10000 --workers 4 --pattern diverse --output local/checkpoint-bench-v3, repeat for warm resume. No historical rerun. Next qualify storage/performance and historical loader/continuous carry path; original interrupted attempt stays preserved.
+
+### PERF-QUAL-002
+Synthetic scaling passed all worker counts, provisional eight workers. New fixed historical engineering qualification (not HYP-004): python -m goldedge.perf_qual_v3 --register then python -X faulthandler -m goldedge.perf_qual_v3 --confirm-authorized --confirm-frozen. Expected228 tests. Compare full state and audit hashes; no profitability output. Historical continuous carry and controlled recovery authorization still pending; do not rerun HYP-004. Record report hash and timings after local run.

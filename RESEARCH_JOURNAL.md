@@ -143,3 +143,6 @@ Experimental bounded daily execution worker batches with exact chronological par
 
 ## HYP-002 completed — rejected | 2026-11-29
 Operator 155 tests OK and console report aec7fa96-6b46-416b-9a78-49fa6faddb0a. 299464400 ticks, 3388 closed per active arm/scenario, 1827 weekdays, no reported issues; 1768.54s. Both candidates fail paired, base, stress, cumulative risk gates. No candidate advances. GE-MKT-008 and docs/HYP_002_RESULTS.md record results and reported hashes. Preserve local evidence, verify before merging performance PR49. No repeat, no reserved access or real orders.
+
+## Performance V2 A/B measured
+Operator reports exact synthetic matches: A repeated 4.486x, diverse 2.788x; B1 scenario 1.349x, bootstrap 1.725x; B2 best 2.719x at 4 workers, no benefit at 8/16 in single measurements. HYP-002 all seven artifact hashes verified. See docs/PERFORMANCE_ENGINE.md for timings/limitations. New gzip-inclusive profiler and two tests pending CI. No historical rerun, no production approval.

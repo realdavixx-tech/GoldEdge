@@ -76,3 +76,5 @@ Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal 
 - GE-LIT-028 E2 published evidence: Holmberg, Lönnbark & Lundström (2013), crude oil futures 1983–2011 ORB threshold rule, DOI 10.1016/j.frl.2012.09.001. Abstract and published paper excerpts reviewed; PDF visual inspection unavailable. Daily OHLC-based threshold-fill assumptions, no executable GoldEdge evidence. See [triage and limitations](docs/research/MECHANISM_TRIAGE_001.md).
 - GE-LIT-029 E1/E2 methodology: Patton (2011), volatility forecast comparison using imperfect volatility proxies, abstract review; https://ideas.repec.org/a/eee/econom/v160y2011i1p246-256.html . Risk model methodology, not directional edge.
 - [Mechanism triage 001](docs/research/MECHANISM_TRIAGE_001.md) E0: defer payroll proposal, review independent session-range breakout feasibility before any directional outcomes, keep all LIT-002 candidates and negative evidence.
+
+- [ORB-COV-001](docs/research/ORB_COV_001.md): frozen E0 intended-use timestamp diagnostic for session-range candidate; implementation pending local execution. No return or strategy evidence. [Plan](experiments/orb-cov-001.json).

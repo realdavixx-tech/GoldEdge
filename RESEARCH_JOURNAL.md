@@ -161,3 +161,6 @@ Frozen 28-day outcome-independent engineering plan, reference/cached/grid compar
 
 ## PERF-QUAL-001 completed
 Operator report fc7933ab-98e1-49ca-82b1-e46073a33e14 engineering_exact_match. 28 days, 1801550 ticks per engine, exact hashes, zero issues, 20 closed groups each scenario. Total 2.72x cached/2.71x grid; single measurements fixed order. Bounded engineering only; no profitability inference or deployment approval. See docs/PERFORMANCE_QUALIFICATION.md. Pause optimization and return to HYP-003 independent research. Report/registry hash confirmation pending.
+
+## Mechanism triage 001 | 2026-11-29
+LIT-002 merged; deferred unregistered payroll proposal, not empirically rejected. Reviewed nine mechanisms, illustrative event-level normal-approximation power and pre-2022 ORB evidence. New session-range breakout candidate E0 only, exact clock/entry/exit/risk design pending. No local prices, reserved data, forecast audit or registration. See docs/research/MECHANISM_TRIAGE_001.md for source access, incidental public search exposure and next steps.

@@ -27,7 +27,7 @@ E0 hypothesis/unverified; E1 mathematical/theoretical; E2 published empirical; E
 ## Open questions and current gates
 - Does any mechanism survive paired quote-side costs, latency, additional fees and adverse fills? Five-minute effect is small; longer horizons mixed. No direction or parameter chosen solely from descriptive rankings.
 - DATA-QA-001 technical integrity passed; descriptive use limited; trading suitability inconclusive. Historical session and gap uncertainty persists.
-- BT-001 A–D implemented; seven-day flat integration passed per operator. Full strategy replay, independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).
+- BT-001 A–E2 implemented; seven-day and 28-day continuous flat integration passed per operator. Full strategy replay, independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).
 - Provider permission for private use operator-reported; funded use and expanded rights unverified.
 
 ## Protected data

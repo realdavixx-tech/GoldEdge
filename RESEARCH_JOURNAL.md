@@ -182,3 +182,6 @@ Added coverage hash/ledger binding and daily reconciliation, continuous account 
 
 ## HYP-004 final protocol and orchestration
 Frozen single-candidate discovery plan, exact source and ORB evidence binding, full historical CLI and seven artifact hashes plus partial evidence, three guard tests. CI/local qualification pending. No historical run, no reserved data, no registration performed remotely. Single-process operator execution; no concurrent attempt guarantee from shared ledger API.
+
+## HYP-004 native interruption | 2026-11-29
+Operator reported attempt 770f2e52-1c2d-4cce-8a1e-7c9ffce9d806 access violation in python313.dll, 1700/2557 progress, last decision 2019-10-21, no report. No empirical conclusion. Preserve partial bytes; local incident recorder pending operator execution. Atomic checkpoint foundation added; actual resume/worker orchestration and equivalence qualification pending. No strategy modification or outcome inspection.

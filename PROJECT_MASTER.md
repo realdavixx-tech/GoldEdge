@@ -2,13 +2,13 @@
 
 **Mandate.** Independently discover robust, sustainable automated trading edges suitable for FTMO. The eligible unit can be a single instrument/strategy or a portfolio. The project name is historical. The first candidate universe is XAUUSD, EURUSD, US500 and US100.
 
-**Current decision.** No market or strategy has earned selection. Phase 0 is under way on historical discovery quotes. See **docs/PHASE_0_RESULTS.md** for actual measurements and the decision, and **docs/MARKET_SELECTION.md** for methodology. Phase 1 provides the offline research environment. No capital is committed.
+**Current decision.** XAUUSD is the V1 primary research instrument based on data suitability (GOLD-001); no trading edge established. Discovery acquisition and conversion are complete per local operator output; DATA-QA-001 is next. See **docs/PHASE_0_RESULTS.md** for actual measurements and the decision, and **docs/MARKET_SELECTION.md** for methodology. Phase 1 provides the offline research environment. No capital is committed.
 
 | Phase | Evidence needed to progress |
 |---|---|
 | 0. Market selection research | Verify feeds, compare costs against volatility on common dates, audit quote freshness and broker terms. Freeze the selection procedure before validation |
 | 1. Infrastructure | Runnable environment, durable registry, repeatable synthetic checks, source register and frozen data boundaries |
-| 2. Data qualification | Four market feeds, UTC clocks and venue mappings reconciled; representative coverage and gap audits; immutable dataset manifest; account-specific cost specification or explicit scenario bounds |
+| 2. Data qualification | Primary research feed, UTC clocks and venue mappings reconciled; representative coverage and gap audits; immutable dataset manifest; account-specific cost specification or explicit scenario bounds |
 | 3. Discovery | Logged descriptive work on 2015–2021 only; one mechanism with a falsifiable prediction, baseline, economic hurdle and specified risk budget |
 | 4. Validation | Frozen expanding walk-forward pipeline and one untouched 2024–2026 evaluation; reproducible net performance and uncertainty after selection adjustment |
 | 5. Risk and forward demo | Pathwise breach analysis, two-phase targets and constraints, adverse fills and measured forward execution with an untouched demo test |
@@ -26,3 +26,6 @@
 ## Continue here
 
 Start with the Windows steps in **README.md**. **docs/PHASE_0_RESULTS.md** is the current handoff; **docs/DATA_AND_EXECUTION.md** covers broker specifications and costs. **docs/RESEARCH.md** governs statistical decisions. **RESEARCH_JOURNAL.md** gives a readable handoff; **experiments/registry.sqlite3** is the authoritative run history. Keep both successful and rejected ideas. A negative result can save a paid evaluation fee.
+
+## Strategic roadmap amendment — 2026-11-29
+See docs/STRATEGIC_ROADMAP.md for the V1–V4 scope and research principles; docs/NEXT_SESSION.md for the completed archive checkpoint. The frozen statistical protocol in docs/RESEARCH.md remains in force. DATA-QA-001 is the immediate milestone.

@@ -152,3 +152,6 @@ Gzip-inclusive synthetic profiler exact match, 150075 quotes, 8.4255757s referen
 
 ## C2a measured / C2b implementation
 Grid synthetic gzip exact on both price patterns: diverse 3.756x reference and 1.444x cached; repeated 3.874x reference but .929x cached. Retain both. Native Polars batched price preparation prototype and five tests added, pending CI and operator measurement; no native replay or historical adoption. See performance document.
+
+## C2b measured / engineering qualification proposal
+Operator confirms 182 tests and exact native price equivalence. Native slower than best scalar in both workloads; rejected integration, preserved code and timings. Proposed separate 28-day discovery-only engineering comparison of reference/grid/cached with outcome-independent orders and no aggregate financial outcomes. See docs/PERFORMANCE_QUALIFICATION.md. Not registered or run; no reserved access. Next implement/freeze qualification, then HYP-003 independent research.

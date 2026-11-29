@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -37,7 +38,7 @@ class RecoveryTests(unittest.TestCase):
             db=root/"test.sqlite"
             ledger.register({"id":"HYP-004","kind":"test","question":"test","inputs":"test",
                              "method":"test","decision_rule":"test"},db)
-            with ledger.connection(db) as con:
+            with closing(ledger.connection(db)) as con, con:
                 con.execute("INSERT INTO attempts VALUES (?, ?, ?, ?)",(ATTEMPT,"HYP-004","test","{}"))
             folder=root/ATTEMPT
             folder.mkdir()

@@ -45,3 +45,6 @@ All seven annual timing gates passed per operator, 5377/5481 ready, 100% exit pr
 
 ### HYP-002 implementation A checkpoint
 Operator reports plan registered. Synthetic signal, paired execution and inference cores implemented; expected 150 tests after PR merge. Do not run directional historical evaluation yet. Next integrate full discovery-only runner with all artifact hashes, exact coverage reconciliation, daily and per-slot audit, overnight/overlap handling, risk and minimum-sample screens, flat/long/placebo and all frozen gates. No plan tuning. Medium engineering, High for interpreting eventual results.
+
+### Current checkpoint — HYP-002 runner
+Core merged per operator/main. Full fixed historical runner implemented, expected 155 regression tests. After both CI checks pass, merge and pull, run full local suite, check clean tracked tree and confirm private authorization and frozen code. Run python -m goldedge.hyp002_runner --confirm-authorized --confirm-frozen once. Preserve report, compressed active marks and all audit artifacts; no repeat after any attempt without review. Send report output for High reasoning interpretation. No reserved access, no paid challenge or actual trades. If errors, do not rerun or edit plan before documenting.

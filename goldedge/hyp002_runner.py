@@ -1,11 +1,13 @@
 """HYP-002 discovery-only runner. No broker connection or live orders."""
 import argparse
 import csv
+import gzip
 import json
 import math
 import time
 from bisect import bisect_left
-from collections import Counter, defaultdict
+from collections import Counter
+from contextlib import ExitStack
 from datetime import datetime, timezone, timedelta
 from . import ledger
 from .continuous_full import DAYS,digest,write_json
@@ -105,8 +107,9 @@ class EquityPath:
 
 class ScenarioRun:
     """Process active quotes only; while flat equity is unchanged exactly."""
-    def __init__(self,scenario):
+    def __init__(self,scenario,mark_writer=None):
         self.scenario=scenario
+        self.mark_writer=mark_writer
         self.paths={a:EquityPath() for a in ALL_ARMS}
         self.active=None
         self.active_row=None
@@ -142,6 +145,12 @@ class ScenarioRun:
                 entry,exit=v["entry"],v["exit"]
                 if local_date(entry[0])!=local_date(exit[0]):
                     self.issue("overnight_trade",t)
+                fills=[e for e in v["events"] if e["kind"] in ("entry_fill","exit_fill")]
+                require(len(fills)==2,"Fill audit mismatch")
+                mids=[(e["bid"]+e["ask"])/2 for e in fills]
+                v["mid_gross_usd"]=v["direction"]*10*(mids[1]-mids[0])
+                v["execution_cost_usd"]=v["mid_gross_usd"]-v["gross_usd"]
+                require(v["execution_cost_usd"]>=-1e-8,"Negative adverse execution cost")
                 self.paths[a].settle(d,v["net_closed_pnl"])
         self.records.append({**s,"signal":self.active_row})
         self.active=None
@@ -161,6 +170,8 @@ class ScenarioRun:
                     x["kind"]=="overnight_exposure" for x in self.issues):
                     self.issue("overnight_exposure",q.ts)
                 self.paths[a].mark(d,self.paths[a].balance+r.last_mark)
+        if self.mark_writer is not None and all(r.entry is not None for r in m.replays.values()):
+            self.mark_writer.writerow([q.ts,m.decision_ms,*(self.paths[a].equity for a in ARMS)])
         self.finish(q.ts)
     def boundary(self,t):
         self.advance(t)
@@ -216,6 +227,8 @@ def metrics(run,dates):
                 "mean_daily_initial_capital_return":net/len(dates)/INITIAL,
                 "gross_usd":math.fsum(x["gross_usd"] for x in trades),
                 "commission_usd":math.fsum(x["commission_usd"] for x in trades),
+                "mid_gross_usd":math.fsum(x["mid_gross_usd"] for x in trades),
+                "execution_cost_usd":math.fsum(x["execution_cost_usd"] for x in trades),
                 "closed_trades":len(trades),"longs":sum(x["direction"]==1 for x in trades),
                 "shorts":sum(x["direction"]==-1 for x in trades),
                 "mean_net_trade_usd":math.fsum(pnl)/len(pnl) if pnl else None,
@@ -276,7 +289,12 @@ def run():
     signals_count=Counter()
     ticks=0
     try:
-        with (out/"decisions.jsonl").open("x",encoding="utf-8") as f:
+        with ExitStack() as stack:
+            f=stack.enter_context((out/"decisions.jsonl").open("x",encoding="utf-8"))
+            for k,r in runs.items():
+                stream=stack.enter_context(gzip.open(out/(k+"_active_marks.csv.gz"),"xt",encoding="utf-8",newline="",compresslevel=1))
+                r.mark_writer=csv.writer(stream)
+                r.mark_writer.writerow(["quote_ms","decision_ms",*ARMS])
             for index,day in enumerate(DAYS,1):
                 status,n,stream=archive.day(day)
                 quotes=list(stream)
@@ -328,6 +346,8 @@ def run():
     except BaseException as exc:
         for k,r in runs.items():
             write_json(out/(k+"_partial_trades.json"),r.records)
+            if r.active is not None:
+                write_json(out/(k+"_partial_active.json"),r.active.snapshot(r.active.last_ts or r.active.decision_ms))
             write_json(out/(k+"_partial_daily.json"),{a:p.daily for a,p in r.paths.items()})
         write_json(path,{"status":"error","detail":str(exc),"ticks_processed":ticks,
                         "issues":{k:r.issues for k,r in runs.items()}})

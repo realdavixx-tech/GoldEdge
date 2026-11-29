@@ -118,3 +118,6 @@ Synthetic scaling passed all worker counts, provisional eight workers. New fixed
 
 ### Continuous recovery
 PERF-QUAL-002 passed operator report; see PERFORMANCE_ENGINE.md for hashes and timings. Continuous checkpoint prototype now preserves active positions and exact account state across isolated synthetic chunks. Four tests expected232; CI pending. Next qualify continuous historical adapter on fixed engineering interval and bound state storage, then explicitly authorize linked HYP-004 recovery. No historical hypothesis rerun yet.
+
+### PERF-QUAL-003
+PR67 merged and tests operator-reported complete. New fixed historical continuous crash qualification, expected235 tests. Run python -m goldedge.perf_qual_continuous --register then python -X faulthandler -m goldedge.perf_qual_continuous --confirm-authorized --confirm-frozen. Deliberate child crash expected internally, final engineering_exact_match and reused=1. Next full archive runner and explicit recovery authorization. No HYP-004 rerun.

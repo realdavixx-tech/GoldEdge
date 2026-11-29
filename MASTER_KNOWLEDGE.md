@@ -52,3 +52,7 @@ GE-MKT-009 E3 descriptive operator-reported: fixed NY 09:30–10 range, 10–11 
 
 ## HYP-004 planning checkpoint
 [Synthetic power assessment](docs/research/HYP_004_POWER.md) supports proceeding to implementation of a single breakout candidate, not a claim of actual power or positive returns. Moderate synthetic profile statistical pass 63.2% at $5/day and 99.6% at $7.50/day; joint gate depends heavily on costs, no intraday risk simulated. Retain $2.50/day paired hurdle, positive base/stress absolute net, single-arm 95% lower bound, no tuning. Execution qualification and final registration pending.
+
+## General trading reference · encyclopedia edition 1
+
+For general trading questions start with the [encyclopedia](docs/encyclopedia/README.md) or [lookup by strategy and indicator](docs/encyclopedia/catalog.md). Its 42 strategy and 44 indicator entries cover multiple asset classes, with dedicated execution, risk, derivatives, behavioral and quantitative modules. Use the [evidence ledger](docs/encyclopedia/evidence.md) to distinguish an observable pattern from a supported, tradable claim. See the [coverage matrix](docs/encyclopedia/coverage.md) for outstanding specialist topics. This reference adds no registered experiment or local trading result.

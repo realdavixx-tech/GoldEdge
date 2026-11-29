@@ -131,3 +131,15 @@ Operator reports registered. Added fixed signal and matched-order core, adverse 
 
 ## HYP-002 implementation B | 2026-11-29
 Operator reports core done, main confirmed. Added discovery runner with fixed source and coverage bindings, calendar/slot reconciliation, continuous matched orders, daily equity risk, exact active-mark gzip files, complete fixed inference and promotion gates. Five synthetic tests pending. Original registered plan unchanged. No directional outcomes accessed remotely. First local experiment only after clean merged code and full regression pass; preserve result even if negative. No reserved access or live orders.
+
+## Performance Engine V2 stage A | 2026-11-29
+Operator confirms 155 tests passed; HYP-002 reference experiment running. Separate branch adds synthetic-only fast replay sharing identical-direction execution states, cached exact Decimal rounding and NY dates, avoids per-tick snapshot allocation, compares full trade/risk state and exact CSV mark hash. Six tests and two synthetic benchmark patterns. No historical results inspected, no speed benchmark performed yet, no change to reference runner or plan. Do not merge/pull while HYP-002 active because code hash includes new modules. See docs/PERFORMANCE_ENGINE.md.
+
+## Performance Engine V2 B1
+Added synthetic spawn-based parallel replay by independent scenario and bootstrap by independent block length, retaining reference seed and paired arms. Three tests and benchmark worker counts 1/2/4. No actual archive replay, no measured speedup. Same unmerged PR49; do not pull while HYP-002 active. Maximum two/four concurrent jobs respectively, larger worker counts do not increase task concurrency.
+
+## Performance Engine V2 B2
+Experimental bounded daily execution worker batches with exact chronological parent equity reconstruction; whole-run serial fallback for active end-of-day state or unsafe marks/issues, no daily resets. Six synthetic tests and 1/2/4/8/16 worker benchmark, no measured speedup or historical access. Added to pending PR49; reference remains unchanged. CI and local verification pending.
+
+## HYP-002 completed — rejected | 2026-11-29
+Operator 155 tests OK and console report aec7fa96-6b46-416b-9a78-49fa6faddb0a. 299464400 ticks, 3388 closed per active arm/scenario, 1827 weekdays, no reported issues; 1768.54s. Both candidates fail paired, base, stress, cumulative risk gates. No candidate advances. GE-MKT-008 and docs/HYP_002_RESULTS.md record results and reported hashes. Preserve local evidence, verify before merging performance PR49. No repeat, no reserved access or real orders.

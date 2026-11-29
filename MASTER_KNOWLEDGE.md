@@ -16,6 +16,7 @@ Last review: 2026-11-29. Read this first for relevant research, then retrieve on
 | GE-MKT-003 | Extreme quoted spreads larger in volatile observed hours | E3 retrospective association, not prospective signal |
 | GE-MKT-004 | NY18 reopening proxy has elevated quoted spread tails | E3 reference-clock association, not confirmed universal schedule |
 | GE-MKT-005 | London/NY overlap has relatively high fresh-quote coverage | E3 provisional schedule and feed-specific |
+| GE-MKT-008 | HYP-002 reversal and continuation rejected; small midpoint effect overwhelmed by modeled costs | E3 negative discovery, not general market impossibility |
 | GE-STAT-001 | Control search bias, temporal dependence and leakage | E1/E2; protocol, not strategy evidence |
 | GE-LIT-001–007 | Initial literature on intraday behavior, momentum, volatility, macro news and negative technical-rule evidence | E2 reported publications; access limitations, transfer untested |
 
@@ -25,10 +26,10 @@ Local findings reflect operator-supplied outputs and hash checks, not remote ins
 E0 hypothesis/unverified; E1 mathematical/theoretical; E2 published empirical; E3 GoldEdge discovery support; E4 independent out-of-sample support; E5 prospective forward support. These are provenance categories, not an automatic ladder. Tag claim type and scope; separately assess statistical support, net profitability, robustness, FTMO suitability and deployment. Mark untested/inconclusive explicitly. See [knowledge policy](docs/KNOWLEDGE_POLICY.md).
 
 ## Open questions and current gates
-- HYP-COV-001 timing gate inconclusive (GE-MKT-006): 4/7 years passed; original five-minute conditional reversal design blocked. All 250 late exits had a later same-day quote (max 39.61s); original 2015 readiness failure persists. HYP-COV-002 passed all seven annual timing gates (GE-MKT-007); 5377/5481 ready and 100% timely exit proxies. Limited feasibility only. HYP-002 directional probe preregistration file prepared, no directional performance tested.
+- HYP-COV-001 timing gate inconclusive (GE-MKT-006): 4/7 years passed; original five-minute conditional reversal design blocked. All 250 late exits had a later same-day quote (max 39.61s); original 2015 readiness failure persists. HYP-COV-002 passed all seven annual timing gates (GE-MKT-007); 5377/5481 ready and 100% timely exit proxies. Limited feasibility only. HYP-002 completed and rejected (GE-MKT-008); neither candidate advances.
 - Does any mechanism survive paired quote-side costs, latency, additional fees and adverse fills? Five-minute effect is small; longer horizons mixed. No direction or parameter chosen solely from descriptive rankings.
 - DATA-QA-001 technical integrity passed; descriptive use limited; trading suitability inconclusive. Historical session and gap uncertainty persists.
-- BT-001 A–E2 implemented; seven-day and 28-day continuous flat integration passed per operator. Full strategy replay, independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).
+- BT-001 A–E2 implemented; seven-day and 28-day continuous flat integration passed per operator. First full strategy replay completed; independent validation and broker calibration outstanding. See [current checkpoint](docs/NEXT_SESSION.md).
 - Provider permission for private use operator-reported; funded use and expanded rights unverified.
 
 ## Protected data

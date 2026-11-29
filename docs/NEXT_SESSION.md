@@ -48,3 +48,15 @@ Operator reports plan registered. Synthetic signal, paired execution and inferen
 
 ### Current checkpoint — HYP-002 runner
 Core merged per operator/main. Full fixed historical runner implemented, expected 155 regression tests. After both CI checks pass, merge and pull, run full local suite, check clean tracked tree and confirm private authorization and frozen code. Run python -m goldedge.hyp002_runner --confirm-authorized --confirm-frozen once. Preserve report, compressed active marks and all audit artifacts; no repeat after any attempt without review. Send report output for High reasoning interpretation. No reserved access, no paid challenge or actual trades. If errors, do not rerun or edit plan before documenting.
+
+### Parallel engineering checkpoint — Performance Engine V2 A
+HYP-002 running, 155 tests passed per operator. Experimental fast replay and synthetic benchmark on separate branch; do not merge/pull until current run ends and evidence preserved. See docs/PERFORMANCE_ENGINE.md. Expected 161 tests after merge, benchmark both repeated/diverse patterns; no historical rerun, no deployment or performance claim before equivalence. Continue HYP-002 interpretation independently.
+
+### Performance B1 checkpoint
+PR49 expanded to include multicore synthetic benchmark. After reference attempt completes and evidence is preserved, merge if CI passes, expected 164 tests; run both Stage A benchmark patterns and python -m goldedge.parallel_benchmark --workers 1 2 4 --replicates 20000. No production integration or full historical repeat yet.
+
+### Performance B2 checkpoint
+PR49 includes bounded synthetic daily batch replay with chronological exact risk reduction and carry fallback. Expected 170 tests after merge. After current HYP-002 finishes and evidence preserved, verify tests and benchmark A, B1, B2; B2 command python -m goldedge.batch_replay --days 10 --ticks-per-trade 3000 --workers 1 2 4 8 16. No production or historical repeat. Keep original code frozen while reference run active.
+
+### Current checkpoint — HYP-002 rejected
+Reference attempt aec7fa96-6b46-416b-9a78-49fa6faddb0a completed in 1768.54s, both hypotheses rejected. See docs/HYP_002_RESULTS.md and GE-MKT-008. Verify report/plan/code/artifact hashes and registry locally before pulling PR49, preserve evidence. Then CI and expected 170 tests plus synthetic benchmarks A/B1/B2. No historical rerun; High reasoning for independently motivated next hypothesis with economic hurdle and literature review. No holdout or paid challenge. Result documentation appended to PR49 to avoid conflicting journal/checkpoint branches; experimental engine remains unqualified.

@@ -24,7 +24,7 @@ class AccountReplay:
     quotes through the specified time. A guard breach blocks new entries,
     but does not pretend to liquidate an existing position.
     """
-    def __init__(self,initial_balance,guard):
+    def __init__(self,initial_balance,guard,*,recorder=None):
         check(math.isfinite(initial_balance) and initial_balance>0,"Invalid initial balance")
         check(guard.equity_floor<initial_balance,"Initial equity must exceed floor")
         self.initial_balance=initial_balance
@@ -40,6 +40,7 @@ class AccountReplay:
         self.active=None
         self.active_id=None
         self.next_id=1
+        self.recorder=recorder
         self.events=[]
         self.trades=[]
         self.equity_curve=[]
@@ -50,8 +51,14 @@ class AccountReplay:
         check(self.clock is None or ts>=self.clock,"Cannot rewind account")
         self.clock=ts
 
+    def _record(self,channel,row):
+        if self.recorder is None:
+            getattr(self,channel).append(row)
+        else:
+            self.recorder.write(channel,row)
+
     def _event(self,kind,**fields):
-        self.events.append({"kind":kind,"observed_ms":self.clock,**fields})
+        self._record("events",{"kind":kind,"observed_ms":self.clock,**fields})
 
     def _mark(self,equity):
         check(math.isfinite(equity),"Invalid account equity")
@@ -62,7 +69,7 @@ class AccountReplay:
         if equity<=self.guard.equity_floor and not self.breached:
             self.breached=True
             self._event("equity_guard_latched",equity=equity)
-        self.equity_curve.append({"ts":self.clock,"balance":self.balance,"equity":equity,
+        self._record("equity_curve",{"ts":self.clock,"balance":self.balance,"equity":equity,
                                   "drawdown":self.peak-equity})
 
     def _settle(self):
@@ -76,7 +83,7 @@ class AccountReplay:
         elif s["status"]=="closed":
             self.balance+=s["net_closed_pnl"]
             self.counts["closed"]+=1
-            self.trades.append({"order_id":self.active_id,**s})
+            self._record("trades",{"order_id":self.active_id,**s})
             self._event("trade_closed",order_id=self.active_id,pnl=s["net_closed_pnl"])
         else:
             return

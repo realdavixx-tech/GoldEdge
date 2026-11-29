@@ -15,6 +15,10 @@ class PerformanceEquivalenceTests(unittest.TestCase):
         self.assertGreater(out["scenarios"]["stress"]["mark_rows"],0)
         self.assertFalse(out["scenarios"]["base"]["issues"])
 
+    def test_diverse_price_equivalence(self):
+        out=compare(fixture(2,100,"diverse"))
+        self.assertGreater(out["scenarios"]["base"]["mark_rows"],0)
+
     def test_price_boundaries_and_stress(self):
         clear_caches()
         for x in (1899.99,1900.,1900.001,1900.005,1900.009,1900.01,1900.019,1900.025):

@@ -137,3 +137,6 @@ Operator confirms 155 tests passed; HYP-002 reference experiment running. Separa
 
 ## Performance Engine V2 B1
 Added synthetic spawn-based parallel replay by independent scenario and bootstrap by independent block length, retaining reference seed and paired arms. Three tests and benchmark worker counts 1/2/4. No actual archive replay, no measured speedup. Same unmerged PR49; do not pull while HYP-002 active. Maximum two/four concurrent jobs respectively, larger worker counts do not increase task concurrency.
+
+## Performance Engine V2 B2
+Experimental bounded daily execution worker batches with exact chronological parent equity reconstruction; whole-run serial fallback for active end-of-day state or unsafe marks/issues, no daily resets. Six synthetic tests and 1/2/4/8/16 worker benchmark, no measured speedup or historical access. Added to pending PR49; reference remains unchanged. CI and local verification pending.

@@ -15,3 +15,6 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 
 ### Latest checkpoint
 Operator reports PR36 done and Stage D saved report hash matches. E1 bounded account recording implemented on pending PR; run full regression suite after merge. Remaining: bounded decision output and cross-day historical orchestration, then freeze HYP-001 before directional replay. No need to rerun flat integration solely for documentation.
+
+### E2 checkpoint
+E1 operator-confirmed 116 tests OK. E2 continuous replay implementation pending verification; run full regression suite (expected 122) and fixed 28-day flat-only CLI goldedge.continuous_replay --confirm-authorized. Expect 8064 decisions, zero orders, unchanged equity. Verify report and files. Then High reasoning for HYP-001 coverage/cost/risk and hypothesis preregistration; no directional historical P&L before freeze.

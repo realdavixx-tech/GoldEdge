@@ -44,6 +44,15 @@ public class GoldEdgeContinuousFull implements IStrategy {
             if (requestDelayMs < 500 || requestDelayMs > 60000) throw new IOException("Invalid request delay");
             Files.createDirectories(ROOT);
             record(log,"configuration","delay_ms_"+requestDelayMs+"_max_requests_"+maxRequests);
+            Map<LocalDate,String> holidayCandidates = new HashMap<LocalDate,String>();
+            for (String line : Files.readAllLines(Paths.get("C:/GoldEdge/experiments/xauusd-holiday-candidates.csv"),java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.equals("date,holiday")) continue;
+                String[] fields=line.split(",",2);
+                if (fields.length!=2 || fields[1].trim().isEmpty()) throw new IOException("Invalid holiday calendar row");
+                LocalDate date=LocalDate.parse(fields[0]);
+                if (date.getYear()<2015 || date.getYear()>2021 || holidayCandidates.put(date,fields[1])!=null)
+                    throw new IOException("Invalid holiday calendar date");
+            }
             Instrument[] instruments = new Instrument[IDS.length];
             Set<Instrument> subscriptions = new HashSet<Instrument>(c.getSubscribedInstruments());
             for (int i=0;i<IDS.length;i++) {
@@ -63,8 +72,10 @@ public class GoldEdgeContinuousFull implements IStrategy {
                     Path hash = ROOT.resolve(key+".sha256");
                     Path missing = ROOT.resolve(key+".empty");
                     Path approved=ROOT.resolve(key+".reviewed-empty");
+                    Path holiday=ROOT.resolve(key+".holiday-empty");
+                    if ((Files.exists(missing)?1:0)+(Files.exists(approved)?1:0)+(Files.exists(holiday)?1:0)>1) throw new IOException("Conflicting missing markers: "+key);
                     if (Files.exists(file) || Files.exists(hash)) {
-                        if (Files.exists(missing) || Files.exists(approved)) throw new IOException("Conflicting empty marker: "+key);
+                        if (Files.exists(missing) || Files.exists(approved) || Files.exists(holiday)) throw new IOException("Conflicting empty marker: "+key);
                         if (!Files.exists(file) || !Files.exists(hash) ||
                             !digest(file).equals(new String(Files.readAllBytes(hash),java.nio.charset.StandardCharsets.US_ASCII).trim()))
                             throw new IOException("Incomplete or changed archive: "+key);
@@ -84,6 +95,12 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         empty++;
                         continue;
                     }
+                    if (Files.exists(holiday)) {
+                        if (!holidayCandidates.containsKey(day) || Files.size(holiday)==0) throw new IOException("Invalid holiday evidence: "+key);
+                        record(log,key,"previous_holiday_empty_unverified");
+                        empty++;
+                        continue;
+                    }
                     record(log,key,"requested");
                     requests++;
                     long start = day.atTime(hour,0).toInstant(ZoneOffset.UTC).toEpochMilli();
@@ -93,9 +110,16 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         empty++;
                         consecutiveEmpty++;
                         c.getConsole().getOut().println("GoldEdge missing (unverified): "+key);
-                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY)
-                            throw new IOException("Empty weekday: "+key+"; investigate before resuming");
                         if (consecutiveEmpty>=3) throw new IOException("Three consecutive empty days");
+                        if (day.getDayOfWeek()!=DayOfWeek.SATURDAY && day.getDayOfWeek()!=DayOfWeek.SUNDAY) {
+                            if (!holidayCandidates.containsKey(day)) throw new IOException("Empty weekday: "+key+"; investigate before resuming");
+                            Files.createDirectories(holiday.getParent());
+                            Files.write(holiday,(Instant.now()+" "+holidayCandidates.get(day)+"; empty API response; closure unverified\n").getBytes(java.nio.charset.StandardCharsets.UTF_8),StandardOpenOption.CREATE_NEW);
+                            record(log,key,"holiday_empty_unverified");
+                            c.getConsole().getOut().println("GoldEdge holiday candidate empty: "+key+"; closure unverified");
+                            Thread.sleep(requestDelayMs);
+                            continue;
+                        }
                         Files.createDirectories(missing.getParent());
                         Files.write(missing,(Instant.now()+" empty weekend response; cause unverified\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);
                         Thread.sleep(requestDelayMs);

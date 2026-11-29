@@ -30,3 +30,25 @@ class ContinuousFullTests(unittest.TestCase):
             path.with_suffix(".empty").write_text("unverified")
             with self.assertRaises(ValueError):
                 inspect(day,root)
+
+    def test_holiday_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            day=date(2015,4,3)
+            _,path=inspect(day,root)
+            path.parent.mkdir(parents=True)
+            path.with_suffix(".holiday-empty").write_text("empty API response; closure unverified")
+            self.assertEqual(inspect(day,root)[0],"holiday_empty_unverified")
+            path.with_suffix(".reviewed-empty").write_text("conflict")
+            with self.assertRaises(ValueError):
+                inspect(day,root)
+
+    def test_nonholiday_marker_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            day=date(2015,4,7)
+            _,path=inspect(day,root)
+            path.parent.mkdir(parents=True)
+            path.with_suffix(".holiday-empty").write_text("unverified")
+            with self.assertRaises(ValueError):
+                inspect(day,root)

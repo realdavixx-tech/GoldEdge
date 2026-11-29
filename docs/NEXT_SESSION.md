@@ -63,3 +63,6 @@ Reference attempt aec7fa96-6b46-416b-9a78-49fa6faddb0a completed in 1768.54s, bo
 
 ### Performance profiling checkpoint
 PR49 merged, operator reports OK and all three synthetic benchmark families exact. Best measured B2 2.719x at 4 workers; see performance document. Next merge profiling PR after CI, run expected 172 tests and python -m goldedge.profile_replay --days 5 --ticks-per-trade 10000 --pattern diverse --top 20. Use profile to choose compilation/vectorization target; do not claim historical speedup. HYP-002 seven output hashes verified, separate report/registry not explicitly confirmed. No reserved data.
+
+### Performance C2a checkpoint
+Profiler passed per operator, 2.632x gzip-inclusive synthetic. Fixed-point arithmetic prototype on new PR, expected 177 tests. Run grid benchmark diverse and repeated after CI/merge; no production use yet. Prior local exact regression count 172 not explicitly supplied. Decide compiled batched arithmetic/risk path based on measured marginal benefit. No historical replay or new strategy outcomes.

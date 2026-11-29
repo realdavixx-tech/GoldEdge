@@ -81,3 +81,5 @@ Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal 
 
 ## GE-MKT-009 — ORB-COV-001 timing feasibility
 E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 299464400 timestamps, primary readiness 1800/1827, entry 107979/108000 base and107981/108000 stress, all1800 noon exit proxies each, seven annual gates pass. 17 ready days with subsequent gaps; retain. [Method, results and hashes](docs/research/ORB_COV_001.md). Not actual fills or profitability. [HYP-004](docs/research/HYP_004_DESIGN.md) E0 proposal only, separate from payroll HYP-003.
+
+- [HYP-004 synthetic power assessment](docs/research/HYP_004_POWER.md) E1 planning illustration only: 1500 simulated panels, 7500 correlated profile/effect evaluations, 1999 bootstrap draws per panel; results and reproducible optional NumPy script. No actual strategy edge or promotion probability. Decision: proceed to synthetic execution qualification, retain single candidate and $2.50 paired hurdle, no historical outcome access.

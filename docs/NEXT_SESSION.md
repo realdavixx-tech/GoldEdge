@@ -36,3 +36,6 @@ No-prior slots cluster entirely on holiday-associated dates; partial provider co
 
 ### Latest checkpoint — delayed exit review completed
 Original HYP-COV-001 report/slots/ledger hash binding passed per operator output; 250 delayed exit proxies all later same day, max 39.61s, 247 within 30s. HYP-001 remains blocked. See docs/HYP_002_DESIGN.md and experiments/hyp-cov-002.json for distinct half-hour timing-only preregistration. Register exact plan first, then implement/run timing diagnostic; no P&L or reserved data. No repeated original review needed. If new gate fails, pause rather than parameter-search until pass. Exact test count and saved review report hash independently unverified remotely.
+
+### HYP-COV-002 implementation checkpoint
+Operator reports plan registered. After PR merge run regression suite (138 expected), then python -m goldedge.hyp_cov002 --confirm-authorized. Expect 5481 potential slots per freshness setting across all seven years, 299464400 timestamps, annual gate and separate late-exit counts. No directional outcomes or reserved access. If all years pass, review limitations then freeze HYP-002 before directional replay; if any fail, stop redesign cycle and review data/remediation or alternate architecture. No retroactive revision of HYP-COV-001.

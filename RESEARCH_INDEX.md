@@ -78,3 +78,6 @@ Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal 
 - [Mechanism triage 001](docs/research/MECHANISM_TRIAGE_001.md) E0: defer payroll proposal, review independent session-range breakout feasibility before any directional outcomes, keep all LIT-002 candidates and negative evidence.
 
 - [ORB-COV-001](docs/research/ORB_COV_001.md): frozen E0 intended-use timestamp diagnostic for session-range candidate; implementation pending local execution. No return or strategy evidence. [Plan](experiments/orb-cov-001.json).
+
+## GE-MKT-009 — ORB-COV-001 timing feasibility
+E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 299464400 timestamps, primary readiness 1800/1827, entry 107979/108000 base and107981/108000 stress, all1800 noon exit proxies each, seven annual gates pass. 17 ready days with subsequent gaps; retain. [Method, results and hashes](docs/research/ORB_COV_001.md). Not actual fills or profitability. [HYP-004](docs/research/HYP_004_DESIGN.md) E0 proposal only, separate from payroll HYP-003.

@@ -46,3 +46,6 @@ Read master and index, consult canonical evidence, check checkpoint and registry
 
 ## Independent mechanism review · 29 November 2026
 [Mechanism triage 001](docs/research/MECHANISM_TRIAGE_001.md) retains payroll HYP-003 as an unregistered E0 backlog proposal (sparse event sample, provenance and delayed drift unresolved). Prioritize feasibility review of a distinct session-range breakout candidate with existing discovery quotes; no claim of profitable edge, no new HYP ID yet. General trading encyclopedia remains an independent ongoing research workstream. GE-LIT-028 and GE-LIT-029 extend the source index.
+
+## ORB-COV-001 result
+GE-MKT-009 E3 descriptive operator-reported: fixed NY 09:30–10 range, 10–11 entry clock probes, noon exit; 1800/1827 primary-ready, >99.98% entry proxies, 100% exit proxies, all seven annual gates pass. [Evidence](docs/research/ORB_COV_001.md). No return or actual fill evidence. [HYP-004 design proposal](docs/research/HYP_004_DESIGN.md) E0; HYP-003 payroll deferred, not rejected. No directional test yet.

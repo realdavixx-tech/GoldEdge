@@ -88,3 +88,6 @@ LIT-002 merged. Payroll HYP-003 remains proposed only, deferred on practical fea
 
 ### Current checkpoint — ORB-COV-001
 Fixed timestamp-only morning range diagnostic implemented, plan experiments/orb-cov-001.json, method research/ORB_COV_001.md. Merge after CI, expected 193 regression tests. Register python -m goldedge.orb_cov --register then run with --confirm-authorized --confirm-frozen. No price outcomes, no payroll audit, no reserved data. Evaluate annual timing gate before any directional design. No rerun to tune coverage.
+
+### Current checkpoint — ORB-COV-001 passed
+Operator all7 annual timing gates, 1800/1827 ready, base/stress minute entry proxies >99.98%, all noon exit proxies. Verify local report/days/ledger hashes. See research/ORB_COV_001.md and GE-MKT-009. HYP-004 distinct breakout design proposed in research/HYP_004_DESIGN.md, not registered; High reasoning for synthetic power and final execution/statistical design review before outcomes. New fixed noon exit semantics require intended-use qualification; no reuse of HYP-002 hold-from-fill as-is. No historical strategy run, no reserved data. General encyclopedia separate.

@@ -140,3 +140,6 @@ Added synthetic spawn-based parallel replay by independent scenario and bootstra
 
 ## Performance Engine V2 B2
 Experimental bounded daily execution worker batches with exact chronological parent equity reconstruction; whole-run serial fallback for active end-of-day state or unsafe marks/issues, no daily resets. Six synthetic tests and 1/2/4/8/16 worker benchmark, no measured speedup or historical access. Added to pending PR49; reference remains unchanged. CI and local verification pending.
+
+## HYP-002 completed — rejected | 2026-11-29
+Operator 155 tests OK and console report aec7fa96-6b46-416b-9a78-49fa6faddb0a. 299464400 ticks, 3388 closed per active arm/scenario, 1827 weekdays, no reported issues; 1768.54s. Both candidates fail paired, base, stress, cumulative risk gates. No candidate advances. GE-MKT-008 and docs/HYP_002_RESULTS.md record results and reported hashes. Preserve local evidence, verify before merging performance PR49. No repeat, no reserved access or real orders.

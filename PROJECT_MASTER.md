@@ -2,7 +2,7 @@
 
 **Mandate.** Independently discover robust, sustainable automated trading edges suitable for FTMO. The eligible unit can be a single instrument/strategy or a portfolio. The project name is historical. The first candidate universe is XAUUSD, EURUSD, US500 and US100.
 
-**Current decision.** XAUUSD is the V1 primary research instrument based on data suitability (GOLD-001); no trading edge established. Discovery acquisition and conversion are complete per local operator output; DATA-QA-001 is next. See **docs/PHASE_0_RESULTS.md** for actual measurements and the decision, and **docs/MARKET_SELECTION.md** for methodology. Phase 1 provides the offline research environment. No capital is committed.
+**Current decision.** XAUUSD is the V1 primary research instrument based on data suitability (GOLD-001); no trading edge established. Discovery archive complete, DATA-QA-001 technical integrity passed, limited descriptive use only, BEHAV-001 completed; BT-001 A–D implemented and flat integration passed per operator. Trading suitability remains inconclusive. See **docs/PHASE_0_RESULTS.md** for actual measurements and the decision, and **docs/MARKET_SELECTION.md** for methodology. Phase 1 provides the offline research environment. No capital is committed.
 
 | Phase | Evidence needed to progress |
 |---|---|
@@ -25,7 +25,10 @@
 
 ## Continue here
 
-Start with the Windows steps in **README.md**. **docs/PHASE_0_RESULTS.md** is the current handoff; **docs/DATA_AND_EXECUTION.md** covers broker specifications and costs. **docs/RESEARCH.md** governs statistical decisions. **RESEARCH_JOURNAL.md** gives a readable handoff; **experiments/registry.sqlite3** is the authoritative run history. Keep both successful and rejected ideas. A negative result can save a paid evaluation fee.
+Start with the Windows steps in **README.md**. **docs/NEXT_SESSION.md** is the current handoff; **docs/DATA_AND_EXECUTION.md** covers broker specifications and costs. **docs/RESEARCH.md** governs statistical decisions. **RESEARCH_JOURNAL.md** gives a readable handoff; **experiments/registry.sqlite3** is the authoritative run history. Keep both successful and rejected ideas. A negative result can save a paid evaluation fee.
 
 ## Strategic roadmap amendment — 2026-11-29
-See docs/STRATEGIC_ROADMAP.md for the V1–V4 scope and research principles; docs/NEXT_SESSION.md for the completed archive checkpoint. The frozen statistical protocol in docs/RESEARCH.md remains in force. DATA-QA-001 is the immediate milestone.
+See docs/STRATEGIC_ROADMAP.md for the V1–V4 scope and research principles; docs/NEXT_SESSION.md for the completed archive checkpoint. The frozen statistical protocol in docs/RESEARCH.md remains in force. See current checkpoint for remaining historical runner gates.
+
+## GoldEdge Knowledge
+Read [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md) and [RESEARCH_INDEX.md](RESEARCH_INDEX.md) at relevant research sessions. External version-controlled evidence memory; no AI trading authority. [Policy](docs/KNOWLEDGE_POLICY.md).

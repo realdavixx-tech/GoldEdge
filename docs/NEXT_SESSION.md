@@ -12,3 +12,6 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 4. Only then discovery-only strategy replay and inference; no reserved data until frozen validation recipe. Broker calibration still outstanding (BROKER-PILOT-001 Jan 4 2027 15–16 UTC). No paid challenge or real orders.
 
 2015–2021 discovery, 2022–2023 walk-forward, 2024–2026 final sealed evaluation after year-end, 2027+ reserve/prospective only after freeze. Local reserved prices not accessed; incidental public aggregate exposure documented in LIT-001. Provider private-use permission operator-reported; broader deployment rights unverified. Medium engineering/documentation, High hypothesis/statistical review. No background work.
+
+### Latest checkpoint
+Operator reports PR36 done and Stage D saved report hash matches. E1 bounded account recording implemented on pending PR; run full regression suite after merge. Remaining: bounded decision output and cross-day historical orchestration, then freeze HYP-001 before directional replay. No need to rerun flat integration solely for documentation.

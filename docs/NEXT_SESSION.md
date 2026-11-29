@@ -54,3 +54,6 @@ HYP-002 running, 155 tests passed per operator. Experimental fast replay and syn
 
 ### Performance B1 checkpoint
 PR49 expanded to include multicore synthetic benchmark. After reference attempt completes and evidence is preserved, merge if CI passes, expected 164 tests; run both Stage A benchmark patterns and python -m goldedge.parallel_benchmark --workers 1 2 4 --replicates 20000. No production integration or full historical repeat yet.
+
+### Performance B2 checkpoint
+PR49 includes bounded synthetic daily batch replay with chronological exact risk reduction and carry fallback. Expected 170 tests after merge. After current HYP-002 finishes and evidence preserved, verify tests and benchmark A, B1, B2; B2 command python -m goldedge.batch_replay --days 10 --ticks-per-trade 3000 --workers 1 2 4 8 16. No production or historical repeat. Keep original code frozen while reference run active.

@@ -100,3 +100,6 @@ Core and single-candidate inference implemented; expected 206 tests. Merge after
 
 ### HYP-004 continuous runner checkpoint
 Continuous account/coverage/promotion components implemented, five tests, expected 211. CI/local verification pending. No historical CLI yet. Next freeze final protocol and orchestration with provenance/partial outputs, verify local coverage evidence before any price run. No reserved access.
+
+### Current checkpoint — HYP-004 frozen discovery runner
+Final protocol and CLI implemented, expected 214 tests. Merge after CI, pull and test, verify coverage using python -m goldedge.hyp004_runner --verify-coverage, register with --register, then execute once with --confirm-authorized --confirm-frozen. Do not modify code or run concurrent attempts. Preserve report and seven artifact hashes; High reasoning for outcome review. No reserved data or funded trading.

@@ -24,7 +24,7 @@ Canonical metadata, source URLs, authors, publication dates, sample details wher
 
 ## Methodology and engineering
 - **GE-STAT-001** E1/E2: [research protocol](docs/RESEARCH.md) and GE-LIT-007. Predeclare family, matched exposure baseline, chronological purging, block resampling and Holm adjustment. No guarantee of validity absent assumptions; implementation/inference pending.
-- **GE-EXEC-001** engineering evidence, not financial E4/E5: [BT-001](docs/BT_001.md), quote-side replay, latency, observed equity and gaps. No broker calibration. Stage D flat-only pass.
+- **GE-EXEC-001** engineering evidence, not financial E4/E5: [BT-001](docs/BT_001.md), quote-side replay, latency, observed equity and gaps. No broker calibration. Stage D and E2 flat-only passes; 1,801,550 ticks across 28 days, zero orders; operator output, not trading evidence.
 - Risk and FTMO assumptions: [data and execution](docs/DATA_AND_EXECUTION.md), [roadmap](docs/STRATEGIC_ROADMAP.md), [protocol](docs/RESEARCH.md). Verify current rules before deployment.
 - Negative/inconclusive: initial common-market screen and MARKET-003 inconclusive; see [Phase 0](docs/PHASE_0_RESULTS.md). No directional hypotheses rejected or accepted yet. Preserve future failures in registry and journal.
 - Canonical registry: experiments/registry.sqlite3; plans experiments/*.json; [journal](RESEARCH_JOURNAL.md); [checkpoint](docs/NEXT_SESSION.md). Local database not independently inspected remotely.

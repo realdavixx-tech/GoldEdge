@@ -30,3 +30,6 @@ Operator reports plan registered. Run full regression suite (129 expected), then
 
 ### Current checkpoint — HYP-COV-001 inconclusive
 Attempt 76974c53-1741-4e0b-a82b-6e412aab430e completed diagnostic but failed fixed annual gates in 2015, 2018, 2019. See docs/HYP_001_DESIGN.md for exact metrics and hashes. HYP-001 P&L blocked. Verify report and slots hashes and inspect existing timestamp-only failure inventory by date and clock, without changing the original thresholds or deleting years. No new quote processing needed for this review. Document confirmed provider closures separately; any changed design requires new registered plan. No reserved access.
+
+### Failure review checkpoint
+No-prior slots cluster entirely on holiday-associated dates; partial provider confirmation only. Original gate unchanged; HYP-001 blocked. Run full regression suite (132 expected) and python -m goldedge.hyp_cov_review --confirm-authorized. This is retrospective timing-only review of original 250 missing exits with parent hash binding; no new eligibility threshold, no directional outcomes. Review delay distribution before proposing any new preregistered design.

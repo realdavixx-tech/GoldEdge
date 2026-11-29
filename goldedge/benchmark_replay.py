@@ -26,9 +26,10 @@ class HashSink:
         return len(text)
 
 
-def fixture(days,ticks_per_trade):
+def fixture(days,ticks_per_trade,pattern="repeated"):
     check(type(days) is int and 1<=days<=20,"Days must be 1..20")
     check(type(ticks_per_trade) is int and 10<=ticks_per_trade<=180000,"Ticks must be 10..180000")
+    check(pattern in ("repeated","diverse"),"Unknown price pattern")
     origin=date(2019,1,7)
     result=[]
     for offset in range(days):
@@ -39,16 +40,21 @@ def fixture(days,ticks_per_trade):
             start=1900.+k*3
             impulse=2. if (k+offset)%2==0 else -2.
             center=start+impulse
-            def put(ts,p):
+            def put(ts,p,spread=.123):
                 bid=round(p,3)
-                quotes[ts]=Quote(ts,bid,round(bid+.123,3))
+                quotes[ts]=Quote(ts,bid,round(bid+spread,3))
             put(t-HOLD-1,start)
             put(t-1,center)
             put(t+250,center)
             put(t+500,center)
             for i in range(ticks_per_trade):
                 ts=t+501+i*(HOLD-501)//ticks_per_trade
-                put(ts,center+((i%121)-60)*.013)
+                if pattern=="repeated":
+                    put(ts,center+((i%121)-60)*.013)
+                else:
+                    # Deterministic non-repeating price/spread combinations.
+                    put(ts,center+((i*7919+offset*1009)%100003-50001)*.001,
+                        .011+((i*37+offset*17)%401)*.001)
             put(t+HOLD+1000,center+.6)
         result.append((d,[quotes[t] for t in sorted(quotes)]))
     return result
@@ -83,9 +89,9 @@ def compare(dataset):
     return reference
 
 
-def benchmark(days=3,ticks_per_trade=3000,repeats=3):
+def benchmark(days=3,ticks_per_trade=3000,repeats=3,pattern="repeated"):
     check(type(repeats) is int and 1<=repeats<=5,"Repeats must be 1..5")
-    dataset=fixture(days,ticks_per_trade)
+    dataset=fixture(days,ticks_per_trade,pattern)
     times={"reference":[],"experimental":[]}
     results=None
     for i in range(repeats):
@@ -101,7 +107,7 @@ def benchmark(days=3,ticks_per_trade=3000,repeats=3):
         check(outputs["reference"]==outputs["experimental"],"Synthetic replay equivalence failed")
         results=outputs["reference"]
     median={k:statistics.median(v) for k,v in times.items()}
-    return {"status":"synthetic_exact_match","days":days,
+    return {"status":"synthetic_exact_match","days":days,"pattern":pattern,
             "quotes":sum(len(qs) for _,qs in dataset),"repeats":repeats,
             "active_mark_rows":{k:v["mark_rows"] for k,v in results["scenarios"].items()},
             "seconds":times,"median_seconds":median,
@@ -114,8 +120,9 @@ def main():
     p.add_argument("--days",type=int,default=3)
     p.add_argument("--ticks-per-trade",type=int,default=3000)
     p.add_argument("--repeats",type=int,default=3)
+    p.add_argument("--pattern",choices=("repeated","diverse"),default="repeated")
     a=p.parse_args()
-    print(json.dumps(benchmark(a.days,a.ticks_per_trade,a.repeats),indent=2))
+    print(json.dumps(benchmark(a.days,a.ticks_per_trade,a.repeats,a.pattern),indent=2))
 
 
 if __name__=="__main__":

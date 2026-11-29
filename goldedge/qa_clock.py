@@ -130,7 +130,7 @@ def run():
                     require(digest(tick)==row["files"]["ticks.parquet"],"Tick checksum mismatch")
                     df=pl.read_parquet(tick,columns=["timestamp_utc","bid","ask"])
                     require(df.height==row["ticks"],"Tick count mismatch")
-                    require(df.schema=={"timestamp_utc":pl.Datetime("ms","UTC"),"bid":pl.Float64,"ask":pl.Float64},
+                    require(dict(df.schema)=={"timestamp_utc":pl.Datetime("ms","UTC"),"bid":pl.Float64,"ask":pl.Float64},
                             "Tick schema mismatch")
                     stamps=df["timestamp_utc"].cast(pl.Int64).to_list()
                     bids,asks=df["bid"].to_list(),df["ask"].to_list()

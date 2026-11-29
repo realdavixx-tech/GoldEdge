@@ -16,6 +16,9 @@ public class GoldEdgeContinuousFull implements IStrategy {
     @Configurable("Maximum new requests per run")
     public int maxRequests = 100;
 
+    @Configurable("Request delay milliseconds (500 minimum)")
+    public int requestDelayMs = 500;
+
     private static String digest(Path path) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         try (InputStream in = Files.newInputStream(path)) {
@@ -38,7 +41,9 @@ public class GoldEdgeContinuousFull implements IStrategy {
         Path log = ROOT.resolve("attempt-"+UUID.randomUUID()+".csv");
         try {
             if (maxRequests < 1 || maxRequests > 2557) throw new IOException("Invalid request limit");
+            if (requestDelayMs < 500 || requestDelayMs > 60000) throw new IOException("Invalid request delay");
             Files.createDirectories(ROOT);
+            record(log,"configuration","delay_ms_"+requestDelayMs+"_max_requests_"+maxRequests);
             Instrument[] instruments = new Instrument[IDS.length];
             Set<Instrument> subscriptions = new HashSet<Instrument>(c.getSubscribedInstruments());
             for (int i=0;i<IDS.length;i++) {
@@ -93,7 +98,7 @@ public class GoldEdgeContinuousFull implements IStrategy {
                         if (consecutiveEmpty>=3) throw new IOException("Three consecutive empty days");
                         Files.createDirectories(missing.getParent());
                         Files.write(missing,(Instant.now()+" empty weekend response; cause unverified\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII),StandardOpenOption.CREATE_NEW);
-                        Thread.sleep(5000);
+                        Thread.sleep(requestDelayMs);
                         continue;
                     }
                     consecutiveEmpty = 0;
@@ -117,7 +122,7 @@ public class GoldEdgeContinuousFull implements IStrategy {
                     saved++;
                     record(log,key,"saved_"+ticks.size()+"_"+sha);
                     c.getConsole().getOut().println("GoldEdge saved "+key+" ticks="+ticks.size()+" processed="+(java.time.temporal.ChronoUnit.DAYS.between(LocalDate.of(2015,1,1),day)+1)+"/2557");
-                    Thread.sleep(5000);
+                    Thread.sleep(requestDelayMs);
                 }
             }
             c.getConsole().getOut().println("GoldEdge batch complete: requests="+requests+" saved="+saved+" cache="+skipped+" empty_unverified="+empty);

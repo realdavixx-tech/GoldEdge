@@ -48,3 +48,6 @@ Operator reports plan registered. Synthetic signal, paired execution and inferen
 
 ### Current checkpoint — HYP-002 runner
 Core merged per operator/main. Full fixed historical runner implemented, expected 155 regression tests. After both CI checks pass, merge and pull, run full local suite, check clean tracked tree and confirm private authorization and frozen code. Run python -m goldedge.hyp002_runner --confirm-authorized --confirm-frozen once. Preserve report, compressed active marks and all audit artifacts; no repeat after any attempt without review. Send report output for High reasoning interpretation. No reserved access, no paid challenge or actual trades. If errors, do not rerun or edit plan before documenting.
+
+### Parallel engineering checkpoint — Performance Engine V2 A
+HYP-002 running, 155 tests passed per operator. Experimental fast replay and synthetic benchmark on separate branch; do not merge/pull until current run ends and evidence preserved. See docs/PERFORMANCE_ENGINE.md. Expected 161 tests after merge, benchmark both repeated/diverse patterns; no historical rerun, no deployment or performance claim before equivalence. Continue HYP-002 interpretation independently.

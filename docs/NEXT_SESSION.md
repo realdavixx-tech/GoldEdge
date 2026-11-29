@@ -97,3 +97,6 @@ Read research/HYP_004_POWER.md and HYP_004_DESIGN.md. Synthetic 1500 panels/7500
 
 ### HYP-004 core implementation
 Core and single-candidate inference implemented; expected 206 tests. Merge after CI, run regression suite. No historical CLI yet. Next continuous account runner, coverage binding and promotion gates; review before final registration. Keep original execution engine unchanged; use new reference arithmetic, no optimization claims.
+
+### HYP-004 continuous runner checkpoint
+Continuous account/coverage/promotion components implemented, five tests, expected 211. CI/local verification pending. No historical CLI yet. Next freeze final protocol and orchestration with provenance/partial outputs, verify local coverage evidence before any price run. No reserved access.

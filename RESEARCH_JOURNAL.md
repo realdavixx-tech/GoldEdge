@@ -176,3 +176,6 @@ Executed standalone synthetic planning analysis with NumPy2.3.5, 1500 panels and
 
 ## HYP-004 core implementation
 Streaming strict range trigger, fixed noon execution, matched breakout/long/placebo, single-arm inference and twelve synthetic tests added. No archive loader or historical run. CI pending, runner/coverage binding/final preregistration outstanding. Existing HYP-002 unchanged.
+
+## HYP-004 continuous runner components
+Added coverage hash/ledger binding and daily reconciliation, continuous account paths, matched records and risk summaries, strict single-candidate promotion gates, five synthetic tests. No historical CLI or registry mutation. CI pending; final freeze/orchestration next.

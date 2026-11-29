@@ -109,3 +109,6 @@ While HYP-004 reference runs, reusable shared execution and cached breakout adap
 
 ### Incident checkpoint — HYP-004 interrupted
 Native crash operator report, no final result. Preserve original partial artifacts. PR64 now includes recovery primitives and incident recorder. Once stopped, CI passes, merge/pull and test (expected221), then run python -m goldedge.recovery_checkpoint --record-interrupted-hyp004 --confirm-process-stopped. Do not rerun HYP-004. Next qualify checkpointed isolated replay before controlled linked recovery. See docs/PERFORMANCE_ENGINE.md. Root cause unresolved.
+
+### V3 checkpointed batches prototype
+Operator reports PR64 merged/local steps done, exact incident hash not supplied. New synthetic spawn/checkpoint/reducer prototype and four tests, expected225. Merge after CI, test and run checkpoint_breakout with --days 10 --ticks-per-trade 10000 --workers 4 --pattern diverse --output local/checkpoint-bench-v3, repeat for warm resume. No historical rerun. Next qualify storage/performance and historical loader/continuous carry path; original interrupted attempt stays preserved.

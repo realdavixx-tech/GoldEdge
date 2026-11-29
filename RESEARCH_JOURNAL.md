@@ -149,3 +149,6 @@ Operator reports exact synthetic matches: A repeated 4.486x, diverse 2.788x; B1 
 
 ## Performance C1/C2a
 Gzip-inclusive synthetic profiler exact match, 150075 quotes, 8.4255757s reference vs 3.2008905s cached, 2.632x. Low diverse-price cache hit rates, remaining cost concentrated in quote orchestration, risk accounting and Decimal rounding. Implemented experimental exact bounded grid with Decimal fallback and five tests, pending verification. Pure Python prototype not compiled; no speed claim or historical adoption. See performance document.
+
+## C2a measured / C2b implementation
+Grid synthetic gzip exact on both price patterns: diverse 3.756x reference and 1.444x cached; repeated 3.874x reference but .929x cached. Retain both. Native Polars batched price preparation prototype and five tests added, pending CI and operator measurement; no native replay or historical adoption. See performance document.

@@ -164,3 +164,6 @@ Operator report fc7933ab-98e1-49ca-82b1-e46073a33e14 engineering_exact_match. 28
 
 ## Mechanism triage 001 | 2026-11-29
 LIT-002 merged; deferred unregistered payroll proposal, not empirically rejected. Reviewed nine mechanisms, illustrative event-level normal-approximation power and pre-2022 ORB evidence. New session-range breakout candidate E0 only, exact clock/entry/exit/risk design pending. No local prices, reserved data, forecast audit or registration. See docs/research/MECHANISM_TRIAGE_001.md for source access, incidental public search exposure and next steps.
+
+## ORB-COV-001 protocol and implementation | 2026-11-29
+Fixed NY 09:30–10 range, 10–11 observation, noon exit timing diagnostic. Primary 10s endpoints and no >60s internal gaps; 60 minute entry proxies and one exit per ready day per base/stress scenario. Annual 95/99/99 gates. Seven synthetic tests. No historical outcome or registration yet; proposed clock decisions not optimized. See docs/research/ORB_COV_001.md. HYP-003 payroll remains deferred.

@@ -19,7 +19,7 @@ class ReplayRecorder:
         self.stack=None
         self.files={}
         self.bucket=None
-        self.counts=dict(events=0,trades=0,equity_marks=0,equity_buckets=0)
+        self.counts=dict(events=0,trades=0,decisions=0,equity_marks=0,equity_buckets=0)
         self.used=False
         self.last_mark_ts=None
 
@@ -29,7 +29,7 @@ class ReplayRecorder:
         self.folder.mkdir(parents=True,exist_ok=False)
         self.stack=ExitStack()
         try:
-            for name in ("events","trades","equity_buckets"):
+            for name in ("events","trades","decisions","equity_buckets"):
                 self.files[name]=self.stack.enter_context(
                     (self.folder/(name+".jsonl")).open("x",encoding="utf-8",newline="\n"))
         except BaseException:
@@ -49,7 +49,7 @@ class ReplayRecorder:
 
     def write(self,channel,row):
         check(self.stack is not None,"Recorder not open")
-        if channel in ("events","trades"):
+        if channel in ("events","trades","decisions"):
             self._line(channel,row)
             return
         check(channel=="equity_curve","Unknown record channel")

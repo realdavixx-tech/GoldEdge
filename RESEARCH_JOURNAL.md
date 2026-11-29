@@ -170,3 +170,6 @@ Fixed NY 09:30–10 range, 10–11 observation, noon exit timing diagnostic. Pri
 
 ## ORB-COV-001 completed | 2026-11-29
 Operator report 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa timing_gate_pass, 299464400 timestamps in17.10s, 1800/1827 ready, all seven annual gates pass, zero missing noon exit proxies. Record GE-MKT-009, evidence hashes in docs/research/ORB_COV_001.md. HYP-004 separate E0 breakout design proposal, no registration or execution; power and execution semantics pending. HYP-003 payroll deferred. No reserved data.
+
+## HYP-004 synthetic power review | 2026-11-29
+Executed standalone synthetic planning analysis with NumPy2.3.5, 1500 panels and five paired mean scenarios, 1999 circular bootstrap draws, no historical data. Preserved script and outputs in docs/research/HYP_004_POWER.md. Statistical detectability conditional on synthetic noise/turnover/cost assumptions; no intraday risk simulation. Retain single candidate, fixed paired hurdle and original proposed gates; next implement noon-clock execution and single-arm inference, qualify synthetically before registration. No reserved access.

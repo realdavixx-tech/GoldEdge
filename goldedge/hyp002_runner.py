@@ -73,13 +73,14 @@ def reconcile(day,quotes,signals,coverage):
         sig["coverage_long_gap"]=r["long_gap"]
 
 
-class Path:
+class EquityPath:
     def __init__(self):
         self.balance=INITIAL
         self.peak=INITIAL
         self.equity=INITIAL
         self.drawdown=0.
         self.daily={}
+        self.marks=0
     def day(self,d):
         key=str(d)
         if key not in self.daily:
@@ -93,6 +94,7 @@ class Path:
         row["high"]=max(row["high"],equity)
         row["closing"]=equity
         self.equity=equity
+        self.marks+=1
         self.peak=max(self.peak,equity)
         self.drawdown=max(self.drawdown,self.peak-equity)
     def settle(self,d,pnl):
@@ -105,7 +107,7 @@ class ScenarioRun:
     """Process active quotes only; while flat equity is unchanged exactly."""
     def __init__(self,scenario):
         self.scenario=scenario
-        self.paths={a:Path() for a in ALL_ARMS}
+        self.paths={a:EquityPath() for a in ALL_ARMS}
         self.active=None
         self.active_row=None
         self.records=[]
@@ -152,12 +154,13 @@ class ScenarioRun:
             return
         m=self.active
         m.step(q)
+        d=local_date(q.ts)
         for a,r in m.replays.items():
             if r.entry is not None and r.last_mark is not None:
-                if local_date(r.entry[0])!=local_date(q.ts) and not any(
+                if local_date(r.entry[0])!=d and not any(
                     x["kind"]=="overnight_exposure" for x in self.issues):
                     self.issue("overnight_exposure",q.ts)
-                self.paths[a].mark(local_date(q.ts),self.paths[a].balance+r.last_mark)
+                self.paths[a].mark(d,self.paths[a].balance+r.last_mark)
         self.finish(q.ts)
     def boundary(self,t):
         self.advance(t)
@@ -184,9 +187,10 @@ def process_day(day,quotes,signals,runs):
         if kind==1 and j<len(stamps) and stamps[j]==t:
             j+=1
         for q in quotes[i:j]:
-            if any(r.active is not None for r in runs.values()):
-                for r in runs.values():
-                    r.quote(q)
+            if not any(r.active is not None for r in runs.values()):
+                break
+            for r in runs.values():
+                r.quote(q)
         i=j
         for r in runs.values():
             if kind==0:
@@ -195,9 +199,10 @@ def process_day(day,quotes,signals,runs):
             else:
                 r.submit(row)
     for q in quotes[i:]:
-        if any(r.active is not None for r in runs.values()):
-            for r in runs.values():
-                r.quote(q)
+        if not any(r.active is not None for r in runs.values()):
+            break
+        for r in runs.values():
+            r.quote(q)
 
 
 def metrics(run,dates):
@@ -220,11 +225,16 @@ def metrics(run,dates):
                 "exposure_ms":sum(x["exit"][0]-x["entry"][0] for x in trades),
                 "max_observed_drawdown_usd":p.drawdown,
                 "worst_daily_equity_decline_usd":max(x["opening"]-x["low"] for x in daily),
-                "ending_balance":p.balance,
+                "ending_balance":p.balance,"observed_marks":p.marks,
+                "session_net_usd":{str(h):math.fsum(r["arms"][a]["net_closed_pnl"] for r in run.records
+                    if a!="flat" and r["status"]=="closed" and ny(datetime.fromtimestamp(r["decision_ms"]/1000,timezone.utc)).hour==h)
+                    for h in (9,10,11)},
+                "trade_pnl_quantiles":{str(k):sorted(pnl)[max(0,math.ceil(k*len(pnl)/100)-1)] if pnl else None for k in (1,5,50,95,99)},
                 "year_net_usd":{y:math.fsum(p.daily[d]["net"] for d in dates if d.startswith(y))
                                 for y in sorted({d[:4] for d in dates})}}
         if not run.issues:
             require(abs(net-(p.balance-INITIAL))<1e-6,"Daily net reconciliation failed")
+            require(abs(net-math.fsum(pnl))<1e-6,"Trade net reconciliation failed")
     return out
 
 
@@ -316,6 +326,9 @@ def run():
         ledger.finish(attempt,status,{"report_sha256":digest(path),"candidate":winner,
                                       "trading_suitability":"inconclusive"})
     except BaseException as exc:
+        for k,r in runs.items():
+            write_json(out/(k+"_partial_trades.json"),r.records)
+            write_json(out/(k+"_partial_daily.json"),{a:p.daily for a,p in r.paths.items()})
         write_json(path,{"status":"error","detail":str(exc),"ticks_processed":ticks,
                         "issues":{k:r.issues for k,r in runs.items()}})
         ledger.finish(attempt,"error",{"report_sha256":digest(path),"error_type":type(exc).__name__})

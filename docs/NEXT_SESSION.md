@@ -66,3 +66,6 @@ PR49 merged, operator reports OK and all three synthetic benchmark families exac
 
 ### Performance C2a checkpoint
 Profiler passed per operator, 2.632x gzip-inclusive synthetic. Fixed-point arithmetic prototype on new PR, expected 177 tests. Run grid benchmark diverse and repeated after CI/merge; no production use yet. Prior local exact regression count 172 not explicitly supplied. Decide compiled batched arithmetic/risk path based on measured marginal benefit. No historical replay or new strategy outcomes.
+
+### C2b checkpoint
+Grid benchmark exact both patterns. Native Polars price preparation component implemented; expected 182 tests, then benchmark_native_prices diverse/repeated. Price-only, not complete replay; no new dependency. Decide integration based on measurements, then separate preregistered historical engineering qualification and HYP-003 literature/design. No reserved data or historical rerun.

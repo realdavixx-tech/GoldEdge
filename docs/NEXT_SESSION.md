@@ -21,3 +21,6 @@ E1 operator-confirmed 116 tests OK. E2 continuous replay implementation pending 
 
 ### Current checkpoint — E2 flat pass
 Operator reports E2 continuous_flat_pass, 1801550 ticks, 8064 decisions, 27266 equity buckets, zero orders, 3.7036426s. Report and checksums in docs/BT_001.md. Verify report/artifact hashes and provide regression summary (122 expected); do not rerun successful smoke for documentation. Next High reasoning: consult master knowledge, review economic mechanism and counterevidence, freeze HYP-001 intended-use coverage, strategy, execution and inference before directional P&L. No reserved access, no new acquisition or live orders. Broker calibration outstanding.
+
+### HYP-001 design checkpoint
+See docs/HYP_001_DESIGN.md and experiments/hyp-cov-001.json. Proposed conditional reversal only, not frozen HYP-001. Register HYP-COV-001 before implementing/running the timing-only diagnostic; no strategy returns. Verify E2 artifact hashes and regression count. If coverage gate passes, review residual gaps and freeze complete directional hypothesis, cost stress, risk, baseline and inference before P&L. If inconclusive, preserve result and redesign prospectively or remediate. No reserved access.

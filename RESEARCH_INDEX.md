@@ -28,3 +28,7 @@ Canonical metadata, source URLs, authors, publication dates, sample details wher
 - Risk and FTMO assumptions: [data and execution](docs/DATA_AND_EXECUTION.md), [roadmap](docs/STRATEGIC_ROADMAP.md), [protocol](docs/RESEARCH.md). Verify current rules before deployment.
 - Negative/inconclusive: initial common-market screen and MARKET-003 inconclusive; see [Phase 0](docs/PHASE_0_RESULTS.md). No directional hypotheses rejected or accepted yet. Preserve future failures in registry and journal.
 - Canonical registry: experiments/registry.sqlite3; plans experiments/*.json; [journal](RESEARCH_JOURNAL.md); [checkpoint](docs/NEXT_SESSION.md). Local database not independently inspected remotely.
+
+## Supplemental mechanism literature | 2026-11-29
+- GE-LIT-008 E2: Nagel (2012), Evaporating Liquidity, RFS 25(7), 2005–2039, https://academic.oup.com/rfs/article-abstract/25/7/2005/1602153; working paper https://doi.org/10.3386/w17653. Equity reversal/liquidity provision, abstract-level. No five-minute gold applicability established; cost/sample specifics not reviewed. Relevance: HYP-001 proposal.
+- GE-LIT-009 E2: Hendershott & Menkveld (2014), Price Pressures, JFE 114(3), 405–423, https://www.sciencedirect.com/science/article/pii/S0304405X14001639. Daily NYSE intermediary inventory and temporary price pressure, abstract/metadata only; not a transferable CFD edge. See docs/HYP_001_DESIGN.md for mechanism, counterevidence and limits. No reserved-period outcomes.

@@ -61,3 +61,6 @@ Operator output d274b401-ae17-46b0-a1d1-c3fb1eb69563: 3682080 calendar minute ma
 
 ## Provider permission checkpoint | 2026-11-29
 Operator reports Dukascopy confirmed personal use is permitted. Actual correspondence not inspected; retain privately. Private discovery research may resume within confirmed scope; no assumption of redistribution, commercial use, additional bulk acquisition or FTMO deployment rights. DATA-QA-001 final coverage decision still outstanding. No holdout access.
+
+## LIT-001 initial literature screen | 2026-11-29
+Seven named academic sources reviewed at abstract/excerpt level (one with publisher methods/conclusions); full-text access incomplete. Positive and negative evidence, source links and transfer limitations in docs/LIT_001.md. No trading hypothesis accepted. Proposed BEHAV-001 after coverage review, then preregister directional hypothesis and build synthetic event replay before P&L. One unrelated public aggregate search result spanning reserved years surfaced incidentally; not opened or used; documented, future searches restricted. No local holdout data accessed. Provider personal-use checkpoint merged per operator and main docs confirmed. Next verify four QA ledger/report hashes and inspect long cross-day/edge residuals, then settle use-case-specific coverage decision.

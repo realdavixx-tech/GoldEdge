@@ -4,6 +4,11 @@ import csv
 import hashlib
 import json
 import os
+import shutil
+import time
+import uuid
+from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
+from collections import Counter
 from datetime import date,timedelta
 from . import ledger
 from .continuous import read_day,FIELDS,FRAMES
@@ -110,41 +115,134 @@ def convert_day(day,path,folder,pl):
     return result
 
 
-def convert(plan,allow_partial):
+def worker_init():
+    # Set before the first Polars import in each spawned worker.
+    os.environ["POLARS_MAX_THREADS"]="1"
+
+
+def worker_convert(day,path,folder):
     import polars as pl
+    return convert_day(day,path,folder,pl)
+
+
+def conversion_fingerprint(pl):
+    return {"code_sha256":ledger.code_hash(),"plan_sha256":digest(PLAN),
+            "polars":pl.__version__}
+
+
+def reuse_day(day,path,source,target):
+    """Reuse only a completed day with matching raw and output hashes."""
+    if not (source/"day.json").is_file():
+        return None
+    row=json.loads((source/"day.json").read_text(encoding="utf-8"))
+    expected={"ticks.parquet",*(f"M{m}.parquet" for m in FRAMES)}
+    if (row.get("date")!=str(day) or row.get("raw_sha256")!=digest(path)
+        or row.get("raw_sha256")!=path.with_suffix(".sha256").read_text(encoding="ascii").strip()
+        or row.get("raw_bytes")!=path.stat().st_size or row.get("ticks",0)<=0
+        or set(row.get("files",{}))!=expected):
+        raise ValueError("Resume metadata mismatch: "+str(day))
+    for name,sha in row["files"].items():
+        if digest(source/name)!=sha:
+            raise ValueError("Resume output checksum mismatch: "+str(day)+" "+name)
+    target.mkdir(parents=True,exist_ok=False)
+    for name,sha in row["files"].items():
+        shutil.copyfile(source/name,target/name)
+        if digest(target/name)!=sha:
+            raise ValueError("Resume copy checksum mismatch: "+str(day)+" "+name)
+    write_json(target/"day.json",row)
+    return row
+
+
+def convert(plan,allow_partial,workers=8,resume=None):
+    import polars as pl
+    fingerprint=conversion_fingerprint(pl)
+    source=None
+    if resume:
+        source=BASE/"results"/str(uuid.UUID(resume))
+        if json.loads((source/"conversion-config.json").read_text(encoding="utf-8"))["fingerprint"]!=fingerprint:
+            raise ValueError("Resume requires identical converter code, plan and Polars version")
     counts=scan(verify=True)
     if counts.get("pending",0) and not allow_partial:
         raise ValueError("Archive incomplete; use --partial for engineering pilot only")
-    a=ledger.start(plan["id"],{"source":"Dukascopy embedded JForex","polars":pl.__version__,
+    a=ledger.start(plan["id"],{"source":"Dukascopy embedded JForex",**fingerprint,
                                "user_attested_authorization":True,"partial":allow_partial,
-                               "plan_sha256":digest(PLAN)})
+                               "workers":workers,"resume_from":resume,"worker_polars_threads":1})
     out=BASE/"results"/a
     out.mkdir(parents=True)
     manifest=out/"manifest.json"
-    rows=[]
+    rows={}
+    jobs=[]
+    started=time.monotonic()
+    reused=0
+    converted=0
+    pool=None
+    pending={}
+    def ordered():
+        return [rows[d] for d in sorted(rows)]
+    def progress():
+        done=len(rows)
+        elapsed=time.monotonic()-started
+        eta=(len(DAYS)-done)*elapsed/max(done,1)
+        print(f"Calendar {done}/{len(DAYS)} | converted={converted} reused={reused} | rough ETA {eta/60:.1f} min",flush=True)
     try:
+        write_json(out/"conversion-config.json",{"fingerprint":fingerprint,"resume_from":resume,"workers":workers})
+        print("Conversion attempt:",a,flush=True)
         for day in DAYS:
             status,path=inspect(day,verify=False)
             row={"date":str(day),"status":status}
             if status=="saved":
                 folder=out/str(day.year)/str(day)
-                row.update(convert_day(day,path,folder,pl))
+                prior=source/str(day.year)/str(day) if source else None
+                cached=reuse_day(day,path,prior,folder) if prior else None
+                if cached is None:
+                    jobs.append((day,path,folder))
+                    continue
+                row.update(cached)
+                reused+=1
             elif status!="pending":
                 row["evidence_sha256"]=digest(path)
-            rows.append(row)
-            if day.day==1:
-                print("Processed through",day,flush=True)
-                write_json(manifest,{"status":"in_progress","rows":rows})
+            rows[day]=row
+        progress()
+        # Windows uses spawn; bounded submission prevents unbounded queued work.
+        import multiprocessing as mp
+        pool=ProcessPoolExecutor(max_workers=workers,mp_context=mp.get_context("spawn"),initializer=worker_init)
+        iterator=iter(jobs)
+        def submit_one():
+            job=next(iterator,None)
+            if job is not None:
+                day,path,folder=job
+                pending[pool.submit(worker_convert,day,path,folder)]=day
+        for _ in range(min(workers,len(jobs))):
+            submit_one()
+        while pending:
+            done,_=wait(pending,return_when=FIRST_COMPLETED)
+            for future in done:
+                day=pending.pop(future)
+                rows[day]={"date":str(day),"status":"saved",**future.result()}
+                converted+=1
+                if converted%10==0 or converted==len(jobs):
+                    progress()
+                if converted%50==0:
+                    write_json(manifest,{"status":"in_progress","rows":ordered()})
+                submit_one()
+        pool.shutdown()
+        pool=None
+        if len(rows)!=len(DAYS) or dict(Counter(r["status"] for r in rows.values()))!=counts:
+            raise ValueError("Manifest coverage mismatch")
         state="partial_engineering" if counts.get("pending",0) else "archive_accounted_for"
-        report={"status":state,"counts":counts,"rows":rows,"ticks":sum(r.get("ticks",0) for r in rows),
-                "raw_bytes":sum(r.get("raw_bytes",0) for r in rows),
-                "tick_parquet_bytes":sum(r.get("tick_parquet_bytes",0) for r in rows)}
+        report={"status":state,"counts":counts,"rows":ordered(),"ticks":sum(r.get("ticks",0) for r in rows.values()),
+                "raw_bytes":sum(r.get("raw_bytes",0) for r in rows.values()),
+                "tick_parquet_bytes":sum(r.get("tick_parquet_bytes",0) for r in rows.values()),
+                "elapsed_seconds":time.monotonic()-started,"workers":workers,"reused_days":reused}
         write_json(manifest,report)
         ledger.finish(a,"inconclusive" if state=="partial_engineering" else "completed",
                       {"manifest_sha256":digest(manifest),"counts":counts,"ticks":report["ticks"],"status":state})
     except BaseException as exc:
-        write_json(manifest,{"status":"error","rows":rows,"error_type":type(exc).__name__})
+        if pool is not None:
+            pool.shutdown(wait=True,cancel_futures=True)
+        write_json(manifest,{"status":"error","rows":ordered(),"error_type":type(exc).__name__})
         ledger.finish(a,"error",{"manifest_sha256":digest(manifest),"error_type":type(exc).__name__})
+        print("Resume attempt:",a,flush=True)
         raise
     print(json.dumps({k:v for k,v in report.items() if k!="rows"}|{"manifest":str(manifest)},indent=2))
 
@@ -156,6 +254,8 @@ def main():
     p.add_argument("--convert",action="store_true")
     p.add_argument("--partial",action="store_true")
     p.add_argument("--confirm-authorized",action="store_true")
+    p.add_argument("--workers",type=int,default=8,choices=range(1,17))
+    p.add_argument("--resume",help="Prior parallel conversion attempt UUID")
     args=p.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
     if plan["id"]!="DATA-CONT-002" or len(DAYS)!=2557:
@@ -166,7 +266,7 @@ def main():
     if args.convert:
         if not args.confirm_authorized or not any(e["plan"]==plan["id"] and e["spec"]==plan for e in ledger.history()):
             p.error("Register first and confirm applicable authorization")
-        convert(plan,args.partial)
+        convert(plan,args.partial,args.workers,args.resume)
     else:
         print(json.dumps({"calendar_days":len(DAYS),"checksum_verified":args.verify,"counts":scan(verify=args.verify)},indent=2))
 

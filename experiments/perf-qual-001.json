@@ -1,0 +1,8 @@
+{
+  "id": "PERF-QUAL-001",
+  "kind": "historical engineering equivalence only",
+  "question": "Do the cached and fixed-point engines preserve exact reference behavior on a fixed historical engineering workload?",
+  "inputs": "Verified DiscoveryArchive DATA-CONT-002 44abfe93-04b1-45c2-988c-42307e33be72; XAUUSD UTC January 7 through February 3 2019 inclusive, 28 calendar days; expected 1801550 ticks. No reserved data.",
+  "method": "One order group every NY weekday at 10:00, regardless of prices or holiday status; reversal label direction +1 on even date ordinal else -1; continuation opposite, long +1, placebo -1. Interface labels only. Fixed HYP-002 time-only orders and base/stress costs. Chronological continuous account paths. Original ScenarioRun, FastScenarioRun and GridScenarioRun each run once with independent verified daily loading, gzip level 1 and identical mark format. Compare exact canonical JSON hashes of records, account path states, decisions, unresolved snapshots and issue flags plus decompressed CSV hashes. No aggregate financial metrics, inference or directional selection. Report counts, hashes, loading/replay/total wall times, code/source/plan provenance. No repeat without review.",
+  "decision_rule": "All three outputs exactly equal, fixed 28 days, 20 scheduled groups, 1801550 ticks, and unchanged code/source/plan hashes. Require at least one closed group per scenario to avoid vacuous pass. Any mismatch or failed invariant blocks adoption; issues retained, no fabricated fills. Equivalence limited to tested fixed-size no-stop configuration; no FTMO or deployment approval."
+}

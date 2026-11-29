@@ -75,3 +75,6 @@ Grid benchmark exact both patterns. Native Polars price preparation component im
 
 ### PERF-QUAL-001 implementation checkpoint
 Merge runner PR after CI; full suite expected 186 tests. Register python -m goldedge.perf_qual --register; run python -m goldedge.perf_qual --confirm-authorized --confirm-frozen only within confirmed private permission. One attempt, 28 days, engineering only. No historical access performed remotely. Review result before choosing engine for new research; HYP-003 next.
+
+### Current checkpoint — PERF-QUAL-001 passed
+Operator historical engineering exact match, 2.72x total cached, 2.71x grid, 28 days/1801550 ticks. Preserve report and ledger evidence; see docs/PERFORMANCE_QUALIFICATION.md. Cached provisional candidate only for compatible fixed-size time-only configurations; reference remains canonical, new designs require intended-use tests. Stop micro-optimization. Next High reasoning for HYP-003 independent literature screening (pre-2022 only), economic mechanism and preregistration before directional outcomes. No reserved data or paid challenge.

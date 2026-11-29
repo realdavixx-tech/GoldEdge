@@ -82,3 +82,6 @@ Operator reported Stage A done; exact regression count not supplied. Added synth
 
 ## BT-001 Stage C signal clock
 Operator reports Stage B done; exact test count not supplied. Added synthetic fixed-clock scheduler with strictly preceding fresh quotes, immutable consecutive observation history, stale reset, independent direction callback and account order guard, recorded abstentions and terminal unresolved state. Eight synthetic tests added, execution pending. Callback purity required, no sandbox. No historical prices or reserved data accessed. No directional strategy or FTMO approval.
+
+## BT-001 Stage D discovery integration
+Stage C files confirmed on main; local regression count not reported. Added fixed discovery-only manifest/QA/BEHAV-bound quote loader and Jan 7–13 2019 flat-only integration smoke. Strict bytes SHA, schema, counts, day bounds, chronological order; missing dates explicit. Eight synthetic tests pending. No directional historical callback in CLI, no strategy P&L, no reserved data access. Account equity storage bounded by daily smoke; full replay requires streaming state and frozen strategy/coverage/cost protocol.

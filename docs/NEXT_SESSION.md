@@ -72,3 +72,6 @@ Grid benchmark exact both patterns. Native Polars price preparation component im
 
 ### Current checkpoint — C2b closed
 182 tests verified locally; native price exact but not adopted due to measured overhead. See performance document. Proposed bounded historical engineering qualification in docs/PERFORMANCE_QUALIFICATION.md; implementation and registration pending. No Windows action until new qualification code and plan reviewed. Do not rerun HYP-002 or open reserved data. Return to new research after qualification.
+
+### PERF-QUAL-001 implementation checkpoint
+Merge runner PR after CI; full suite expected 186 tests. Register python -m goldedge.perf_qual --register; run python -m goldedge.perf_qual --confirm-authorized --confirm-frozen only within confirmed private permission. One attempt, 28 days, engineering only. No historical access performed remotely. Review result before choosing engine for new research; HYP-003 next.

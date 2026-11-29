@@ -146,3 +146,6 @@ Operator 155 tests OK and console report aec7fa96-6b46-416b-9a78-49fa6faddb0a. 2
 
 ## Performance V2 A/B measured
 Operator reports exact synthetic matches: A repeated 4.486x, diverse 2.788x; B1 scenario 1.349x, bootstrap 1.725x; B2 best 2.719x at 4 workers, no benefit at 8/16 in single measurements. HYP-002 all seven artifact hashes verified. See docs/PERFORMANCE_ENGINE.md for timings/limitations. New gzip-inclusive profiler and two tests pending CI. No historical rerun, no production approval.
+
+## Performance C1/C2a
+Gzip-inclusive synthetic profiler exact match, 150075 quotes, 8.4255757s reference vs 3.2008905s cached, 2.632x. Low diverse-price cache hit rates, remaining cost concentrated in quote orchestration, risk accounting and Decimal rounding. Implemented experimental exact bounded grid with Decimal fallback and five tests, pending verification. Pure Python prototype not compiled; no speed claim or historical adoption. See performance document.

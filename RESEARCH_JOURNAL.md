@@ -134,3 +134,6 @@ Operator reports core done, main confirmed. Added discovery runner with fixed so
 
 ## Performance Engine V2 stage A | 2026-11-29
 Operator confirms 155 tests passed; HYP-002 reference experiment running. Separate branch adds synthetic-only fast replay sharing identical-direction execution states, cached exact Decimal rounding and NY dates, avoids per-tick snapshot allocation, compares full trade/risk state and exact CSV mark hash. Six tests and two synthetic benchmark patterns. No historical results inspected, no speed benchmark performed yet, no change to reference runner or plan. Do not merge/pull while HYP-002 active because code hash includes new modules. See docs/PERFORMANCE_ENGINE.md.
+
+## Performance Engine V2 B1
+Added synthetic spawn-based parallel replay by independent scenario and bootstrap by independent block length, retaining reference seed and paired arms. Three tests and benchmark worker counts 1/2/4. No actual archive replay, no measured speedup. Same unmerged PR49; do not pull while HYP-002 active. Maximum two/four concurrent jobs respectively, larger worker counts do not increase task concurrency.

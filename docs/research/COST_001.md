@@ -28,3 +28,7 @@ HYP-004 frozen result remains rejected. Operator report base midpoint gross 1108
 
 ## Outputs
 Versioned per-provider/platform/product/symbol/account-currency/size/valid-date cost profile, field source and uncertainty, scenario definitions, QA and data access log; separate historical observed, modern measured, published operational, assumed and stress fields. No new empirical evidence grade until actual measurements. See COST_001_COLLECTOR.md. Linked general concepts ENC:EX-008/009/010.
+
+## Related designs and decision before freeze
+
+The [FTMO calibration design alternative](COST_001_FTMO_CALIBRATION_DESIGN.md) preserves PR #72’s alternate draft, existing contract snapshot, frozen scenario audit and V4 interfaces. The two drafts differ on instrument scope, dates and coverage gates. Resolve those differences in a single registered prospective plan before data collection. See the [transaction cost model](TRANSACTION_COST_MODEL.md), [MT5 architecture](MT5_COLLECTION_ARCHITECTURE.md) and [V4 design](PERFORMANCE_ENGINE_V4.md).

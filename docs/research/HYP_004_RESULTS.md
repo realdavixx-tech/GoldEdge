@@ -10,4 +10,4 @@ Artifact hashes (operator output, not independently rehashed):
 - stress_daily.json d203a595b35b10b4d68f5a6c4942ef75e6d6b9c3abe803a42259a8731f954061
 - stress_trades.json 409b5c434523fb986f23ab1fe97cfe98a662ae69135b713e3063386972236e70
 
-Local report/registry/artifact verification pending. E3 operator-reported negative evidence only for frozen specification, not rejection of entire ORB family. Costs hypothetical, not calibrated FTMO. No repeat or parameter optimization. COST-001 is separate provider research, not a rescue test.
+This is the original operator report. The later [reconciliation](HYP_004_RESEARCH_RECORD.md) verifies the local report and all seven artifact hashes and records the registry rejection. E3 operator-reported negative evidence only for frozen specification, not rejection of entire ORB family. Costs hypothetical, not calibrated FTMO. No repeat or parameter optimization. COST-001 is separate provider research, not a rescue test.

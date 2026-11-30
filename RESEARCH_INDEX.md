@@ -97,6 +97,10 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 
 Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.
 
-## HYP-004 and COST-001
-- [HYP-004 final result](docs/research/HYP_004_RESULTS.md): E3 operator-reported negative under frozen discovery design, seven artifact hashes, no candidate, local verification pending.
+## HYP-004 — rejected discovery result | 30 November 2026
+Local recovery attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is verified `rejected`; report SHA `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`, all seven artifact hashes match. It evaluated 2015–2021 XAUUSD discovery only. Breakout net −$6,893.80 base and −$14,831.30 stress. Paired uplift −$0.981/day; primary one-sided p=.984, lower 95% −$3.652/day versus +$2.50/day hurdle. Integrity and sample gates pass; paired, positive-net, and drawdown risk gates fail. Full result and recovery provenance: [HYP-004 research record](docs/research/HYP_004_RESEARCH_RECORD.md). No FTMO/deployment approval; no rerun or holdout access.
+
+The [original operator result](docs/research/HYP_004_RESULTS.md) remains available and is superseded on verification status by the reconciled record.
+
+## COST-001
 - [COST-001 provider research](docs/research/COST_001.md): modern operational sources C01–C11, cost accounting and proposed calibration protocol; E0 empirical status. [Collector design](docs/research/COST_001_COLLECTOR.md). No reserved-period market outcome access; no order authorization.

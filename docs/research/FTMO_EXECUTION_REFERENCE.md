@@ -1,0 +1,48 @@
+# FTMO CFD instrument and execution reference — 2026-11-30
+Companion to COST_001.md; target MT5 USD 2-Step Standard. Dated provider policy and operator-reported metadata, not calibrated fills or assurance of compliance. No new market data accessed, no orders. Use actual agreement and current terminal profile at evaluation time. Futures, Australian-specific terms, Instant and 1-Step profiles are outside this reference.
+
+## Contract inventory
+Operator-reported FTMO-Demo snapshot 2026-11-28 from PROJECT_STATUS.md. Raw local JSON not independently accessed.
+| Symbol | Contract size | Tick | USD tick value per lot | min/step/max lot | Profit currency |
+|---|---:|---:|---:|---|---|
+| XAUUSD | 100 oz | .01 | 1 | .01/.01/100 | USD |
+| EURUSD | 100000 EUR | .00001 | 1 | .01/.01/50 | USD |
+| US500.cash | 1 | .01 | .01 | .01/.01/1000 | USD |
+| US100.cash | 1 | .01 | .01 | .01/.01/1000 | USD |
+
+### Dated policy changes and engine implications
+- 29 Sep 2025: FX $2.50/lot/side and Metals CFD 0.0007% of volume per side announced across accounts; Cash III CFD same percentage; do not assume index group membership or absence of commission until verified. Source https://ftmo.com/en/blog/trading-updates/trading-update-25-sep-2025/
+- 20 Apr 2026: volume bands extended across active CFD Challenges, Verifications, FTMO Accounts and Free Trials. A trade receives one size-dependent execution price, not a blended price across smaller tiers according to provider illustration. Example EURUSD tiers are illustrative only. Exact XAUUSD and index tiers and historical availability unknown. https://ftmo.com/en/blog/trading-updates/trading-update-16-apr-2026/ ; https://ftmo.com/en/blog/trading-updates/trading-update-11-sep-2025/
+- 1 Feb 2026: XAUUSD Standard leverage changed 1:30 to 1:50; Swing 1:9 to 1:15. Do not apply account headline 1:100 across all symbols. Verify actual margin mode/rate. https://ftmo.com/en/blog/trading-updates/trading-update-2-feb-2026/
+- 28 Jul 2026: announced 0.7% adjustment on realized P&L when profit currency differs from account currency; effective date per agreement/stage. Profits reduced and losses increased, no adjustment when currencies match. For gross converted realized P&L P, provisional adjustment P - .007*abs(P), subject to exact fee basis and posting clarification. Current four USD-profit instruments in USD account unaffected if reported currencies remain correct. Do not double-charge adjusted reported P&L. https://ftmo.com/en/blog/trading-updates/trading-update-28-jul-2026/
+- Provider describes simulated funds, liquidity-provider quotes, simulated server delays reaching 200ms plus other latency; slippage may have either sign. MT5 journal exposes execution speed. Current Free Trial page describes same simulated environment with product-objective adjustments, but exact observed equivalence by server/profile not independently demonstrated. https://ftmo.com/en/faq/how-does-the-ftmo-technical-infrastructure-work/ ; https://ftmo.com/en/ftmo-free-trial/
+- MT5 platform time GMT+2 with DST according to account specifications FAQ. Keep server clock, UTC quote clock and Prague risk reset separate; verify timestamp semantics. https://ftmo.com/en/faq/what-are-the-account-specifications/
+- Account/news/holding constraints see lit-002/provider.md; refresh for product stage. Standard funded news restrictions affect order execution on selected symbols including stops/targets; no assumption that challenge exceptions waive forbidden practices. https://ftmo.com/en/faq/can-i-trade-news/ ; https://ftmo.com/faq/can-i-hold-positions-overnight-or-over-the-weekend/
+- Automated strategies permitted subject to rules, but provider states 200 concurrent orders, 2000 maximum positions/day and restrictions on server messages; separate forbidden-practice rule describes excessive automated activity above 2000 trade/order requests per day causing overload. Do not treat these as safe quotas. Count opens, closes, modifications, rejects and retries conservatively; throttle and reconcile, no retry storm. No operational EA approval implied. https://ftmo.com/en/faq/which-instruments-can-i-trade-and-what-strategies-am-i-allowed-to-use/ ; https://ftmo.com/en/forbidden-trading-practices/
+- Dynamic symbol table not retrieved via source reader; no verified current per-symbol fee, live spread, band threshold or calendar. Current provider updates must be rechecked at collection and deployment. https://ftmo.com/en/symbols/ ; https://ftmo.com/en/trading-updates/
+
+## Read-only terminal checklist
+Existing goldedge.broker_snapshot already reads allowlisted specs and guards demo USD FTMO-Demo, disables trading at terminal/API, verifies account continuity. Run existing command only after confirming correct stable local environment; do not pull/merge during active HYP-004 recovery. Keep resulting JSON local and record SHA256. No code change needed.
+1. Confirm demo account, product mapping, server, currency, build, trading protections; do not share credentials or login.
+2. In Market Watch open Specification for all four symbols. Record commission if shown, calculation mode, contract multiplier, tick size/value, min/step/max/aggregate volume, currencies, trade/fill/order mode, stop/freeze distance, margin rates, swap type/rates/triple day and session schedule. Record observation UTC and platform time. Redact any account ID; avoid capturing current price series. Record missing fields explicitly.
+3. Ask provider where current volume-band tables are available in MT5 and whether standard tick history is the smallest band, another band or an indicative stream. DOM API availability does not imply access to FTMO size-tier quotes. Do not subscribe/capture price streams in sealed period.
+4. Later, under prospective calibration, test MT5 order_calc_margin on fixed predeclared sample sizes and both sides, not submit orders. MQL5 documents that the returned estimate does not account for existing open/pending orders; not a portfolio margin engine. Record current price/contract provenance in permitted prospective period. If current prices are needed to verify margin, defer until prospective window. No December quote capture.
+5. For later separately approved demo-only study, reconcile request/response and journal timestamps with history_orders_get/history_deals_get (order, position, time_msc, size, price, commission, swap, fee, profit, reason). No actual deal collection until registered scope permits. Distinguish terminal RTT, server processing, observed total request duration, quote movement and residual execution deviation. Preserve errors/expiry. No order-sending functionality in collector.
+
+Sources: https://www.mql5.com/en/docs/python_metatrader5/mt5symbolinfo_py ; https://www.mql5.com/en/docs/python_metatrader5/mt5ordercalcmargin_py ; https://www.mql5.com/en/docs/python_metatrader5/mt5marketbookget_py ; https://www.mql5.com/en/docs/python_metatrader5/mt5historydealsget_py ; https://www.mql5.com/en/docs/python_metatrader5/mt5historyordersget_py
+
+## Provider clarification request (draft; not sent)
+Subject: MT5 CFD execution specifications and read-only research
+Hello FTMO Team,
+I am developing a private backtesting and risk management tool for my own use, targeting your USD 2-Step Standard CFD accounts on MT5. I am currently using a Free Trial. Could you please clarify:
+1. For XAUUSD, EURUSD, US500.cash and US100.cash, what are the current commission rates, calculation basis, minimum charges, rounding and posting conventions for entries, exits and partial closes?
+2. Where can I access the current volume bands for each symbol on MT5? Does the standard bid/ask tick history represent the smallest band or another pricing level? Can historical or current size-specific quotes be retrieved through the MT5 Python API or Depth of Market?
+3. Are pricing, commission, margin, volume bands and execution delay settings the same for a matching Free Trial, Challenge, Verification and FTMO Account? Are there server-specific differences?
+4. What are the current symbol-specific leverage, margin, session, rollover, swap and dividend conventions? How do I verify the effective conversion adjustment and its posting basis?
+5. Is automated read-only collection and local storage of historical and prospective MT5 quotes and specifications permitted for personal noncommercial backtesting and private FTMO strategy development? Are there limits on retention, request frequency or permitted API use?
+6. Are small, limited demo-only test orders for measuring commission and execution characteristics permitted, subject to your rules? I am not requesting permission to exploit pricing or execution delays.
+Thank you for your help.
+Send via official support channel; do not include credentials, raw data or proprietary strategy. Written response is provider attestation, not independent fill evidence; store dated correspondence privately and record provenance/limitations in repository.
+
+## Acceptance and next milestone
+Documentation reference completed, empirical calibration unresolved. Before freezing profile require exact account mapping and effective terms, commission formula, size-band mapping, session/rollover/margin conventions and rights; unresolved items remain null. USD universe avoids announced conversion adjustment but V4 must support other currencies. Preserve BROKER-PILOT-001 unchanged. No historical strategy rerun, no paid challenge, no change to HYP-004, no registry registration. Next deliverable: transaction-cost model specification with explicit accounting and test vectors; then MT5 collector architecture and V4 design. 

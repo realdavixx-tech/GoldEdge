@@ -59,3 +59,7 @@ For general trading questions start with the [encyclopedia](docs/encyclopedia/RE
 
 ## HYP-004 final result and COST-001 · 30 November 2026
 [HYP-004 results](docs/research/HYP_004_RESULTS.md): E3 rejected with [local evidence reconciliation](docs/research/HYP_004_RESEARCH_RECORD.md), full recovery 299464400 ticks, 1642 closed groups, base -6893.80/stress -14831.30, paired gate and risk fail; report and all seven artifact hashes verified. No retest. [COST-001](docs/research/COST_001.md) is a separate E0 provider calibration proposal: modern FTMO operational sources, size bands, fee accounting, permissions and prospective-only study; [read-only collector design](docs/research/COST_001_COLLECTOR.md). Not registered, measured or authorized for orders. Do not collect 2026 price data without explicit holdout policy review; default prospective collection in 2027. Engineering V4 remains independent.
+
+## GoldEdge automation qualification
+
+[Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. V2 write-enabled engineering, remote management, usage monitoring and PR integration remain roadmap items, not authorization. See [next-session roadmap](docs/NEXT_SESSION.md).

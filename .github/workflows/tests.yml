@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, research/cost-001-execution-calibration]
   workflow_dispatch:
 permissions:
   contents: read

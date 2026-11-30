@@ -83,3 +83,24 @@ Nine E0 [mechanisms](docs/research/lit-002/mechanisms.md) link to the [proposal 
 E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 299464400 timestamps, primary readiness 1800/1827, entry 107979/108000 base and107981/108000 stress, all1800 noon exit proxies each, seven annual gates pass. 17 ready days with subsequent gaps; retain. [Method, results and hashes](docs/research/ORB_COV_001.md). Not actual fills or profitability. [HYP-004](docs/research/HYP_004_DESIGN.md) E0 proposal only, separate from payroll HYP-003.
 
 - [HYP-004 synthetic power assessment](docs/research/HYP_004_POWER.md) E1 planning illustration only: 1500 simulated panels, 7500 correlated profile/effect evaluations, 1999 bootstrap draws per panel; results and reproducible optional NumPy script. No actual strategy edge or promotion probability. Decision: proceed to synthetic execution qualification, retain single candidate and $2.50 paired hurdle, no historical outcome access.
+
+## ENC · general trading encyclopedia, edition 1 · 2026-11-29
+
+| Namespace | Retrieval |
+|---|---|
+| ENC:ST-001–042, IN-001–044 | [Individual strategies, indicators and aliases](docs/encyclopedia/catalog.md) |
+| ENC:MC, DV, TS, EX | [Market mechanics](docs/encyclopedia/mechanics.md), [derivatives](docs/encyclopedia/derivatives.md), [styles and exits](docs/encyclopedia/styles.md), [institutional execution](docs/encyclopedia/execution.md) |
+| ENC:QM, RK, RM | [Quantitative methods and ML](docs/encyclopedia/quant.md), [portfolio and risk](docs/encyclopedia/risk.md), [research methodology](docs/encyclopedia/methodology.md) |
+| ENC:BH, PR, EV | [Behavioral finance](docs/encyclopedia/behavior.md), [professional methods](docs/encyclopedia/professionals.md), [negative and contradictory evidence](docs/encyclopedia/evidence.md) |
+| ENC:S01–10, Q01–03, D01–31 | [Bibliography, research windows, access and eligibility](docs/encyclopedia/sources.md) |
+| Editorial continuation | [Coverage matrix and remaining work](docs/encyclopedia/coverage.md) |
+
+Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.
+
+## HYP-004 — rejected discovery result | 30 November 2026
+Local recovery attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is verified `rejected`; report SHA `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`, all seven artifact hashes match. It evaluated 2015–2021 XAUUSD discovery only. Breakout net −$6,893.80 base and −$14,831.30 stress. Paired uplift −$0.981/day; primary one-sided p=.984, lower 95% −$3.652/day versus +$2.50/day hurdle. Integrity and sample gates pass; paired, positive-net, and drawdown risk gates fail. Full result and recovery provenance: [HYP-004 research record](docs/research/HYP_004_RESEARCH_RECORD.md). No FTMO/deployment approval; no rerun or holdout access.
+
+The [original operator result](docs/research/HYP_004_RESULTS.md) remains available and is superseded on verification status by the reconciled record.
+
+## COST-001
+- [COST-001 provider research](docs/research/COST_001.md): modern operational sources C01–C11, cost accounting and proposed calibration protocol; E0 empirical status. [Collector design](docs/research/COST_001_COLLECTOR.md). No reserved-period market outcome access; no order authorization.

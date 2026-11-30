@@ -53,6 +53,13 @@ GE-MKT-009 E3 descriptive operator-reported: fixed NY 09:30–10 range, 10–11 
 ## HYP-004 planning checkpoint
 [Synthetic power assessment](docs/research/HYP_004_POWER.md) supports proceeding to implementation of a single breakout candidate, not a claim of actual power or positive returns. Moderate synthetic profile statistical pass 63.2% at $5/day and 99.6% at $7.50/day; joint gate depends heavily on costs, no intraday risk simulated. Retain $2.50/day paired hurdle, positive base/stress absolute net, single-arm 95% lower bound, no tuning. Execution qualification and final registration pending.
 
+## General trading reference · encyclopedia edition 1
+
+For general trading questions start with the [encyclopedia](docs/encyclopedia/README.md) or [lookup by strategy and indicator](docs/encyclopedia/catalog.md). Its 42 strategy and 44 indicator entries cover multiple asset classes, with dedicated execution, risk, derivatives, behavioral and quantitative modules. Use the [evidence ledger](docs/encyclopedia/evidence.md) to distinguish an observable pattern from a supported, tradable claim. See the [coverage matrix](docs/encyclopedia/coverage.md) for outstanding specialist topics. This reference adds no registered experiment or local trading result.
+
+## HYP-004 final result and COST-001 · 30 November 2026
+[HYP-004 results](docs/research/HYP_004_RESULTS.md): E3 rejected with [local evidence reconciliation](docs/research/HYP_004_RESEARCH_RECORD.md), full recovery 299464400 ticks, 1642 closed groups, base -6893.80/stress -14831.30, paired gate and risk fail; report and all seven artifact hashes verified. No retest. [COST-001](docs/research/COST_001.md) is a separate E0 provider calibration proposal: modern FTMO operational sources, size bands, fee accounting, permissions and prospective-only study; [read-only collector design](docs/research/COST_001_COLLECTOR.md). Not registered, measured or authorized for orders. Do not collect 2026 price data without explicit holdout policy review; default prospective collection in 2027. Engineering V4 remains independent.
+
 ## GoldEdge automation qualification
 
 [Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. V2 write-enabled engineering, remote management, usage monitoring and PR integration remain roadmap items, not authorization. See [next-session roadmap](docs/NEXT_SESSION.md).

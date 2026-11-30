@@ -1,0 +1,20 @@
+# GoldEdge trading encyclopedia
+
+Edition 1 · 29 November 2026. A general reference across instruments, trading styles and research traditions. Start with the question, open one module, then follow its evidence IDs. [Catalog of individual entries](catalog.md) · [Coverage and unfinished work](coverage.md) · [Source bibliography](sources.md)
+
+| I want to understand… | Read |
+|---|---|
+| A named strategy, its normal use, entry/exit, required data, failure modes and falsifiable comparator | [Strategy catalog](strategies/README.md) |
+| The formula, lag, redundancy or meaning of an indicator | [Indicator catalog](indicators/README.md) |
+| Instrument differences, price formation, chart representations and auction terminology | [Market mechanics](mechanics.md) · [Derivatives](derivatives.md) |
+| Holding horizons, discretionary charting and trade management | [Trading styles](styles.md) |
+| Execution, transaction costs, risk budgets or diversification | [Institutional execution](execution.md) · [Portfolio and risk](risk.md) |
+| Regimes, statistical arbitrage, factors, ML or model evaluation | [Quantitative methods](quant.md) · [Research methodology](methodology.md) |
+| Professional methods, psychology and differences between education and evidence | [Professional register](professionals.md) · [Behavioral finance](behavior.md) |
+| What already failed, what is contradictory and what remains untested | [Evidence ledger](evidence.md) · [Original LIT-002 negative record](../research/lit-002/negative.md) |
+
+**Retrieval convention.** Use the namespace ENC, for example ENC:ST-014 (order block), ENC:IN-031 (footprint/CVD), ENC:S02 (published FX levels). Short IDs in these modules resolve locally. A reference prefixed L2 resolves in the existing [LIT-002 collection](../research/lit-002/README.md). Search aliases in the catalog before adding a concept. A signal can share inputs with a separate risk control or an execution benchmark; their evaluation targets differ.
+
+**Evidence metadata.** Every strategy example is E0 for standalone net efficacy unless referred to a distinct graded project artifact. Formulas are E1 within stated assumptions; conventions and practitioner stories are labeled as such. E2 claims have named studies/samples in the bibliography. New material here makes no new E3/E4/E5 claims. Modern sources are definitions or operational references only. Numbers in chart conventions are not empirically selected GoldEdge settings. The sections are independent of any active hypothesis, provider or dataset.
+
+**Example retrieval paths.** For “imbalance” start at MC-011, then IN-031/032/033 or ST-013 depending on what was observed; check EV-006/007. For “momentum” compare ST-021 and ST-022 and consult S04 versus L2 S08–09. For “volatility” distinguish realized variance IN-020, option-implied move IN-043, option risk DV-004, sizing ST-035 and variance forecasting QM-004.

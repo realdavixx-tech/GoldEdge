@@ -96,3 +96,7 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 | Editorial continuation | [Coverage matrix and remaining work](docs/encyclopedia/coverage.md) |
 
 Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.
+
+## HYP-004 and COST-001
+- [HYP-004 final result](docs/research/HYP_004_RESULTS.md): E3 operator-reported negative under frozen discovery design, seven artifact hashes, no candidate, local verification pending.
+- [COST-001 provider research](docs/research/COST_001.md): modern operational sources C01–C11, cost accounting and proposed calibration protocol; E0 empirical status. [Collector design](docs/research/COST_001_COLLECTOR.md). No reserved-period market outcome access; no order authorization.

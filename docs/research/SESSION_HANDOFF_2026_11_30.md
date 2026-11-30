@@ -21,3 +21,8 @@ Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then
  
 ## Decisions and cautions
 Public provider policies are dated, not current observed exact conditions. FTMO advertises zero index commissions, but actual per-symbol profile and volume bands require verification. Published policy + synthetic scenario permits engineering; does not demonstrate broker calibration. No emails mandatory. Keep 2015–2021 discovery, 2022–2023 walk-forward, 2024–2026 final sealed, 2027+ prospective/reserve as separately frozen; no partition changes. Do not restart encyclopedia, Astra independent mandate continues. No strategy established as profitable or approved. Resume with this handoff, not conversation length.
+
+## HYP-004 local evidence reconciliation — 30 November 2026
+The local recovery is complete and verified read-only. The linked attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is recorded `rejected`, report SHA-256 `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`; all seven report artifacts match their recorded hashes. The original native-interruption attempt remains preserved with unconfirmed root cause. See `research/HYP_004_RESEARCH_RECORD.md` for paired inference, all gates and full provenance. This supersedes the earlier handoff statement that the result was unavailable.
+
+PR #72 remains draft and unmerged. Recovery is no longer a blocker to review. Check final-head Windows/Linux CI and review the PR's scope and conflicts before proposing integration. Do not merge without explicit approval. Do not rerun HYP-004 or alter its frozen plan. Reserved data and live orders remain out of scope.

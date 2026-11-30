@@ -127,3 +127,6 @@ PERF-QUAL-003 exact match operator-reported, evidence in PERFORMANCE_ENGINE.md. 
 
 ### 30 Nov 2026 — COST-001 and V4 parallel research handoff
 See [session handoff](research/SESSION_HANDOFF_2026_11_30.md), [comparative economics](research/COST_001_MARKET_ECONOMICS.md) and [HYP-004 evidence reconciliation](research/HYP_004_RESEARCH_RECORD.md). PR72 design and isolated scenario arithmetic only; no emails required for development, no empirical broker calibration. Prioritize local recovery verification before merging/pulling; no verified HYP-004 outcome. No reserved data. High for research review, Medium for V4 implementation.
+
+### Latest checkpoint — HYP-004 recovery resolved | 30 November 2026
+Local linked recovery is complete: attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0`, registry `rejected`, report SHA `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`; all seven artifact hashes verified. See docs/research/HYP_004_RESEARCH_RECORD.md. Do not rerun, resume, retune, or access reserved data. The original interrupted attempt remains preserved. PR #72 is still draft and unmerged; inspect final-head CI and review scope/conflicts before recommending integration. No merge without explicit approval. Broker calibration remains a separate, unregistered workstream; no orders.

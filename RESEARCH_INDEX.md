@@ -96,3 +96,6 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 | Editorial continuation | [Coverage matrix and remaining work](docs/encyclopedia/coverage.md) |
 
 Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.
+
+## HYP-004 — rejected discovery result | 30 November 2026
+Local recovery attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is verified `rejected`; report SHA `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`, all seven artifact hashes match. It evaluated 2015–2021 XAUUSD discovery only. Breakout net −$6,893.80 base and −$14,831.30 stress. Paired uplift −$0.981/day; primary one-sided p=.984, lower 95% −$3.652/day versus +$2.50/day hurdle. Integrity and sample gates pass; paired, positive-net, and drawdown risk gates fail. Full result and recovery provenance: [HYP-004 research record](docs/research/HYP_004_RESEARCH_RECORD.md). No FTMO/deployment approval; no rerun or holdout access.

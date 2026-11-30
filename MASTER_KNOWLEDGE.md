@@ -55,4 +55,4 @@ GE-MKT-009 E3 descriptive operator-reported: fixed NY 09:30–10 range, 10–11 
 
 ## GoldEdge automation qualification
 
-[Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI smoke tests, evidence limits, and review runbook. Controller verification is synthetic. Live end-to-end launcher verification is pending.
+[Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. V2 write-enabled engineering, remote management, usage monitoring and PR integration remain roadmap items, not authorization. See [next-session roadmap](docs/NEXT_SESSION.md).

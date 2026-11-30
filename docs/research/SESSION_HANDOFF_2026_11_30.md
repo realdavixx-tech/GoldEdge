@@ -32,3 +32,11 @@ PR #72 remains draft and unmerged. Recovery is no longer a blocker to review. Ch
 PR #72 reconciles main’s encyclopedia and COST-001 foundations with the verified HYP-004 rejection, permanent agent instructions and V4 transaction-cost architecture. The two COST-001 drafts remain proposals. Review and freeze one prospectively after resolving the scope, schedule and coverage differences and confirming collection rights. Keep HYP-004 closed and preserve the original incident.
 
 Review PR #72 first and PR #73 second. Use the exact GitHub heads and check both platform jobs before seeking merge approval. PR #73 carries the Controller V1 qualification and final automation handoff. No Controller V2 work, reserved or historical data access, frozen plan changes or orders were authorized during integration preparation.
+
+### Controller V1 and sequential review
+
+The operator's Windows PowerShell qualification passed for deterministic execution, repeat-skip behavior and one read-only AI invocation. The [V1 qualification record](../GOLDEDGE_AUTOMATION_V1.md) preserves the exact usage, elapsed time and final hash. Actual model and reasoning effort remain unverified from JSONL.
+
+Prepared PR #72 against the fetched main at `b1059ea` and stacked PR #73 on PR #72’s resolution `6315ccf`. Windows local regressions passed with 250 tests on #72 and 266 on the stack. Check final-head Windows and Ubuntu CI and repository review requirements. Resolve any remaining GitHub review gates before requesting separate merge approval. After #72 lands, retarget #73 to updated main and confirm a controller-only diff and fresh CI.
+
+Tomorrow, review the two PRs in order. Keep COST-001 prospective and resolve data rights and draft coverage differences before protocol freeze. Leave the verified HYP-004 rejection and original incident closed to rerun. Prioritize V2 isolation and qualification design, remote management review and usage monitoring only in a separately assigned session. See the [automation roadmap](../NEXT_SESSION.md#goldedge-automation-roadmap--next-session).

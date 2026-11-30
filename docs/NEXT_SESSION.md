@@ -133,3 +133,17 @@ Local linked recovery is complete: attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0
 
 ### 30 November — COST-001 foundations
 COST-001 draft and read-only collector design recorded. Obtain FTMO written collection/retention/derived aggregate permission, inspect current symbol specifications only, confirm API compatibility in isolated environment. No 2026 price collection by default (holdout), prospective collection 2027 after freeze. No orders. Separate engineering V4 and encyclopedia workstreams. No change to frozen hypotheses or production code.
+
+## GoldEdge automation roadmap — next session
+
+V1 deterministic and live AI demos passed in operator-run Windows PowerShell. Deterministic replay skipped the completed task. The live read-only AI task completed on attempt 1 with exit 0, requested `gpt-6-luna`/low, 10,496 input / 3,712 cached / 10 output / 0 reasoning tokens, 3,064 ms and final SHA256 `b1acbf4574f2ee5da9d9d8c4d31716b6a43358003707715e88795d17ee0599c8`. Actual model and effort remain unknown because JSONL did not expose them. Full evidence and controller limits are in [GOLDEDGE_AUTOMATION_V1.md](GOLDEDGE_AUTOMATION_V1.md). The Windows PowerShell operator report is retained as reported evidence.
+
+PR #73 is stacked on the resolved PR #72 branch. Review and integrate PR #72 first after explicit merge approval. After that integration, compare PR #73 against updated main, retarget it to main, and recheck diff scope, conflicts and required CI. If PR #72 was squash-merged, check ancestry and reconcile before integrating #73. Preserve the main checkout’s dirty registry and JForex collector files.
+
+V2 roadmap, highest priority first:
+1. Write-enabled autonomous engineering qualification. First add an allowlisted task manifest, scoped writable roots, human approval gates for staging/committing/pushing, dry-run diffs, and synthetic failure tests. Keep research registries, manifests, frozen plans, checkpoints, reports, reserved and historical datasets outside writable roots. Never automatically change a frozen protocol or touch operator changes. Write mode stays disabled until the tests, sandbox policy and path-isolation checks are reviewed.
+2. Remote management. Define an authenticated, least-privilege control plane with explicit queue operations, signed task identities, idempotency, audit logs, cancellation, and bounded outputs. No remote endpoint or token is configured in V1. Threat-model before implementation. Do not expose local credentials or permit arbitrary shell/task injection.
+3. Usage monitoring. Prototype read-only account/rate-limit discovery only after verifying a supported authenticated interface and response schema in the operator environment. Unknown, stale or unavailable quota data must stop new AI work. No purchase or API-billing fallback.
+4. PR integration. Review both PRs' checks and feedback and follow the sequence above. Preserve the dirty local registry/JForex files and require explicit approval before merge to main.
+
+Do not start these V2 tasks until separately assigned. No additional AI smoke tests are needed for V1. No reserved data, historical experiments or orders are authorized.

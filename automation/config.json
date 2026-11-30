@@ -1,0 +1,34 @@
+{
+  "codex_path": null,
+  "timeout_seconds": 90,
+  "max_attempts": 2,
+  "max_ai_invocations": 5,
+  "sandbox": "read-only",
+  "quota": "disabled",
+  "routes": {
+    "routine": {
+      "model": "gpt-6-luna",
+      "effort": "low"
+    },
+    "documentation": {
+      "model": "gpt-6-luna",
+      "effort": "medium"
+    },
+    "routine_coding": {
+      "model": "gpt-6-luna",
+      "effort": "high"
+    },
+    "complex_engineering": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "architecture_validation": {
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    "advanced_research": {
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """V4 isolated scenario arithmetic. No market access, execution or calibrated mode."""
 from dataclasses import dataclass
-from decimal import Decimal, localcontext, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
+from decimal import Decimal, Context, localcontext, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
 import hashlib
 import json
 
@@ -12,7 +12,7 @@ def number(x, *, positive=False, nonnegative=False):
     if not isinstance(x, Decimal) or not x.is_finite():
         raise ValueError("Finite Decimal required")
     # Restrict reference input domain to keep intermediate arithmetic bounded.
-    if len(x.as_tuple().digits) > 18 or not -12 <= x.as_tuple().exponent <= 12 or abs(x) > D("1e12"):
+    if len(x.as_tuple().digits) > 18 or not -12 <= x.as_tuple().exponent <= 12 or x.copy_abs() > D("1e12"):
         raise ValueError("Outside reference decimal domain")
     if (positive and x <= ZERO) or (nonnegative and x < ZERO):
         raise ValueError("Invalid sign")
@@ -34,23 +34,20 @@ class Contract:
     def __post_init__(self):
         for x in (self.units, self.tick, self.min_lots, self.step, self.max_lots):
             number(x, positive=True)
-        with localcontext() as ctx:
-            ctx.prec = 80
+        with localcontext(Context(prec=80)):
             if self.min_lots > self.max_lots or any(x % self.step for x in (self.min_lots, self.max_lots)):
                 raise ValueError("Invalid lot grid")
 
     def valid_lots(self, lots):
         number(lots, positive=True)
-        with localcontext() as ctx:
-            ctx.prec = 80
+        with localcontext(Context(prec=80)):
             if not self.min_lots <= lots <= self.max_lots or lots % self.step:
                 raise ValueError("Lots outside contract grid")
         return lots
 
     def size_down(self, budget_lots):
         number(budget_lots, nonnegative=True)
-        with localcontext() as ctx:
-            ctx.prec = 80
+        with localcontext(Context(prec=80)):
             value = grid(min(budget_lots, self.max_lots), self.step, ROUND_FLOOR)
             return value if value >= self.min_lots else ZERO
 
@@ -73,8 +70,7 @@ class Fee:
     def charge(self, lots, units, fill_price):
         for x in (lots, units, fill_price):
             number(x, positive=True)
-        with localcontext() as ctx:
-            ctx.prec = 80
+        with localcontext(Context(prec=80)):
             raw = self.rate * lots if self.kind == "per_lot" else self.rate * lots * units * fill_price
             assessed = max(raw, self.minimum)
             posted = assessed if self.cash_quantum is None else grid(assessed, self.cash_quantum, ROUND_HALF_UP)
@@ -147,8 +143,7 @@ class Fill:
 
     @property
     def shortfall(self):
-        with localcontext() as ctx:
-            ctx.prec = 80
+        with localcontext(Context(prec=80)):
             return self.delay + self.spread + self.adjustment + self.residual + self.rounding
 
 
@@ -162,8 +157,7 @@ def scenario_fill(profile, side, lots, decision_mid, bid, ask, residual):
     number(residual)
     if bid > ask:
         raise ValueError("Crossed quote")
-    with localcontext() as ctx:
-        ctx.prec = 80
+    with localcontext(Context(prec=80)):
         c = profile.contract
         q = lots * c.units
         m = (bid + ask) / 2
@@ -189,8 +183,7 @@ def roundtrip(entry, exit):
     if (entry.profile != exit.profile or entry.side != -exit.side
             or entry.lots != exit.lots or entry.quantity != exit.quantity):
         raise ValueError("Mismatched roundtrip")
-    with localcontext() as ctx:
-        ctx.prec = 80
+    with localcontext(Context(prec=80)):
         gross = entry.side * entry.quantity * (exit.price-entry.price)
         mid_gross = entry.side * entry.quantity * (exit.decision_mid-entry.decision_mid)
         fees = entry.posted_fee + exit.posted_fee

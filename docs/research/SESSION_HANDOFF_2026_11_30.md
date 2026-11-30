@@ -1,5 +1,5 @@
 # GoldEdge session handoff — 30 November 2026
-Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then this branch handoff. PR72 is draft, do not merge/pull while HYP-004 recovery active. No emails required for development. No new market price access, live orders, paid challenge, strategy rerun, registry modification or lockbox opening this session.
+Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then this branch handoff. Read the final integration checkpoint below before following older PC tasks. No emails required for development. No new market price access, live orders, paid challenge, strategy rerun, registry modification or lockbox opening this session.
  
 ## Delivered on PR72
 - COST_001.md: dated FTMO policies, frozen cost assumption audit, prospective protocol proposal. No registration/calibration.
@@ -11,7 +11,7 @@ Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then
 - COST_001_MARKET_ECONOMICS.md: retrieved Phase0 and paired results, fee-only illustrative overlay, Dukascopy/FTMO proxy limitations, prospective comparison proposal. No statistically validated ranking. Prioritize US100 and EURUSD data-readiness in parallel while retaining XAUUSD engineering baseline; US500 remains eligible. 
 - HYP_004_RESEARCH_RECORD.md: original interrupted attempt and recovery lead; final local evidence unavailable, no verified rejection.
  
-## PC next session, ordered
+## Earlier PC priorities before recovery verification
 1. High reasoning: reconcile HYP-004 local process and report, actual hashes, full report, registry, parent incident, checkpoint tail and final artifacts. If complete, record final result and gates before any merge. If active leave repository/environment alone; if report exists do not rerun. Unverified prior conversation numbers are not evidence.
 2. Review PR72 final-head Windows/Linux CI, conflicts and scope; only after recovery safely stopped and reconciled, merge if approved then pull/test existing suite, verify actual count. Do not change prior frozen plans. Do not merge during active run. 
 3. Medium: existing MT5 metadata-only snapshot on appropriate demo profile, trading/API disabled; command python -m goldedge.broker_snapshot, no tick requests, preserve local JSON/hash. Inspect platform-visible commission/band and session specifications without recording reserved market price series. If this cannot be done without price inspection, defer. No email dependency; unknown facts stay unknown. Do not turn on trading. No Jan pilot capture before authorized window.
@@ -23,6 +23,12 @@ Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then
 Public provider policies are dated, not current observed exact conditions. FTMO advertises zero index commissions, but actual per-symbol profile and volume bands require verification. Published policy + synthetic scenario permits engineering; does not demonstrate broker calibration. No emails mandatory. Keep 2015–2021 discovery, 2022–2023 walk-forward, 2024–2026 final sealed, 2027+ prospective/reserve as separately frozen; no partition changes. Do not restart encyclopedia, Astra independent mandate continues. No strategy established as profitable or approved. Resume with this handoff, not conversation length.
 
 ## HYP-004 local evidence reconciliation — 30 November 2026
-The local recovery is complete and verified read-only. The linked attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is recorded `rejected`, report SHA-256 `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`; all seven report artifacts match their recorded hashes. The original native-interruption attempt remains preserved with unconfirmed root cause. See `research/HYP_004_RESEARCH_RECORD.md` for paired inference, all gates and full provenance. This supersedes the earlier handoff statement that the result was unavailable.
+The local recovery is complete and verified read-only. The linked attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is recorded `rejected`, report SHA-256 `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`; all seven report artifacts match their recorded hashes. The original native-interruption attempt remains preserved with unconfirmed root cause. See [HYP-004 research record](HYP_004_RESEARCH_RECORD.md) for paired inference, all gates and full provenance. This supersedes the earlier handoff statement that the result was unavailable.
 
 PR #72 remains draft and unmerged. Recovery is no longer a blocker to review. Check final-head Windows/Linux CI and review the PR's scope and conflicts before proposing integration. Do not merge without explicit approval. Do not rerun HYP-004 or alter its frozen plan. Reserved data and live orders remain out of scope.
+
+## Final integration checkpoint — 30 November 2026
+
+PR #72 reconciles main’s encyclopedia and COST-001 foundations with the verified HYP-004 rejection, permanent agent instructions and V4 transaction-cost architecture. The two COST-001 drafts remain proposals. Review and freeze one prospectively after resolving the scope, schedule and coverage differences and confirming collection rights. Keep HYP-004 closed and preserve the original incident.
+
+Review PR #72 first and PR #73 second. Use the exact GitHub heads and check both platform jobs before seeking merge approval. PR #73 carries the Controller V1 qualification and final automation handoff. No Controller V2 work, reserved or historical data access, frozen plan changes or orders were authorized during integration preparation.

@@ -92,7 +92,8 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 | ENC:MC, DV, TS, EX | [Market mechanics](docs/encyclopedia/mechanics.md), [derivatives](docs/encyclopedia/derivatives.md), [styles and exits](docs/encyclopedia/styles.md), [institutional execution](docs/encyclopedia/execution.md) |
 | ENC:QM, RK, RM | [Quantitative methods and ML](docs/encyclopedia/quant.md), [portfolio and risk](docs/encyclopedia/risk.md), [research methodology](docs/encyclopedia/methodology.md) |
 | ENC:BH, PR, EV | [Behavioral finance](docs/encyclopedia/behavior.md), [professional methods](docs/encyclopedia/professionals.md), [negative and contradictory evidence](docs/encyclopedia/evidence.md) |
-| ENC:S01–10, Q01–03, D01–31 | [Bibliography, research windows, access and eligibility](docs/encyclopedia/sources.md) |
+| ENC:S01–10, Q01–03, D01–32 | [Bibliography, research windows, access and eligibility](docs/encyclopedia/sources.md) |
+| ENC:D32, MC-013, EX-006/008/009, PR-004 | [Study 001 · Larry Harris](docs/encyclopedia/study-001.md), [29-chapter relevance and progress map](docs/encyclopedia/study-001.md#chapter-selection-and-progress), [immediacy and participant motives](docs/encyclopedia/mechanics.md#mc-013), [execution measurement](docs/encyclopedia/execution.md#ex-008). E1 mechanisms, practitioner illustrations and E0 transfer questions. |
 | Editorial continuation | [Coverage matrix and remaining work](docs/encyclopedia/coverage.md) |
 
 Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.

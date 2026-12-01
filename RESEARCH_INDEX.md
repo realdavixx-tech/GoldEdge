@@ -1,5 +1,9 @@
 # GoldEdge Research Index
-Last review 2026-11-29. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+Last review 2026-12-01. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+
+## Integrated Research Synthesis 001
+
+- [Research decision and M03 feasibility proposal](docs/research/INTEGRATED_RESEARCH_SYNTHESIS_001.md). E0 design review integrating Harris, Chan and Carver with M01–M09, COST-001 and recorded negative evidence. Slow momentum advances to metadata-only feasibility. EURUSD fixing, US equity closing auctions and the futures–cash basis are deferred. Inference, net profitability, robustness and FTMO suitability are unassessed. No deployment approval or experiment registration.
 
 ## Market intelligence
 Entries GE-MKT-001–007 descriptive E3 operator-reported; GE-MKT-008 negative E3 directional discovery. No independent confirmation or demonstrated profitable strategy. FTMO suitability inconclusive, deployment not approved.

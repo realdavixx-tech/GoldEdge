@@ -1,6 +1,6 @@
 # Research queue, decisions and search record
 
-Reviewed 29 November 2026. Rank reflects whether a concrete economic question can survive an inexpensive, informative attempt to disprove it. A rank conveys neither expected return nor authority to inspect outcomes. Each proposal keeps its own null, observable inputs, venue and family budget. [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
+The [1 December integrated decision](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) prioritizes M03 metadata-only feasibility, with M02 deferred and M09 retained as supporting research. The table below preserves the 29 November literature queue and its original admission gates. [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
 
 | Priority | Question and admission gate | Decision if blocked |
 |---|---|---|

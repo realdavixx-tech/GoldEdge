@@ -1,5 +1,5 @@
 # GoldEdge Master Knowledge
-Last review: 2026-11-29. Read this first for relevant research, then retrieve only the supporting entries in [RESEARCH_INDEX.md](RESEARCH_INDEX.md). This is version-controlled external memory, not model retraining or execution authorization.
+Last review: 2026-12-01. Read this first for relevant research, then retrieve only the supporting entries in [RESEARCH_INDEX.md](RESEARCH_INDEX.md). This is version-controlled external memory, not model retraining or execution authorization.
 
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
@@ -19,6 +19,8 @@ Last review: 2026-11-29. Read this first for relevant research, then retrieve on
 | GE-MKT-008 | HYP-002 reversal and continuation rejected; small midpoint effect overwhelmed by modeled costs | E3 negative discovery, not general market impossibility |
 | GE-STAT-001 | Control search bias, temporal dependence and leakage | E1/E2; protocol, not strategy evidence |
 | GE-LIT-001–007 | Initial literature on intraday behavior, momentum, volatility, macro news and negative technical-rule evidence | E2 reported publications; access limitations, transfer untested |
+
+**Education checkpoint.** [Chan Study 002](docs/encyclopedia/study-002.md) verified the owner-provided Wiley 2013 copy and selectively studied all eight high-priority chapters. Mechanisms are E1 under stated assumptions; the book reports historical examples, not current or GoldEdge profitability. No market data or experiments were accessed for the study.
 
 Local findings reflect operator-supplied outputs and hash checks, not remote inspection of the local archive or SQLite. See [index](RESEARCH_INDEX.md) for evidence and attempt IDs. No E4/E5 strategy finding, no demonstrated profitable strategy, no FTMO/deployment approval.
 

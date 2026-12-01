@@ -86,6 +86,8 @@
 
 **Evidence and falsification.** E0. [D03](../sources.md#d03) explicitly discourages treating a band touch as a standalone trade. Compare to random entries matching volatility/session; test range stability using prior observations only.
 
+**Chan Study 002.** Bollinger thresholds can make a re-entry rule more selective than continuous z-score sizing, but bands, exits and scaling are choices; adding into an adverse move increases break risk. Use quotes available after the threshold and do not infer a fill at the signal print. [D34](../sources.md#d34), chs. 2-3, printed pp. 46-48, 70-83. Historical examples remain E0 for GoldEdge efficacy.
+
 <a id="st-007"></a>
 
 ### ST-007 · Horizontal support / resistance rejection

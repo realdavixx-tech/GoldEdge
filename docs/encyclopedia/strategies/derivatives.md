@@ -85,3 +85,5 @@
 **Market, implementation and failure.** Commodity or rate futures, days/weeks. Need leg quotes, contract specs, delivery schedules and dated rolls. Automatable. Squeezes and seasonality shifts can destroy a historical spread anchor.
 
 **Evidence and falsification.** [D13](../sources.md#d13) term structure, S05 inventory; neither demonstrates seasonal convergence. Test matched month pairs without residual timing, paying both legs. E0.
+
+**Chan Study 002.** Under a simple futures curve model, a market-value-balanced long-far/short-near spread is driven by curve slope (roll return), not spot direction. A stationary spread therefore needs a stable, mean-reverting curve relation. Chan reports one crude-oil example but also shows plausible commodity spreads that fail after regime changes; season, delivery, contract rolls and synchronized executable legs must be modeled. His reported backtest is not GoldEdge evidence ([D34](../sources.md#d34), ch. 5, printed pp. 118-131).

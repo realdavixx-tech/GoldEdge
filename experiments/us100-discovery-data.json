@@ -1,0 +1,22 @@
+{
+  "id": "US100-DATA-001",
+  "kind": "discovery-only headless full-session data acquisition and technical qualification",
+  "question": "Can validated Dukascopy USATECH.IDX/USD bid/ask tick data be acquired and reconciled across all available 2015-2021 trading sessions?",
+  "inputs": "Dukascopy USATECHIDXUSD hourly BI5 ticks, 2015-01-01 through 2021-12-31 only, for every available trading session; no sampled-session restriction.",
+  "method": "Use the legacy direct hourly BI5 endpoint and verify the provider feed identifier against the JForex USATECH.IDX/USD export. Preserve source hashes, validate UTC timestamps, big-endian ask/bid ordering and float32 volumes, verify the point divisor against overlapping JForex samples, convert complete sessions to the existing UTC tick Parquet schema, and report integrity, duplicates, bid/ask, spreads, freshness, session coverage and annual completeness. Apply the published Dukascopy USATECH.IDX session clock in America/Chicago for scheduling and retain unresolved historical-calendar discrepancies.",
+  "decision_rule": "A session is complete only when every requested in-session hourly file has a validated downloaded payload or a closure supported by the frozen session schedule; unresolved 404, empty-in-session or exhausted network intervals remain incomplete and visible. Report per-year expected and complete sessions, hours, ticks, storage, hashes, quote gaps and spread distributions. No directional features, returns, strategy backtests, parameter optimization or trading decisions.",
+  "source": "Dukascopy legacy direct hourly BI5 endpoint, historically served under datafeed.dukascopy.com/datafeed; official export guide https://wiki.dukascopy.com/en/development/data-export/",
+  "authorization": "Operator-confirmed authorization for the intended automated historical acquisition and private local archival, stated 2026-12-01; no independent legal opinion. Do not repeat the permission investigation unless a material restriction or conflicting term is discovered.",
+  "timezone_database": "IANA files from pinned Python tzdata 2026.6, loaded from the package on all platforms.",
+  "partition": "2015-2021 discovery only; 2022-2023 walk-forward, 2024-2026 sealed evaluation, and 2027+ reserve are prohibited.",
+  "instrument": {
+    "research_symbol": "USATECH.IDX/USD",
+    "provider_feed": "USATECHIDXUSD",
+    "price_divisor": 1000,
+    "session_timezone": "America/Chicago",
+    "session_open_local": "17:00",
+    "session_close_local": "15:15",
+    "session_open_weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    "max_internal_gap_flag_ms": 60000
+  }
+}

@@ -10,7 +10,7 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 
 ## Current research checkpoint · Integrated Research Synthesis 001
 
-Start with a metadata review for US cash-open auction imbalance and conditional continuation. Check licensed signed opening-auction fields, point-in-time listings and weights, timestamp readiness, cost bounds and effective power. Admit at most one of US100 and US500 under the proposal's outcome-blind rule. M03 is secondary and M09 supports risk and cost forecasting. HYP-002 and HYP-004 are closed. The feasibility proposal is unregistered. [Outcome-blind feasibility proposal](research/INTEGRATED_RESEARCH_SYNTHESIS_001.md#outcome-blind-feasibility-proposal-for-the-us-cash-open)
+The opening-auction metadata review defers the directional study. First establish affordable Nasdaq opening-imbalance backfill and point-in-time NDX weights, then qualify US100's opening-window quotes and conservative costs. US500 remains secondary for sourcing. Advance M09 as the no-cost fallback if auction access fails. M03 remains secondary in the directional queue. HYP-002 and HYP-004 are closed. [Opening-auction feasibility audit](research/OPENING_AUCTION_FEASIBILITY_AUDIT.md)
 
 ## Archive-stage resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.

@@ -10,7 +10,7 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 
 ## Current research checkpoint · Integrated Research Synthesis 001
 
-The [integrated decision](research/INTEGRATED_RESEARCH_SYNTHESIS_001.md#outcome-blind-feasibility-proposal-for-m03) prioritizes a rights, coverage, financing and power inventory for M03 slow momentum. Start from existing manifests and source documentation. The proposal requires at least two exposure groups, including a common-clock coverage gate and conservative cost bounds. M02 remains deferred until a decision-time signed benchmark-flow source can be supported. M09 remains supporting research through the existing COST-001 route. No new experiment is registered. HYP-002 and HYP-004 are closed. No price outcomes, reserved data, replay, strategy code or orders are in scope.
+Start with a metadata review for US cash-open auction imbalance and conditional continuation. Check licensed signed opening-auction fields, point-in-time listings and weights, timestamp readiness, cost bounds and effective power. Admit at most one of US100 and US500 under the proposal's outcome-blind rule. M03 is secondary and M09 supports risk and cost forecasting. HYP-002 and HYP-004 are closed. The feasibility proposal is unregistered. [Outcome-blind feasibility proposal](research/INTEGRATED_RESEARCH_SYNTHESIS_001.md#outcome-blind-feasibility-proposal-for-the-us-cash-open)
 
 ## Archive-stage resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.

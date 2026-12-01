@@ -1,6 +1,6 @@
 # Research queue, decisions and search record
 
-The [1 December integrated decision](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) prioritizes M03 metadata-only feasibility, with M02 deferred and M09 retained as supporting research. The table below preserves the 29 November literature queue and its original admission gates. [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
+The revised 1 December decision prioritizes outcome-blind US equity cash-open feasibility, with M03 secondary, M02 deferred and M09 supporting research. The table below preserves the 29 November literature queue and its original admission gates. [Revised FTMO research decision](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) · [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
 
 | Priority | Question and admission gate | Decision if blocked |
 |---|---|---|

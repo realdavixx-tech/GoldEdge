@@ -54,6 +54,8 @@
 
 **Chan Study 002.** Cointegration diagnostics do not establish executable convergence. A currency hedge vector must represent capital exposure in comparable quote units, realized P&L must be converted consistently, and overnight rollover must enter excess return. Hedge and spread relations can break with physical, funding or information regimes; Chan explicitly shows that stationarity of an underlying index need not transfer to its futures ([D34](../sources.md#d34), chs. 2, 5, printed pp. 47-55, 108-115, 122-131).
 
+**Carver Study 003.** Relative-value and carry returns can have negative skew: small regular gains may be compensation for rare relation breaks or liquidity/funding shocks. Carver's generalized framework can size a mean-reversion forecast, but his trend-following stop, skew assumptions and return expectations are not a default exit or risk model for a convergence trade. Define the anchor, maximum holding time and break condition separately ([D35](../sources.md#d35), ch. 2, pp. 36–45; ch. 9, pp. 139–147; [Study 003](../study-003.md)).
+
 <a id="st-024"></a>
 
 ### ST-024 · Value tilt / fundamental relative value

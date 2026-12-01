@@ -22,7 +22,7 @@ Last review: 2026-12-01. Read this first for relevant research, then retrieve on
 
 **Education checkpoint.** [Chan Study 002](docs/encyclopedia/study-002.md) verified the owner-provided Wiley 2013 copy and selectively studied all eight high-priority chapters. Mechanisms are E1 under stated assumptions; the book reports historical examples, not current or GoldEdge profitability. No market data or experiments were accessed for the study.
 
-**Education checkpoint.** [Carver Study 003](docs/encyclopedia/study-003.md) verified the local 2015 Harriman House publication and complete contents. Chapters 1–12 and 15 have a deep, mechanism-focused pass; Chapters 13–14 were studied selectively. Batch 4 synthesis remains to be integrated. The risk framework is not a path-dependent funded-account control. PR #77 (Chan Study 002) is merged. No market data or experiments were accessed for this reading.
+**Education checkpoint.** [Carver Study 003](docs/encyclopedia/study-003.md) verified the local 2015 Harriman House publication and complete contents. Chapters 1–12 and 15 received deep, mechanism-focused study; Chapters 13–14 received the planned selective pass. Appendices B/D supplied targeted formulas; other appendices and back matter are deferred. The risk framework is not a path-dependent funded-account control. PR #77 (Chan Study 002) is merged. No market data or experiments were accessed for this reading.
 
 Local findings reflect operator-supplied outputs and hash checks, not remote inspection of the local archive or SQLite. See [index](RESEARCH_INDEX.md) for evidence and attempt IDs. No E4/E5 strategy finding, no demonstrated profitable strategy, no FTMO/deployment approval.
 

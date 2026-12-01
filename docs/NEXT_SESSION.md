@@ -6,7 +6,7 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 - GoldEdge Knowledge master/index/policy introduced; consult them before new research.
 - Trading education · [Harris Study 001](encyclopedia/study-001.md#continuation-checkpoint). All 16 high-priority chapters have received mechanism review. Resume Chapter 3 at printed p. 54 (PDF p. 67) only for a specific institutional gap. The chapter map records the selective and deferred coverage.
 - Trading education: [Chan Study 002](encyclopedia/study-002.md). Selective pass complete for all eight high-priority chapters; conclusion and back matter deferred. PR [#77](https://github.com/realdavixx-tech/GoldEdge/pull/77) merged.
-- Trading education: [Carver Study 003](encyclopedia/study-003.md). Source/contents verified; Chapters 1–12 and 15 have a deep, mechanism-focused pass, while 13–14 were studied selectively. Integrate the final batch and cross-study comparison; Appendix B/D formulas are checked. No GoldEdge experiment or market data was accessed.
+- Trading education: [Carver Study 003](encyclopedia/study-003.md). Source/contents verified; Chapters 1–12 and 15 received deep study, and 13–14 selective study. All Study 003 synthesis and cross-study links are integrated. Appendices B/D supplied targeted formulas; other appendices are deferred. No GoldEdge experiment or market data was accessed.
 
 ## Resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.

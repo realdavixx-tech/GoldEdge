@@ -11,7 +11,7 @@ Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then
 - COST_001_MARKET_ECONOMICS.md: retrieved Phase0 and paired results, fee-only illustrative overlay, Dukascopy/FTMO proxy limitations, prospective comparison proposal. No statistically validated ranking. Prioritize US100 and EURUSD data-readiness in parallel while retaining XAUUSD engineering baseline; US500 remains eligible. 
 - HYP_004_RESEARCH_RECORD.md: original interrupted attempt and recovery lead; final local evidence unavailable, no verified rejection.
  
-## Earlier PC priorities before recovery verification
+## Earlier PC priorities before recovery verification (historical)
 1. High reasoning: reconcile HYP-004 local process and report, actual hashes, full report, registry, parent incident, checkpoint tail and final artifacts. If complete, record final result and gates before any merge. If active leave repository/environment alone; if report exists do not rerun. Unverified prior conversation numbers are not evidence.
 2. Review PR72 final-head Windows/Linux CI, conflicts and scope; only after recovery safely stopped and reconciled, merge if approved then pull/test existing suite, verify actual count. Do not change prior frozen plans. Do not merge during active run. 
 3. Medium: existing MT5 metadata-only snapshot on appropriate demo profile, trading/API disabled; command python -m goldedge.broker_snapshot, no tick requests, preserve local JSON/hash. Inspect platform-visible commission/band and session specifications without recording reserved market price series. If this cannot be done without price inspection, defer. No email dependency; unknown facts stay unknown. Do not turn on trading. No Jan pilot capture before authorized window.
@@ -25,18 +25,22 @@ Public provider policies are dated, not current observed exact conditions. FTMO 
 ## HYP-004 local evidence reconciliation — 30 November 2026
 The local recovery is complete and verified read-only. The linked attempt `3944eee1-459f-4fb9-a9cb-75a94e7172f0` is recorded `rejected`, report SHA-256 `8e4ce46c35c37f79008dc5ae7339d01ff66d88811ef5b8bb0541d7049b366988`; all seven report artifacts match their recorded hashes. The original native-interruption attempt remains preserved with unconfirmed root cause. See [HYP-004 research record](HYP_004_RESEARCH_RECORD.md) for paired inference, all gates and full provenance. This supersedes the earlier handoff statement that the result was unavailable.
 
-PR #72 remains draft and unmerged. Recovery is no longer a blocker to review. Check final-head Windows/Linux CI and review the PR's scope and conflicts before proposing integration. Do not merge without explicit approval. Do not rerun HYP-004 or alter its frozen plan. Reserved data and live orders remain out of scope.
+Recovery was reconciled before integration. PR #72 has since merged into main. Do not merge without explicit approval. Do not rerun HYP-004 or alter its frozen plan. Reserved data and live orders remain out of scope.
 
 ## Final integration checkpoint — 30 November 2026
 
 PR #72 reconciles main’s encyclopedia and COST-001 foundations with the verified HYP-004 rejection, permanent agent instructions and V4 transaction-cost architecture. The two COST-001 drafts remain proposals. Review and freeze one prospectively after resolving the scope, schedule and coverage differences and confirming collection rights. Keep HYP-004 closed and preserve the original incident.
 
-Review PR #72 first and PR #73 second. Use the exact GitHub heads and check both platform jobs before seeking merge approval. PR #73 carries the Controller V1 qualification and final automation handoff. No Controller V2 work, reserved or historical data access, frozen plan changes or orders were authorized during integration preparation.
+PR #72 carried the research reconciliation, followed by PR #73 with the Controller V1 qualification and automation handoff. No Controller V2 work, reserved or historical data access, frozen plan changes or orders were authorized during integration preparation.
 
 ### Controller V1 and sequential review
 
 The operator's Windows PowerShell qualification passed for deterministic execution, repeat-skip behavior and one read-only AI invocation. The [V1 qualification record](../GOLDEDGE_AUTOMATION_V1.md) preserves the exact usage, elapsed time and final hash. Actual model and reasoning effort remain unverified from JSONL.
 
-Prepared PR #72 against the fetched main at `b1059ea` and stacked PR #73 on PR #72’s resolution `6315ccf`. Windows local regressions passed with 250 tests on #72 and 266 on the stack. Check final-head Windows and Ubuntu CI and repository review requirements. Resolve any remaining GitHub review gates before requesting separate merge approval. After #72 lands, retarget #73 to updated main and confirm a controller-only diff and fresh CI.
+Prepared PR #72 against the fetched main at `b1059ea` and stacked PR #73 on PR #72’s resolution `6315ccf`. Windows local regressions passed with 250 tests on #72 and 266 on the stack. Windows and Ubuntu checks passed on the reviewed heads. Main includes #72 at `8347681`, #73 at `2b42e5b` and #74 at `a97f9c0`.
 
-Tomorrow, review the two PRs in order. Keep COST-001 prospective and resolve data rights and draft coverage differences before protocol freeze. Leave the verified HYP-004 rejection and original incident closed to rerun. Prioritize V2 isolation and qualification design, remote management review and usage monitoring only in a separately assigned session. See the [automation roadmap](../NEXT_SESSION.md#goldedge-automation-roadmap--next-session).
+For the next session, use the integrated main baseline. Keep COST-001 prospective and resolve data rights and draft coverage differences before protocol freeze. Leave the verified HYP-004 rejection and original incident closed to rerun. Prioritize V2 isolation and qualification design, remote management review and usage monitoring only in a separately assigned session. See the [automation roadmap](../NEXT_SESSION.md#goldedge-automation-roadmap--next-session).
+
+## 1 December follow-up
+
+[Controller V2.1](../GOLDEDGE_AUTOMATION_V21.md) adds offline synthetic qualification, exact path checks and simulated approvals. OS isolation qualification and live write execution remain pending.

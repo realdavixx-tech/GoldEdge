@@ -62,4 +62,4 @@ For general trading questions start with the [encyclopedia](docs/encyclopedia/RE
 
 ## GoldEdge automation qualification
 
-[Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. V2 write-enabled engineering, remote management, usage monitoring and PR integration remain roadmap items, not authorization. See [next-session roadmap](docs/NEXT_SESSION.md).
+[Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. [V2.1 offline qualification](docs/GOLDEDGE_AUTOMATION_V21.md) defines manifest, synthetic workspace, review and approval controls. OS isolation, live write execution, remote management and usage monitoring remain unqualified. See [next-session roadmap](docs/NEXT_SESSION.md).

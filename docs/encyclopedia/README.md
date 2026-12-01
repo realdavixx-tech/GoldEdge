@@ -14,6 +14,7 @@ Edition 1 · 1 December 2026. A general reference across instruments, trading st
 | What already failed, what is contradictory and what remains untested | [Evidence ledger](evidence.md) · [Original LIT-002 negative record](../research/lit-002/negative.md) |
 | How urgency, informed flow and venue design affect execution and price discovery | [Harris Study 001 and chapter checkpoint](study-001.md) · [Trading motives and immediacy](mechanics.md#mc-013) |
 | Systematic mean reversion, momentum, carry and risk sizing | [Chan Study 002 and chapter progress](study-002.md); [Strategy catalog](strategies/README.md); [Portfolio and risk](risk.md) |
+| System design, forecast methods, portfolio diversification and risk paths | [Carver Study 003 and resumable chapter map](study-003.md); [Quantitative methods](quant.md); [Portfolio and risk](risk.md) |
 
 **Retrieval convention.** Use the namespace ENC, for example ENC:ST-014 (order block), ENC:IN-031 (footprint/CVD), ENC:S02 (published FX levels). Short IDs in these modules resolve locally. A reference prefixed L2 resolves in the existing [LIT-002 collection](../research/lit-002/README.md). Search aliases in the catalog before adding a concept. A signal can share inputs with a separate risk control or an execution benchmark; their evaluation targets differ.
 

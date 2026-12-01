@@ -34,6 +34,8 @@
 
 **Chan Study 002.** A simple signal is the sign of a trailing return, held for a chosen horizon; for futures, total return includes both spot movement and roll return. Persistence in the sign of the futures curve slope can be a rationale, but the corn example shows carry magnitude alone is insufficient. Reported trend and drawdown results vary by contract and period; few independent episodes and post-crisis crashes matter ([D34](../sources.md#d34), chs. 5-6, printed pp. 116-122, 138-141).
 
+**Carver Study 003.** A daily EWMAC forecast is the fast-minus-slow EWMA of price, divided by recent daily price-change SD in price units and multiplied by a scale chosen to put the rule near a common mean-absolute forecast. His 2:8 through 64:256 windows are a futures example, not intraday CFD defaults. Trend following can accept frequent small losses for occasional persistent moves; it can fail in choppy reversals and is sensitive to turnover. His rationale is a practitioner hypothesis, not a local expectancy claim ([D35](../sources.md#d35), ch. 7, pp. 119–124; App. B, pp. 282–284).
+
 <a id="st-023"></a>
 
 ### ST-023 · Pairs trading / statistical convergence
@@ -51,6 +53,8 @@
 **Economic and financing test.** Identify why the basis should converge and who can fund both legs while it widens. A linked settlement can bound the terminal basis under its specified contract terms. A statistical hedge can lose that anchor. Mark both legs and reserve cash for leg mismatch, collateral calls, carry and a forced exit before convergence. Label market observations and any simulated cost or risk outcome separately. [Harris §§17.3–17.5](../study-001.md#liquidity-supply-and-convergence--chapters-1520)
 
 **Chan Study 002.** Cointegration diagnostics do not establish executable convergence. A currency hedge vector must represent capital exposure in comparable quote units, realized P&L must be converted consistently, and overnight rollover must enter excess return. Hedge and spread relations can break with physical, funding or information regimes; Chan explicitly shows that stationarity of an underlying index need not transfer to its futures ([D34](../sources.md#d34), chs. 2, 5, printed pp. 47-55, 108-115, 122-131).
+
+**Carver Study 003.** Relative-value and carry returns can have negative skew: small regular gains may be compensation for rare relation breaks or liquidity/funding shocks. Carver's generalized framework can size a mean-reversion forecast, but his trend-following stop, skew assumptions and return expectations are not a default exit or risk model for a convergence trade. Define the anchor, maximum holding time and break condition separately ([D35](../sources.md#d35), ch. 2, pp. 36–45; ch. 9, pp. 139–147; [Study 003](../study-003.md)).
 
 <a id="st-024"></a>
 
@@ -81,6 +85,8 @@
 **Evidence and falsification.** S05 inventory and convenience-yield evidence; rejects simple position-pressure explanation. [D13](../sources.md#d13) curve definitions. Test against season/sector-matched exposure with realizable roll and collateral returns. E0 for portfolio.
 
 **Chan Study 002.** Under the simplified cost-of-carry model, `F(t,T)=S(t) exp(gamma*(t-T))`; held-futures total return separates into spot and roll components. Backwardation is positive roll under this convention and contango negative, but neither a curve label nor a back-adjusted series is realized P&L. Delivery, seasonal curve shape, roll schedule, collateral and both-leg liquidity determine the tradable outcome ([D34](../sources.md#d34), ch. 5, printed pp. 116-126).
+
+**Carver Study 003.** Carry is a forecast of the annualized return implied by financing or a futures curve if the relevant spot/nearby price stays unchanged, divided by annualized price volatility and scaled; equity CFD, FX, spread-bet and futures inputs differ. It should not be read as a directional spot forecast. A steady-looking carry stream can carry crash, funding, delivery or basis-break risk. Broker CFD swaps and dividend adjustments are contract-specific and cannot be substituted with generic rates or futures curve values ([D35](../sources.md#d35), ch. 7, pp. 121–124; App. B, pp. 285–288).
 
 <a id="st-026"></a>
 

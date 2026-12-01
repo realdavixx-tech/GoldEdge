@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Source: Ernest P. Chan, *Algorithmic Trading: Winning Strategies and Their Rationale*, Wiley, 2013. Study status: selective pass through Chapters 1-8 and encyclopedia integration complete; draft PR preparation pending. Conclusion and back matter are deferred; this is not full-book coverage. This record is not a claim that the whole book has been read cover to cover. Original book and any extracted text remain in the local library and temporary review environment, outside Git.
+Source: Ernest P. Chan, *Algorithmic Trading: Winning Strategies and Their Rationale*, Wiley, 2013. Study status: selective pass through Chapters 1-8 and encyclopedia integration complete; draft PR #77 is open for review. Conclusion and back matter are deferred; this is not full-book coverage. This record is not a claim that the whole book has been read cover to cover. Original book and any extracted text remain in the local library and temporary review environment, outside Git.
 
 ## Source verification and navigation
 

@@ -4,7 +4,7 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 - BEHAV-001 attempt f1a402ad-20b5-4db2-b0f4-e5ce0e2f4717 completed, report hash matched per operator. See RESEARCH_INDEX.md, journal and docs/BEHAV_001.md. No profitable edge.
 - BT-001 A–D implemented; PR35 merged per operator and docs on main. Jan 7–13 2019 flat integration passed: 516659 ticks, 2016 decisions, zero submitted orders, .978943s. Local report local/bt-001/smoke/3868c799-0b8d-4fd2-a2e6-e6913528234c/report.json; reported SHA256 7b6a26e66d51e8badb8cd62dc534b67056cb8af4cabb86d6d21366ef1e6b8211; code hash 2c9f1b1500a82449ff531b9a4888c691cae10572f2294157701f29e5b9d497cd. Independent remote local-file verification unavailable; exact regression count not supplied (111 expected).
 - GoldEdge Knowledge master/index/policy introduced; consult them before new research.
-- Trading education · [Harris Study 001](encyclopedia/study-001.md#continuation-checkpoint). Chapters 1–2 are complete and Chapter 3 is partial. Resume the next high-priority batch at Chapter 4, printed p. 68, after obtaining rights-verified access.
+- Trading education · [Harris Study 001](encyclopedia/study-001.md#continuation-checkpoint). All 16 high-priority chapters have received mechanism review. Resume Chapter 3 at printed p. 54 (PDF p. 67) only for a specific institutional gap. The chapter map records the selective and deferred coverage.
 
 ## Resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.

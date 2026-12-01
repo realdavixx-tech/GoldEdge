@@ -8,7 +8,11 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 - Trading education: [Chan Study 002](encyclopedia/study-002.md). Selective pass complete for all eight high-priority chapters; conclusion and back matter deferred. PR [#77](https://github.com/realdavixx-tech/GoldEdge/pull/77) merged.
 - Trading education: [Carver Study 003](encyclopedia/study-003.md). Source/contents verified; Chapters 1–12 and 15 received deep study, and 13–14 selective study. All Study 003 synthesis and cross-study links are integrated. Appendices B/D supplied targeted formulas; other appendices are deferred. No GoldEdge experiment or market data was accessed.
 
-## Resume sequence
+## Current research checkpoint · Integrated Research Synthesis 001
+
+Start with a metadata review for US cash-open auction imbalance and conditional continuation. Check licensed signed opening-auction fields, point-in-time listings and weights, timestamp readiness, cost bounds and effective power. Admit at most one of US100 and US500 under the proposal's outcome-blind rule. M03 is secondary and M09 supports risk and cost forecasting. HYP-002 and HYP-004 are closed. The feasibility proposal is unregistered. [Outcome-blind feasibility proposal](research/INTEGRATED_RESEARCH_SYNTHESIS_001.md#outcome-blind-feasibility-proposal-for-the-us-cash-open)
+
+## Archive-stage resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.
 2. Implement bounded-memory event/equity recording and explicit chronological cross-day state in synthetic tests. Avoid per-tick unbounded lists. Preserve unresolved exposure, abstentions and missingness.
 3. Freeze intended strategy session/horizon, entry/exit/gap/stop policy, missingness eligibility, costs and risk assumptions; no hindsight filtering, no broker-calibrated claims. Preregister HYP-001 with baseline, effect hurdle and variant family before any historical strategy P&L. High reasoning for research design.

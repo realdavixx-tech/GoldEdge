@@ -1,6 +1,6 @@
 # Research queue, decisions and search record
 
-Reviewed 29 November 2026. Rank reflects whether a concrete economic question can survive an inexpensive, informative attempt to disprove it. A rank conveys neither expected return nor authority to inspect outcomes. Each proposal keeps its own null, observable inputs, venue and family budget. [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
+The revised 1 December decision prioritizes outcome-blind US equity cash-open feasibility, with M03 secondary, M02 deferred and M09 supporting research. The table below preserves the 29 November literature queue and its original admission gates. [Revised FTMO research decision](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) · [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
 
 | Priority | Question and admission gate | Decision if blocked |
 |---|---|---|

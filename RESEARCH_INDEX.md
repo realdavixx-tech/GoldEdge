@@ -1,5 +1,9 @@
 # GoldEdge Research Index
-Last review 2026-11-29. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+Last review 2026-12-01. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+
+## Integrated Research Synthesis 001
+
+- E0 design review integrating Harris, Chan and Carver with M01–M09 and COST-001. The first proposed feasibility review is US cash-open auction imbalance and conditional continuation. The report ranks EURUSD benchmark inventory, XAUUSD and EURUSD rates transmission, and equity close rebalancing, and retains M03 as secondary research. Net edge, robustness, FTMO pass probabilities and funded sustainability remain unassessed. [Revised decision and feasibility proposal](docs/research/INTEGRATED_RESEARCH_SYNTHESIS_001.md)
 
 ## Market intelligence
 Entries GE-MKT-001–007 descriptive E3 operator-reported; GE-MKT-008 negative E3 directional discovery. No independent confirmation or demonstrated profitable strategy. FTMO suitability inconclusive, deployment not approved.

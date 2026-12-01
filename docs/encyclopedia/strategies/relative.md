@@ -44,6 +44,8 @@
 
 **Evidence and falsification.** L2 S10–11 distance-pair evidence and cost counterevidence; [D17](../sources.md#d17) theory for cointegration, different estimators. Compare to economically matched placebo pairs; include every searched pair.
 
+**Economic and financing test.** Identify why the basis should converge and who can fund both legs while it widens. A linked settlement can bound the terminal basis under its specified contract terms. A statistical hedge can lose that anchor. Mark both legs and reserve cash for leg mismatch, collateral calls, carry and a forced exit before convergence. Label market observations and any simulated cost or risk outcome separately. [Harris §§17.3–17.5](../study-001.md#liquidity-supply-and-convergence--chapters-1520)
+
 <a id="st-024"></a>
 
 ### ST-024 · Value tilt / fundamental relative value

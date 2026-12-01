@@ -8,9 +8,9 @@ This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNA
 - Trading education: [Chan Study 002](encyclopedia/study-002.md). Selective pass complete for all eight high-priority chapters; conclusion and back matter deferred. PR [#77](https://github.com/realdavixx-tech/GoldEdge/pull/77) merged.
 - Trading education: [Carver Study 003](encyclopedia/study-003.md). Source/contents verified; Chapters 1–12 and 15 received deep study, and 13–14 selective study. All Study 003 synthesis and cross-study links are integrated. Appendices B/D supplied targeted formulas; other appendices are deferred. No GoldEdge experiment or market data was accessed.
 
-## Current research checkpoint · Integrated Research Synthesis 001
+## Current research checkpoint · Accessible-data strategy discovery
 
-The opening-auction metadata review defers the directional study. First establish affordable Nasdaq opening-imbalance backfill and point-in-time NDX weights, then qualify US100's opening-window quotes and conservative costs. US500 remains secondary for sourcing. Advance M09 as the no-cost fallback if auction access fails. M03 remains secondary in the directional queue. HYP-002 and HYP-004 are closed. [Opening-auction feasibility audit](research/OPENING_AUCTION_FEASIBILITY_AUDIT.md)
+Start with a no-fee metadata and permission inventory for EURUSD, GBPUSD and USDJPY through Dukascopy. Next design the 07:00–09:30 London timestamp coverage check and synthetic power scenarios before any directional join. M09 supports cost and risk analysis. Keep the signed opening-auction and M03 designs deferred. HYP-002 and HYP-004 are closed. [First feasibility proposal](research/ACCESSIBLE_DATA_STRATEGY_DISCOVERY.md#first-feasibility-proposal--eurusd-london-handoff) · [Opening-auction blockers](research/OPENING_AUCTION_FEASIBILITY_AUDIT.md)
 
 ## Archive-stage resume sequence
 1. Check local test count and verify saved smoke report hash; do not rerun successful smoke solely for documentation. Review registry metadata, preserve private archives and backups.

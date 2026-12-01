@@ -1,6 +1,8 @@
 # Research queue, decisions and search record
 
-The revised 1 December decision prioritizes outcome-blind US equity cash-open feasibility, with M03 secondary, M02 deferred and M09 supporting research. The table below preserves the 29 November literature queue and its original admission gates. [Revised FTMO research decision](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) · [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
+Current directional priority is an outcome-blind EURUSD London handoff review using observable FX prices. M09 supports cost and risk analysis. The signed opening-auction design and M03 are deferred. [Accessible-data strategy discovery](../ACCESSIBLE_DATA_STRATEGY_DISCOVERY.md)
+
+The earlier 1 December synthesis prioritized US equity cash-open feasibility. The subsequent audit recorded the sourcing blockers. The table below preserves the 29 November literature queue and its original admission gates. [FTMO synthesis](../INTEGRATED_RESEARCH_SYNTHESIS_001.md) · [Auction data audit](../OPENING_AUCTION_FEASIBILITY_AUDIT.md) · [Mechanism details](mechanisms.md) · [Protected protocol](../../RESEARCH.md)
 
 | Priority | Question and admission gate | Decision if blocked |
 |---|---|---|

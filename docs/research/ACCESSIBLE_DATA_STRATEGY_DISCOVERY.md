@@ -2,6 +2,8 @@
 
 1 December 2026 · E0 research decision · FTMO CFD 2-Step
 
+**Latest status:** the candidate remains retained, but acquisition and preregistration are deferred pending source rights, peer-pair coverage, DST-safe timing, FTMO costs and power. See the [outcome-blind feasibility audit](EURUSD_LONDON_HANDOFF_FEASIBILITY.md).
+
 **Advance EURUSD London handoff to an outcome-blind feasibility review.** Ask whether a move in the same USD direction across GBPUSD and USDJPY before 08:00 London predicts roughly 90 minutes of EURUSD continuation after allowing for EURUSD's own preceding move. The hypothesis needs three ordinary two-sided FX quote streams and a calendar. Only EURUSD would be traded. The data are accessible in principle through Dukascopy; joint clock coverage, intended-use rights and stressed FTMO costs still need verification. [Dukascopy tick interface](https://wiki.dukascopy.com/en/development/strategy-api/historical-data/history-ticks/) · [Market eligibility](../MARKET_SELECTION.md) · [FTMO design objectives](INTEGRATED_RESEARCH_SYNTHESIS_001.md#research-objective-and-decision-gates)
 
 ## Ranked directional candidates

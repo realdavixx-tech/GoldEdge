@@ -16,6 +16,8 @@
 
 **Evidence and falsification.** S04 supports historical intermediate-horizon US equity momentum. L2 S09 addresses own-return momentum, not a refutation of ranks. E0 for proposed specification. Compare to matched sector/size/beta ranks with full short and turnover costs.
 
+**Chan Study 002.** A cited 12-month winner/loser rank held for 25 days suffered a sharp reversal in 2008-09. Overlapping daily cohorts do not create independent evidence. Require point-in-time membership, next-price execution, turnover/borrow costs and a declared market-risk model. Chan-reported returns are historical illustrations, not current or GoldEdge evidence ([D34](../sources.md#d34), ch. 6, printed pp. 145-148).
+
 <a id="st-022"></a>
 
 ### ST-022 · Time-series momentum / absolute momentum
@@ -29,6 +31,8 @@
 **Market, implementation and failure.** Futures across commodities, FX, rates and equity indices; position horizon weeks/months. Automatable. Few trends per asset, correlated reversals and financing can overwhelm benefit.
 
 **Evidence and falsification.** L2 S08 supports diversified historical framework, S09 contests incremental value versus historical mean. Test against same-risk unconditional sign; never attribute diversification return to single-market forecasting.
+
+**Chan Study 002.** A simple signal is the sign of a trailing return, held for a chosen horizon; for futures, total return includes both spot movement and roll return. Persistence in the sign of the futures curve slope can be a rationale, but the corn example shows carry magnitude alone is insufficient. Reported trend and drawdown results vary by contract and period; few independent episodes and post-crisis crashes matter ([D34](../sources.md#d34), chs. 5-6, printed pp. 116-122, 138-141).
 
 <a id="st-023"></a>
 
@@ -45,6 +49,8 @@
 **Evidence and falsification.** L2 S10–11 distance-pair evidence and cost counterevidence; [D17](../sources.md#d17) theory for cointegration, different estimators. Compare to economically matched placebo pairs; include every searched pair.
 
 **Economic and financing test.** Identify why the basis should converge and who can fund both legs while it widens. A linked settlement can bound the terminal basis under its specified contract terms. A statistical hedge can lose that anchor. Mark both legs and reserve cash for leg mismatch, collateral calls, carry and a forced exit before convergence. Label market observations and any simulated cost or risk outcome separately. [Harris §§17.3–17.5](../study-001.md#liquidity-supply-and-convergence--chapters-1520)
+
+**Chan Study 002.** Cointegration diagnostics do not establish executable convergence. A currency hedge vector must represent capital exposure in comparable quote units, realized P&L must be converted consistently, and overnight rollover must enter excess return. Hedge and spread relations can break with physical, funding or information regimes; Chan explicitly shows that stationarity of an underlying index need not transfer to its futures ([D34](../sources.md#d34), chs. 2, 5, printed pp. 47-55, 108-115, 122-131).
 
 <a id="st-024"></a>
 
@@ -74,6 +80,8 @@
 
 **Evidence and falsification.** S05 inventory and convenience-yield evidence; rejects simple position-pressure explanation. [D13](../sources.md#d13) curve definitions. Test against season/sector-matched exposure with realizable roll and collateral returns. E0 for portfolio.
 
+**Chan Study 002.** Under the simplified cost-of-carry model, `F(t,T)=S(t) exp(gamma*(t-T))`; held-futures total return separates into spot and roll components. Backwardation is positive roll under this convention and contango negative, but neither a curve label nor a back-adjusted series is realized P&L. Delivery, seasonal curve shape, roll schedule, collateral and both-leg liquidity determine the tradable outcome ([D34](../sources.md#d34), ch. 5, printed pp. 116-126).
+
 <a id="st-026"></a>
 
 ### ST-026 · FX carry / forward premium
@@ -87,6 +95,8 @@
 **Market, implementation and failure.** Deliverable FX forwards and NDFs, weeks/months. Need dated spot, curves/forwards, calendars and fixing terms. Automatable. CFD swaps are a separate broker contract. Crowded positions unwind jointly.
 
 **Evidence and falsification.** [D18](../sources.md#d18) parity identity under assumptions; E0 for rankings. Distinguish covered arbitrage from currency exposure. Compare to same USD/funding beta benchmark, stress correlated depreciation.
+
+**Chan Study 002.** A long B/Q currency position earns the price return plus the base-minus-quote funding differential under the stated convention. Weekend/holiday settlement multipliers matter. Broker CFD swaps and account-currency conversion are contract-specific and cannot be inferred from interbank rates or generic FX spot data; include actual financing before calling a return excess ([D34](../sources.md#d34), ch. 5, printed pp. 108-115).
 
 <a id="st-027"></a>
 
@@ -116,6 +126,8 @@
 
 **Evidence and falsification.** L2 S01–03 establish selected announcement responses on other instruments, not a universal delayed earnings edge. Compare matched event-time exposure and randomized surprise labels within comparable event classes. E0.
 
+**Chan Study 002.** The PEAD example uses only announcements timestamped after the prior close and before the next open, then trades the open-to-close reaction when the overnight gap exceeds a prior 90-day volatility threshold. Its short 2011-12 sample, partly forward-informed position normalization, event feed and open-fill assumption limit inference. News drift can shorten as information is incorporated faster; all event times and first executable quotes must be preserved ([D34](../sources.md#d34), ch. 7, printed pp. 158-163).
+
 <a id="st-029"></a>
 
 ### ST-029 · Calendar / turn-of-month exposure
@@ -143,3 +155,5 @@
 **Market, implementation and failure.** Commodity producers, FX proxies, indices, hours to weeks. Synchronized venues, calendars, total returns. Automatable. Non-overlapping hours, changing hedging policies, exchange closures create phantom leads.
 
 **Evidence and falsification.** L2 S04/S18 venue leadership studies are adjacent evidence only. Compare to common-factor-only forecasts with clock shifts and first genuinely tradable follower price. E0.
+
+**Chan Study 002.** Economic resemblance is not a stationary hedge: changing supply, pipelines and geopolitics shifted crude-oil relationships in the cited period. An XLE/USO curve proxy is exposed to producer-equity risk, while a post-2008 VX/ES residual uses normalized contract point values and one selected regime. Synchronize venues and model curve, carry and regime shifts; both are historical author examples, not current relative-value evidence ([D34](../sources.md#d34), chs. 5-6, printed pp. 128-145).

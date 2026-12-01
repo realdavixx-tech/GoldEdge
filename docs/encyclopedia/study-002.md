@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Source: Ernest P. Chan, *Algorithmic Trading: Winning Strategies and Their Rationale*, Wiley, 2013. Study status: selective pass through Chapters 1-8 complete; final encyclopedia integration and reference check pending. This record is not a claim that the whole book has been read cover to cover. Original book and any extracted text remain in the local library and temporary review environment, outside Git.
+Source: Ernest P. Chan, *Algorithmic Trading: Winning Strategies and Their Rationale*, Wiley, 2013. Study status: selective pass through Chapters 1-8 and encyclopedia integration complete; draft PR preparation pending. Conclusion and back matter are deferred; this is not full-book coverage. This record is not a claim that the whole book has been read cover to cover. Original book and any extracted text remain in the local library and temporary review environment, outside Git.
 
 ## Source verification and navigation
 
@@ -86,7 +86,7 @@ The cross-sectional examples report 13.7% APR/1.3 Sharpe for 2007-2011, with esp
 
 The book's equity/ETF cases give mechanisms and historical author results, not transferable GoldEdge expectancy. An OTC XAUUSD quote series, EURUSD and broker index CFDs do not form the point-in-time stock universe or synchronized venue basket in these examples. No cross-sectional GoldEdge basket or new experiment is proposed here. Existing HYP-002 and HYP-004 outcomes stay closed; previously observed GoldEdge reversal evidence remains cost-limited and unchanged. No market data or backtest was accessed.
 
-Next batch: selectively study intraday momentum and execution in Chapter 7 (printed pp. 155-168), then position sizing and risk in Chapter 8 (pp. 169-186).
+Planned next batch: Chapters 7-8; completed in Batch 4 below.
 
 
 ## Batch 3 checkpoint - Chapters 5-6
@@ -152,4 +152,4 @@ Risk indicators must be strategy-specific. In Chan's historical examples, VIX ab
 
 ### GoldEdge boundary and study resume
 
-All eight chapters now have a deep, selective pass aligned with the requested strategy and mechanism priorities; this does not mean all pages/examples were processed. The book's rules and return figures remain cited historical examples or author-attributed research, with evidence, costs, data and regime caveats stated above. No reserved data, broker workflow or market history was accessed; no backtest, strategy implementation or research-hypothesis reopening occurred. Existing GoldEdge outcomes and frozen partitions remain unchanged. Next work is to integrate the independently written findings into existing canonical strategy, execution, quant and risk entries, add the source record and cross-references, then prepare the requested draft PR. The conclusion and back matter are deferred.
+All eight chapters now have a deep, selective pass aligned with the requested strategy and mechanism priorities; this does not mean all pages/examples were processed. The book's rules and return figures remain cited historical examples or author-attributed research, with evidence, costs, data and regime caveats stated above. No reserved data, broker workflow or market history was accessed; no backtest, strategy implementation or research-hypothesis reopening occurred. Existing GoldEdge outcomes and frozen partitions remain unchanged. The encyclopedia and retrieval maps have now been updated; the dedicated draft PR is the review target. The conclusion and back matter are deferred.

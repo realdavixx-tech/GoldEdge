@@ -6,7 +6,7 @@ Edition 1 · 2 December 2026. A general reference across instruments, trading st
 |---|---|
 | A named strategy, its normal use, entry/exit, required data, failure modes and falsifiable comparator | [Strategy catalog](strategies/README.md) |
 | The formula, lag, redundancy or meaning of an indicator | [Indicator catalog](indicators/README.md) |
-| Instrument differences, price formation, chart representations and auction terminology | [Market mechanics](mechanics.md) · [Derivatives](derivatives.md) |
+| Instrument differences, price formation, chart representations and auction terminology | [Market mechanics](mechanics.md) · [MC-017 expected-return decomposition](mechanics.md#mc-017) · [Derivatives](derivatives.md) |
 | Holding horizons, discretionary charting and trade management | [Trading styles](styles.md) |
 | Execution, transaction costs, risk budgets or diversification | [Institutional execution](execution.md) · [Portfolio and risk](risk.md) |
 | Regimes, statistical arbitrage, factors, ML or model evaluation | [Quantitative methods](quant.md) · [Research methodology](methodology.md) |
@@ -18,6 +18,7 @@ Edition 1 · 2 December 2026. A general reference across instruments, trading st
 | What already failed, what is contradictory and what remains untested | [Evidence ledger](evidence.md) · [Original LIT-002 negative record](../research/lit-002/negative.md) |
 | How urgency, informed flow and venue design affect execution and price discovery | [Harris Study 001 and chapter checkpoint](study-001.md) · [Trading motives and immediacy](mechanics.md#mc-013) |
 | Systematic mean reversion, momentum, carry and risk sizing | [Chan Study 002 and chapter progress](study-002.md); [Strategy catalog](strategies/README.md); [Portfolio and risk](risk.md) |
+| Why market returns may exist, expected-return mechanisms, risk premia, behavior, liquidity and horizon transfer | [Ilmanen Study 008 and chapter checkpoint](study-008.md) · [Expected-return mechanism matrix](study-008-mechanism-matrix.md) · [GoldEdge applicability and FTMO path-risk assessment](study-008-applicability.md) · [QM-017](quant.md#qm-017) · [EV-019/020](evidence.md) |
 | System design, forecast methods, portfolio diversification and risk paths | [Carver Study 003 and resumable chapter map](study-003.md); [Quantitative methods](quant.md); [Portfolio and risk](risk.md) |
 
 **Retrieval convention.** Use the namespace ENC, for example ENC:ST-014 (order block), ENC:IN-031 (footprint/CVD), ENC:S02 (published FX levels). Short IDs in these modules resolve locally. A reference prefixed L2 resolves in the existing [LIT-002 collection](../research/lit-002/README.md). Search aliases in the catalog before adding a concept. A signal can share inputs with a separate risk control or an execution benchmark; their evaluation targets differ.

@@ -28,7 +28,7 @@
 
 **Market, implementation and failure.** Liquid markets with marked daily returns, days/weeks. Automatable. Rare states and label switching create instability. Late detection after a jump or deleveraging into a rebound can worsen risk.
 
-**Evidence and falsification.** L2 T03 defines filtering; S16–17 in L2 challenge simple portfolio timing. E0 local policy. Compare against a transparent lag-vol rule at matched average exposure, charges and tail target.
+**Evidence and falsification.** L2 T03 defines filtering; S16–17 in L2 challenge simple portfolio timing. Kaufman treats ER/noise and volatility as possible state or risk inputs, not future direction proofs (D45, Chs. 17 and 20, pp. 731–751, 791–814). E0 local policy. Compare against a transparent lag-vol or fixed-state rule at matched average exposure, charges and tail target.
 
 <a id="st-039"></a>
 
@@ -85,3 +85,7 @@
 **Market, implementation and failure.** Equity portfolios with futures, intraday to weeks. Requires contemporaneous holdings, marks, beta and basis. Automatable. Sector mismatch, overnight moves and stressed beta changes leave residual risk.
 
 **Evidence and falsification.** E1 linear beta arithmetic under fixed exposures, S09 factor attribution, L2 S18 venue details. E0 hedge performance. Compare reduction in variance and tail losses after hedge costs versus proportional sales and fixed hedge ratio.
+
+## Study 010 implementation links
+
+[Carver's risk regime multiplier](../study-010-strategy-cards.md#ge-s010-13) is a continuous within-instrument forecast adjustment in the ST-038 family. The [discrete optimizer](../study-010-strategy-cards.md#ge-s010-25) moves the order buffer from instrument position to portfolio tracking risk, extending ST-039. Compare path risk and tracking error at matched exposure before attributing gains to the underlying signal.

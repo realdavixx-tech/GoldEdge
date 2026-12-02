@@ -2,6 +2,10 @@
 
 Click an ID for the full entry. Entries group close variants of the same calculation or rule. The [domain map](README.md) routes to the specialist modules. Namespace ENC persists across editions.
 
+## Expected-return mechanisms
+
+REM-001–012 are mechanism records rather than additional strategies; see the [Study 008 expected-return matrix](study-008-mechanism-matrix.md) and its references to existing ST, MC, DV, BH and RK entries.
+
 ## Strategies
 
 Metadata for each row: type=strategy family, status=illustrative, economic claim=E0, empirical eligibility=only the cited, screened population. The entry supplies instruments, clock, inputs, implementation and costs.
@@ -50,6 +54,8 @@ Metadata for each row: type=strategy family, status=illustrative, economic claim
 | [ST-040](strategies/systematic.md#st-040) | Cash–futures basis / index arbitrage | systematic |
 | [ST-041](strategies/systematic.md#st-041) | Bull call spread / debit vertical | systematic |
 | [ST-042](strategies/systematic.md#st-042) | Inventory-aware intraday index hedge / overlay | systematic |
+| [ST-043](strategies/price.md#st-043) | One-day shock reversal / opening-gap fade | price |
+| [ST-044](strategies/price.md#st-044) | Adaptive, volatility-normalized intraday breakout | price |
 
 ## Indicators
 
@@ -101,3 +107,12 @@ Metadata for each row: type=indicator, formula=E1 within convention, standalone 
 | [IN-042](indicators/breadth.md#in-042) | Curve slope / annualized basis | breadth |
 | [IN-043](indicators/breadth.md#in-043) | Implied move from straddle premium | breadth |
 | [IN-044](indicators/breadth.md#in-044) | IV skew / risk reversal | breadth |
+| [IN-045](indicators/oscillators.md#in-045) | True Strength Index (TSI) | oscillators |
+
+## Financial machine learning methodology
+
+[ENC:FML-001–017](study-009-methodology-matrix.md) covers the observation clock, targets, dependence, search and validation, feature diagnostics, sizing and computational constraints.
+
+## Practical systematic strategies
+
+[GE-S010-01–30 strategy lookup](study-010-strategy-matrix.md) preserves the book’s numbers and exact names. [Fast and safer mean reversion](study-010-strategy-cards.md#ge-s010-26), [relative-value spreads and triplets](study-010-strategy-cards.md#ge-s010-28), [normalised trend and cross-sectional momentum](study-010-strategy-cards.md#ge-s010-17), [breakout, acceleration and skew](study-010-strategy-cards.md#ge-s010-21), and [risk-state scaling](study-010-strategy-cards.md#ge-s010-13) link to implementation cards. The [granularity-aware allocation card](study-010-strategy-cards.md#ge-s010-25) documents tracking error and turnover separately from alpha.

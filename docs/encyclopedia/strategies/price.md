@@ -14,7 +14,7 @@
 
 **Market, implementation and failure.** Liquid stocks, indices, FX and futures; daily to weekly. Easy automation. Low turnover in trends, costly whipsaws in sideways markets. Mechanical market beta can explain gains.
 
-**Evidence and falsification.** L2 S08–09 and S12–13 are broader trend and technical-rule evidence. E0 for 50/200. Compare to lagged historical-mean direction and equal-risk passive exposure.
+**Evidence and falsification.** L2 S08–09 and S12–13 are broader trend and technical-rule evidence. Kaufman compares moving averages and related trend rules in a source-reported historical Eurodollar sample (D45, Ch. 8, pp. 307–309); E0 for this 50/200 rule. Compare to lagged historical-mean direction and equal-risk passive exposure.
 
 <a id="st-002"></a>
 
@@ -24,11 +24,15 @@
 
 **Observable rule.** Long on first completed close above highest high of prior 20 bars, short below prior 20-bar low. IN-007. Size at next available side.
 
-**Management.** Exit long below prior 10-bar low, mirror short. Gap exits execute at available price. Distinguish continuous stops from close signals.
+**Kaufman/Wilder swing alternative.** This is a separate event rule, not a Donchian channel. Kaufman's Swing Index combines close-to-close direction with current/prior open-to-close movement and volatility scaling; daily SI values are cumulated into ASI. A swing high/low is an ASI local extreme requiring the following day's ASI for confirmation. Enter long when ASI crosses a prior confirmed high swing point, short when it crosses a prior confirmed low. A long SAR begins at the recent low swing point and can trail to the lowest price low between the latest ASI high and the close where ASI has fallen 60 points; mirror for shorts. The “60” threshold is the source rule, not a GoldEdge setting (D45, Ch. 5, p. 165). The exact SI coefficient formula is not restated here because the scanned equation was not fully reconciled.
+
+**Donchian management.** Exit long below prior 10-bar low, mirror short. Gap exits execute at available price. Distinguish continuous stops from close signals.
+
+For a swing-index implementation, delay swing-point eligibility until the next observation confirms it, and treat SAR as a trigger requiring a later executable quote. An unconfirmed peak plotted retrospectively is look-ahead.
 
 **Market, implementation and failure.** OHLC plus executable quotes; swing futures, equity indices or liquid stocks. Automatable. Trend regime favorable; range crossings pay repeated spreads. Futures roll can counterfeit a break.
 
-**Evidence and falsification.** L2 S12–13 mixed and family-level. Test incremental net payoff against exposure-matched trend and permuted extreme dates. Counts 20/10 as a convention.
+**Evidence and falsification.** L2 S12–13 mixed and family-level. Kaufman documents an N-day breakout construction and source-reported trend comparisons (D45, Chs. 5 and 8, pp. 200, 307–309). Test incremental net payoff against exposure-matched trend and permuted extreme dates. Counts 20/10 as a convention.
 
 <a id="st-003"></a>
 
@@ -84,7 +88,7 @@
 
 **Market, implementation and failure.** Liquid range-bound intraday or swing markets, OHLC plus bid/ask. Automatable. Structural repricing and repeated spread crossing are central failure modes.
 
-**Evidence and falsification.** E0. [D03](../sources.md#d03) explicitly discourages treating a band touch as a standalone trade. Compare to random entries matching volatility/session; test range stability using prior observations only.
+**Evidence and falsification.** E0. [D03](../sources.md#d03) explicitly discourages treating a band touch as a standalone trade. Kaufman presents oscillator thresholds as timing aids rather than proof of a stand-alone reversal edge (D45, Ch. 9, pp. 360, 401). Compare to random entries matching volatility/session; test range stability using prior observations only.
 
 **Chan Study 002.** Bollinger thresholds can make a re-entry rule more selective than continuous z-score sizing, but bands, exits and scaling are choices; adding into an adverse move increases break risk. Use quotes available after the threshold and do not infer a fill at the signal print. [D34](../sources.md#d34), chs. 2-3, printed pp. 46-48, 70-83. Historical examples remain E0 for GoldEdge efficacy.
 
@@ -100,7 +104,7 @@
 
 **Market, implementation and failure.** Intraday FX, indices, stocks. Quotes plus timestamped level sources. Automated with fixed levels; discretionary drawn lines require annotation. Costs high if anticipated distance is small.
 
-**Evidence and falsification.** S02 found FX interruptions at some contemporaneously published levels. Intraday interruption is a different endpoint from net profit. Compare to price-distance- and round-number-matched sham levels.
+**Evidence and falsification.** S02 found FX interruptions at some contemporaneously published levels. Intraday interruption is a different endpoint from net profit. Kaufman discusses trader attention around round-number/chart references but does not prove a fillable CFD profit (D45, Ch. 4, pp. 142, 147). Compare to price-distance- and round-number-matched sham levels.
 
 <a id="st-008"></a>
 
@@ -171,3 +175,31 @@
 **Market, implementation and failure.** Intraday/daily stocks, futures, crypto. Automatable with event ordering and executable sides. Gaps and repeated tiny ranges inflate friction. News can reverse a valid break.
 
 **Evidence and falsification.** E0. S03 and L2 S12–13 bound general chart-rule claims. Compare to a prior range of identical width and volatility without the containment condition.
+
+<a id="st-043"></a>
+
+### ST-043 · One-day shock reversal / opening-gap fade
+
+**Mechanism and source example.** A sharp one-day move or opening gap may include temporary inventory pressure, order imbalance or an overreaction that partially reverses. Kaufman separately discusses close-to-close shocks and opening gaps; their inputs must not be conflated. The book reports a 30-stock Dow example over Dec. 1995–Feb. 1999, with selected 4–5% gap thresholds and short holds; fewer than half of individual stocks were net profitable even though the aggregate was described favorably (D45, Ch. 15, p. 671).
+
+**Observable family.** Let prior close be `Cₜ₋₁`, current open `Oₜ` and current close `Cₜ`. Opening gap `gₜ=Oₜ/Cₜ₋₁−1` and close return `rₜ=Cₜ/Cₜ₋₁−1` are different events. A generic reversal family takes the opposite sign after a predeclared large `g` or `r`, then measures a fixed short horizon from the first eligible executable quote. The threshold, event definition, entry time and exit horizon are separate degrees of freedom; this card does not fix them for a GoldEdge experiment.
+
+**Market, execution and failure.** Most directly interpretable in sessioned cash equities with a meaningful previous close and opening auction. A CFD reopen can instead inherit a futures or broker quote jump. Wide opening spreads, one-sided price discovery, scheduled news and persistent repricing can exceed a small expected retracement. Daily stock results do not establish behavior over 15-minute to six-hour XAUUSD, EURUSD, US100 or US500 holds.
+
+**Evidence and limits.** E0 for a net trade. The cited result is Kaufman's historical summary, not an independent replication, family-adjusted test or modern CFD execution study. It is not evidence that all gaps fade, and it is not a selected GoldEdge candidate. Preserve the positive aggregate and the losing-stock dispersion together.
+
+<a id="st-044"></a>
+
+### ST-044 · Adaptive, volatility-normalized intraday breakout
+
+**Mechanism and source example.** The system attempts to distinguish an unusually large range extension from normal movement at the selected horizon, while using a path-efficiency state to vary responsiveness. A true expansion may reflect information or inventory clearing; normalization only makes the scale state-dependent and does not establish direction predictability.
+
+**Observable family.** After a completed `n`-bar window, compare its high/low extension with a scale built from `n^a` and `ATR(n)`; enter when the normalized extension crosses separately defined upper or lower thresholds, and flatten before the stated session end. Kaufman's example searches at least `n`, exponent `a`, upper threshold and lower threshold (D45, Ch. 17, pp. 748–749). The source code/example is not being reproduced as a turnkey system; its exact bar clock, threshold convention, seed and fill rules need independent reconciliation before any use.
+
+**Market, execution and failure.** The book illustrates one Nasdaq-100 ETF/intraday setting. A CFD quote series can provide OHLC and bid/ask for a separately specified bar, but spread expansion and gaps through stops matter most at the threshold. Session, venue, daylight-saving and bar-finalization rules affect the signal. Adaptation can react quickly after a jump, then reverse; it cannot know whether the jump is noise or a lasting repricing.
+
+**Evidence and limits.** E0. This is a source-reported optimized example with four or more selected design choices, one historical instrument setting and no independent replication in GoldEdge. Thresholds, cost treatment and holdout independence limit interpretation. KAMA/ER is an adaptive state input, not a stand-alone edge. Do not rank this method as a future research candidate from its appearance in the book.
+
+## Study 010 implementation links
+
+Carver’s [range-location breakout](../study-010-strategy-cards.md#ge-s010-21) extends ST-002 with a graded forecast before a range extreme. [Normalised trend](../study-010-strategy-cards.md#ge-s010-17) adjusts increments before crossover. [Acceleration](../study-010-strategy-cards.md#ge-s010-23) differences the scaled trend. They share continuation as an economic family. [Fast mean reversion and the trend-compatible version](../study-010-strategy-cards.md#ge-s010-26) extend ST-006/043 with a daily anchor, an hourly trade clock and explicit order levels. The original passive fill assumptions require separate evidence on CFDs.

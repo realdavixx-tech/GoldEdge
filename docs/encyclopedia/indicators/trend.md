@@ -36,11 +36,11 @@ Read [notation and evidence](README.md) first. Each convention is an example. A 
 
 ### IN-004 · Kaufman efficiency ratio and adaptive MA (ER/KAMA)
 
-**Definition and timing.** ER=abs(Cₜ−Cₜ₋ₙ)/Σabs(ΔC); αₜ=[ER(αfast−αslow)+αslow]². Kₜ=Kₜ₋₁+αₜ(Cₜ−Kₜ₋₁).
+**Definition and timing.** For n completed price changes, `ERₜ=|Cₜ−Cₜ₋ₙ| / Σᵢ₌₀ⁿ⁻¹|Cₜ₋ᵢ−Cₜ₋ᵢ₋₁|`. Let `αfast=2/(fast+1)` and `αslow=2/(slow+1)`; `SCₜ=[ERₜ(αfast−αslow)+αslow]²`; `KAMAₜ=KAMAₜ₋₁+SCₜ(Cₜ−KAMAₜ₋₁)`. The denominator uses n lagged absolute changes, and the update is known only after Cₜ is complete.
 
-**Interpretation and application.** Measures direct displacement per unit path length. Adaptive smoothing accelerates in one-way motion. Useful as a regime descriptor.
+**Interpretation and application.** ER measures direct displacement per unit traveled path, usually 0–1 for finite real prices. Adaptive smoothing accelerates in a straight path and slows when reversals cancel net movement. It is a path-state descriptor; it does not forecast sign or measure volume/volatility. KAMA filters price with that state-dependent coefficient.
 
-**Sensitivity and rivals.** 10/2/30 is conventional. Chop slows the filter and creates long lag at turns. One jump can yield high efficiency. No participant information. Compare directionality to ADX. **Source:** [D01](../sources.md#d01).
+**Sensitivity and rivals.** 10/2/30 is Kaufman's conventional example, not a GoldEdge setting. Declare the seed and warm-up. If the denominator is zero, the ratio is undefined: the library's default is abstain/hold a defined prior state, rather than silently retain ER=1 (the book's printed code initializes ER to one and only recalculates for nonzero path length). A single jump can yield high ER; choppy turns can leave long lag. Naive rolling ER is O(n) per bar; a maintained absolute-change sum is O(1) amortized. It contains no participant information and overlaps with Choppiness and directional-movement filters. Under `EMA span=2/α−1`, the conventional slow coefficient after squaring is about 0.00416, or roughly a 479-bar equivalent; the book's “about 900 periods” analogy depends on a different span convention and is not an exact identity. **Source:** [D01](../sources.md#d01); Kaufman [D45](../sources.md#d45), Ch. 17, pp. 732–735.
 
 <a id="in-005"></a>
 
@@ -110,7 +110,7 @@ Read [notation and evidence](README.md) first. Each convention is an example. A 
 
 **Interpretation and application.** Preknown daily reference levels used to define approach, touch, break or rejection. Suitable for sessioned markets.
 
-**Sensitivity and rivals.** Session/settlement convention dominates. Static all session; ignores new participation. Other pivot recipes change targets. Compare round or randomly shifted levels. S02 studied separately supplied dealer levels. **Source:** [D01](../sources.md#d01); S02.
+**Sensitivity and rivals.** Session/settlement convention dominates. Static all session; ignores new participation. Other pivot recipes change targets. Compare round or randomly shifted levels. S02 studied separately supplied dealer levels. **Source:** [D01](../sources.md#d01); [D45](../sources.md#d45), Ch. 15, p. 629; S02.
 
 <a id="in-012"></a>
 

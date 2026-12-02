@@ -1,0 +1,8 @@
+{
+  "id": "RETAIL-GOLD-RECOVERY-QA-001",
+  "kind": "discovery opportunity qualification",
+  "question": "Can the frozen PR 95 recovery geometry supply a defensible number of paired discovery observations?",
+  "inputs": "DATA-CONT-002 discovery manifest and ORB-COV-001 timing rows, 2015–2021 only.",
+  "method": "Reconcile every discovery weekday to the existing timing record. Use PR 95's unmodified gold formation and stressed friction screen at 10:00 New York. Count at most one signal per day and report annual labels. Restrict prices to 09:30 inclusive through 10:00 exclusive. Ignore entry eligibility that requires extra inputs, so counts are upper bounds. Do not construct trades or compute returns.",
+  "decision_rule": "Feasibility requires at least 200 potential fills, at least 50 potential fills per side, and candidates in every discovery year before news, execution and control matching. These necessary screens inherit the overlapping PR 94 design's sample floors. Meeting them only advances to matching, calendar, execution and power qualification. Failure is inconclusive, with no different threshold or rule tested under this plan."
+}

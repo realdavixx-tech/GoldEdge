@@ -85,3 +85,7 @@
 **Market, implementation and failure.** Equity portfolios with futures, intraday to weeks. Requires contemporaneous holdings, marks, beta and basis. Automatable. Sector mismatch, overnight moves and stressed beta changes leave residual risk.
 
 **Evidence and falsification.** E1 linear beta arithmetic under fixed exposures, S09 factor attribution, L2 S18 venue details. E0 hedge performance. Compare reduction in variance and tail losses after hedge costs versus proportional sales and fixed hedge ratio.
+
+## Study 010 implementation links
+
+[Carver's risk regime multiplier](../study-010-strategy-cards.md#ge-s010-13) is a continuous within-instrument forecast adjustment in the ST-038 family. The [discrete optimizer](../study-010-strategy-cards.md#ge-s010-25) moves the order buffer from instrument position to portfolio tracking risk, extending ST-039. Compare path risk and tracking error at matched exposure before attributing gains to the underlying signal.

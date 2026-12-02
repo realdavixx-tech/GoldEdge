@@ -152,3 +152,23 @@ Search exposure note, 29 November 2026. Date-restricted bibliographic searches a
 <a id="d69"></a>D69 · Andersen and Bondarenko (2014), *Journal of Financial Markets* 17, pp. 1–46. Their E-mini analysis challenges VPIN's short-run volatility prediction and timing as a Flash Crash warning. Activity accounts for much of the apparent relation in that analysis. This does not evaluate a CFD quote proxy. [Primary paper](https://doi.org/10.1016/j.finmar.2013.05.005).
 
 See [D43](#d43) and [D44](#d44) for the existing original PBO and DSR records.
+
+## Study 010 practical systematic futures sources
+
+<a id="d70"></a>D70 · Robert Carver, *Advanced Futures Trading Strategies: 30 Fully Tested Strategies for Multiple Trading Styles and Time Frames*. Harriman House, 18 April 2023. First publication, no numbered edition stated. EPUB ISBN 978-0-85719-969-0 and hardback ISBN 978-0-85719-968-3. Local EPUB3 SHA-256 `4cdc406d2d894398dc5fad3f77653603fb4e35f8fe9272e23336eaa4bf0807f6`. Complete navigation and strategy bodies, targeted equation-image review and structured numeric tables. Backtests are source-reported and exact authorized-data reproduction is unavailable. [Study and depth map](study-010.md#source-and-reading-checkpoint) · [Publisher](https://www.harriman-house.com/authors/robert-carver/advanced-futures-trading-strategies/9780857199690) · [Library print contents](https://www.gbv.de/dms/zbw/1845096827.pdf#page=2).
+
+<a id="d71"></a>D71 · Heston, Korajczyk and Sadka (2010), “Intraday Patterns in the Cross-section of Stock Returns.” US stock evidence for same-clock returns and sub-hour reversal associated with liquidity imbalance and bid–ask bounce. [Author paper](https://www.bauer.uh.edu/departments/finance/documents/Heston_Korajczyk_Sadka_paper_UH.pdf) · [DOI](https://doi.org/10.1111/j.1540-6261.2010.01573.x).
+
+<a id="d72"></a>D72 · De Groot, Huij and Zhou (2012), “Another Look at Trading Costs and Short-Term Reversal Profits.” US equity results show material effects of size/liquidity and turnover-aware portfolio construction. [Accepted manuscript](https://repub.eur.nl/pub/25718).
+
+<a id="d73"></a>D73 · Kim, Tse and Wald (2016), “Time Series Momentum and Volatility Scaling.” Tests buy-and-hold and momentum under differing scaling. Volatility management accounts for an important part of the performance advantage in their comparison. [Article](https://doi.org/10.1016/j.finmar.2016.05.003).
+
+<a id="d74"></a>D74 · Koijen, Moskowitz, Pedersen and Vrugt (2018), “Carry.” Conditional constant-price payoff distinguishes curve carry from forecast price appreciation. Empirical support spans several asset classes and horizons within the paper. [Article](https://doi.org/10.1016/j.jfineco.2017.11.002).
+
+<a id="d75"></a>D75 · Fernández-Pérez, Frijns, Fuertes and Miffre (2018), “The Skewness of Commodity Futures Returns.” Cross-sectional commodity evidence informs skew demand. The statistic and portfolio differ from the book's absolute own-market rule. [Article and abstract](https://www.sciencedirect.com/science/article/abs/pii/S0378426617301504).
+
+<a id="d76"></a>D76 · Baltussen, Da, Lammers and Martens (2021), “Hedging Demand and Market Intraday Momentum.” Evidence across 62 futures, December 1974 to May 2020 with varying starts. The authors associate some close-window continuation with hedge demand. Book Strategy 26 footnote 246 identifies this as a design Carver could not test. [Author paper](https://academicweb.nd.edu/~zda/intramom.pdf) · [Article](https://doi.org/10.1016/j.jfineco.2021.04.029).
+
+<a id="d77"></a>D77 · Lo and MacKinlay (1990), “When Are Contrarian Profits Due to Stock Market Overreaction?” Cross-autocorrelation can produce apparent contrarian profits. Distinguishes pair lead–lag and own-price reversal. [Author working paper](https://www.nber.org/papers/w2977) · [Article](https://doi.org/10.1093/rfs/3.2.175).
+
+Use the [existing GoldEdge literature index](../../RESEARCH_INDEX.md) for GE-LIT-003/007/008/017–021/025–026 and [D59](#d59) for the value and momentum source. [Study 010 evidence comparison](study-010.md#independent-evidence-and-counterevidence) records access depth and transfer limits.

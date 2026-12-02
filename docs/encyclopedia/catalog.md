@@ -112,3 +112,7 @@ Metadata for each row: type=indicator, formula=E1 within convention, standalone 
 ## Financial machine learning methodology
 
 [ENC:FML-001–017](study-009-methodology-matrix.md) covers the observation clock, targets, dependence, search and validation, feature diagnostics, sizing and computational constraints.
+
+## Practical systematic strategies
+
+[GE-S010-01–30 strategy lookup](study-010-strategy-matrix.md) preserves the book’s numbers and exact names. [Fast and safer mean reversion](study-010-strategy-cards.md#ge-s010-26), [relative-value spreads and triplets](study-010-strategy-cards.md#ge-s010-28), [normalised trend and cross-sectional momentum](study-010-strategy-cards.md#ge-s010-17), [breakout, acceleration and skew](study-010-strategy-cards.md#ge-s010-21), and [risk-state scaling](study-010-strategy-cards.md#ge-s010-13) link to implementation cards. The [granularity-aware allocation card](study-010-strategy-cards.md#ge-s010-25) documents tracking error and turnover separately from alpha.

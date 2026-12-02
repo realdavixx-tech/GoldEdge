@@ -85,3 +85,7 @@ For general trading questions start with the [encyclopedia](docs/encyclopedia/RE
 ## Education checkpoint · Study 009
 
 The [financial machine learning study](docs/encyclopedia/study-009.md) adds event/label timing, dependence diagnostics and fold-local selection methods. [FML-001–017](docs/encyclopedia/study-009-methodology-matrix.md) gives assumptions, required inputs and applicability. The [Astra handoff](docs/encyclopedia/study-009-applicability.md) sets out the evidence needed to compare a learned overlay against a simple executable baseline. Chronological evaluation remains the governing protocol.
+
+## Education checkpoint · Study 010
+
+[Carver Study 010](docs/encyclopedia/study-010.md) verifies the 2023 EPUB and indexes all 30 original strategies. It recovers the hourly fade's daily equilibrium and price-to-inventory order logic, the safer rule's trend and volatility overlays, and the difference between synthetic-price trend/carry and residual convergence. Its book results are source-reported E2. Broad futures diversification and optimistic transfer of passive fills are decisive limitations. Use the [matrix](docs/encyclopedia/study-010-strategy-matrix.md), [implementation cards](docs/encyclopedia/study-010-strategy-cards.md), [CFD assessment](docs/encyclopedia/study-010-applicability.md) and [Astra mechanism pool](docs/encyclopedia/study-010-astra-handoff.md). No market experiment or strategy selection. GoldEdge net profitability, robustness and account suitability remain untested. Deployment is unapproved.

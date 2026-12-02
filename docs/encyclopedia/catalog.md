@@ -2,6 +2,10 @@
 
 Click an ID for the full entry. Entries group close variants of the same calculation or rule. The [domain map](README.md) routes to the specialist modules. Namespace ENC persists across editions.
 
+## Expected-return mechanisms
+
+REM-001–012 are mechanism records rather than additional strategies; see the [Study 008 expected-return matrix](study-008-mechanism-matrix.md) and its references to existing ST, MC, DV, BH and RK entries.
+
 ## Strategies
 
 Metadata for each row: type=strategy family, status=illustrative, economic claim=E0, empirical eligibility=only the cited, screened population. The entry supplies instruments, clock, inputs, implementation and costs.

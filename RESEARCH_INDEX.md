@@ -1,6 +1,10 @@
 # GoldEdge Research Index
 Last review 2026-12-02. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
 
+## Trading knowledge · Study 008
+
+[Antti Ilmanen Study 008](docs/encyclopedia/study-008.md) classifies the complete contents and records source verification plus resumable chapter coverage. High-priority return-mechanism chapters are complete at the section-led depth described there; medium chapters are selective, and Chapter 27 is deferred. Retrieve the [REM-001–012 mechanism matrix](docs/encyclopedia/study-008-mechanism-matrix.md) for participants, formulas, horizons, observable inputs, evidence, data/cost limits and cross-references; use the [GoldEdge applicability assessment](docs/encyclopedia/study-008-applicability.md) for XAUUSD/EURUSD/US100/US500 and FTMO path-risk caveats. Source records D52–D60 are in the [encyclopedia bibliography](docs/encyclopedia/sources.md#study-008-expected-return-sources). This is knowledge synthesis, not a strategy selection or validated GoldEdge edge.
+
 ## Integrated Research Synthesis 001
 
 - The E0 EURUSD London-handoff proposal uses GBPUSD and USDJPY consensus as a price predictor, without claiming participant-flow evidence. The follow-up feasibility audit found no peer-pair archive, inadequate DST/session coverage and unresolved JForex rights; acquisition and preregistration are deferred. Costs and power remain unqualified. The ranked alternatives and original mechanism review remain in the proposal. [Feasibility audit](docs/research/EURUSD_LONDON_HANDOFF_FEASIBILITY.md) · [Accessible-data strategy discovery](docs/research/ACCESSIBLE_DATA_STRATEGY_DISCOVERY.md)

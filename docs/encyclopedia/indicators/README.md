@@ -1,6 +1,6 @@
 # Indicator library
 
-Use [trend and levels](trend.md) for IN-001–012, [oscillators and volatility](oscillators.md) for IN-013–024, [volume and order flow](volume.md) for IN-025–034, and [breadth, participation and derivative state](breadth.md) for IN-035–044. Indicators summarize observations at a particular timestamp. The empirical claim that a portfolio built from one has positive net expectancy is a separate claim.
+Use [trend and levels](trend.md) for IN-001–012, [oscillators and volatility](oscillators.md) for IN-013–024 and IN-045, [volume and order flow](volume.md) for IN-025–034, and [breadth, participation and derivative state](breadth.md) for IN-035–044. Indicators summarize observations at a particular timestamp. The empirical claim that a portfolio built from one has positive net expectancy is a separate claim.
 
 **Notation.** O,H,L,C,V are open, high, low, close and traded quantity of a completed bar. HH/LL denote rolling extremes; subscript n means n bars. Δ is first difference. SMA is the arithmetic mean, RMA the Wilder recursion with α=1/n initialized with an n-bar arithmetic mean. Specify adjustment for splits, session calendar, time zone, source price (trade, mid, settlement), stale quotes, tie rule and handling of zero denominators. Default here: undefined ratios abstain; do not silently substitute zero. Availability is at bar completion plus dissemination and processing delays. Offline centered smoothing and back-plotted lines require particular care. No code or dataset accompanies these definitions.
 

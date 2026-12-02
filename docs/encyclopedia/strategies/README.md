@@ -7,6 +7,7 @@
 | How do relative value, factors, macro, carry and calendar strategies earn or lose money? | [ST-021–030 · relative and fundamental strategies](relative.md) |
 | Which payoffs, hedges and sizing overlays change the distribution of returns? | [ST-031–036 · derivatives and portfolio overlays](derivatives.md) |
 | How do prediction, rebalancing, state models and portfolio hedges change positions? | [ST-037–042 · systematic portfolios](systematic.md) |
+| How are event gaps or adaptive intraday breakouts constructed and bounded? | [ST-043–044 · Kaufman study extensions](price.md#st-043) · [Study 006 matrix](../study-006.md#strategy-knowledge-matrix) |
 
 **Shared fields.** Each ID describes a family, an observable example, expected use, data, possible horizons, exit, automation, costs and strongest available empirical or theoretical comparison. All numbers in proposed rules are illustrative design choices or named industry conventions, never validated GoldEdge settings. Each falsification question is an example for a future researcher. There is no prioritization or registration. A local negative result belongs to its own tested instrument, clock, size and protocol. E2 claims about a related paper do not raise an example rule beyond E0.
 

@@ -121,3 +121,13 @@ Read [notation and evidence](README.md) first. Each convention is an example. A 
 **Interpretation and application.** Creates reproducible levels only after both swing endpoints are knowable. Typically used as pullback zones or exits.
 
 **Sensitivity and rivals.** .382 and .618 common; .50 is conventional, not a Fibonacci ratio. Extensions 1.272 and 1.618 vary by platform. Swing selection dominates. Compare equally spaced placebo levels. **Source:** [D04](../sources.md#d04).
+
+<a id="in-045"></a>
+
+### IN-045 · True Strength Index (TSI)
+
+**Definition and timing.** Let `ΔPₜ=Pₜ−Pₜ₋₁`. Using the same EMA definitions and seeds in numerator and denominator, `TSIₜ=100·EMA_s(EMA_r(ΔPₜ))/EMA_s(EMA_r(|ΔPₜ|))`. If the denominator is zero, the value is undefined; do not silently assign a directional extreme.
+
+**Interpretation and application.** This is a twice-smoothed, normalized signed price-change oscillator. With nonnegative smoothing weights and a positive denominator it lies in [−100,100]. It can describe directional persistence or time an independently supported trend rule. It is not a second independent signal beside ROC, RSI or another transform of the same price changes.
+
+**Sensitivity and rivals.** Both smoothing seeds, warm-up, order and denominator handling affect early values. Each EMA update is O(1), so the double smoother is O(1) per observation after initialization. Reversals appear late because of double smoothing; changing `r` and `s` changes both lag and search size. Kaufman's presented oscillator is a definition, not an independently validated edge. **Source:** [D45](../sources.md#d45), Ch. 9, p. 376.

@@ -1,0 +1,8 @@
+{
+  "id": "RETAIL-US100-CASH-QA-001",
+  "kind": "discovery input qualification",
+  "question": "Does the existing US100 discovery archive cover the strict previous cash close and the 20 preceding full-session range inputs in PR 95?",
+  "inputs": "Verified desktop qualification inventory, native or overlapping verified BI5 records, and a discovery-only Nasdaq cash calendar.",
+  "method": "Enumerate all discovery weekdays and their scheduled session state. Read 15:00–16:00 New York only on regular sessions. Require strict-prior valid 15:30 and 16:00 marks within 10 seconds, a 15:30–16:00 range with first and last valid quotes within 10 seconds and internal gaps no greater than 60 seconds, and a valid 15:59 exit proxy available between 500 ms and 30 s after the clock. Preserve provider order on timestamp ties. Compute the median of the previous 20 scheduled full-session ranges only if all qualify. Require the immediately preceding exchange session to be full and carry a valid close. Record failures and private range features; do not compare signed returns or simulate orders.",
+  "decision_rule": "Report technical coverage by year and all failed inputs. This diagnostic can neither supersede the existing frozen full-session decision nor clear the historical dividend/cash adjustments, news calendar, or matched-control requirements."
+}

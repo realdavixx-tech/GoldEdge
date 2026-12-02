@@ -1,6 +1,8 @@
 # GoldEdge next-session checkpoint | 2026-12-02
 This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNAL.md retain prior states.
 
+**Five-strategy design handoff, 2 December.** Resume from the [ranked retail FTMO specifications](research/FTMO_FIVE_STRATEGIES.md). The first economic question is whether US100 continuation survives liquidation at 15:59. The lowest-cost local data question is the frequency of gold quote withdrawals with room to recover after stress costs. A future authorized design review needs exact-clock coverage, event counts, cost inputs and a prespecified comparison. The five remain unregistered and untested.
+
 ## Study 012 · Resumable discovery transition · 2026-12-02
 
 The final planned book study is documented and pending independent review and approval. On approval, record the planned book program complete and use the [Astra discovery handoff](encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) and [consolidated mechanism index](encyclopedia/STRATEGY_MECHANISM_INDEX.md). Other books remain references. Resume source review from the [two edition and chapter audits](encyclopedia/study-012.md#source-verification-and-access) and [GE-S012-01–10](encyclopedia/study-012-strategy-matrix.md). The key unresolved source areas are the damaged parts of the CJP scan and incomplete author execution/model details. Neither blocks use of the verified excerpts or implementation comparisons. Draft work changes documentation only. No strategy is selected.

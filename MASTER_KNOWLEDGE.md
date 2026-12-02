@@ -3,6 +3,8 @@ Last review: 2026-12-02. Read this first for relevant research, then retrieve on
 
 **Strategy discovery transition.** [Study 012](docs/encyclopedia/study-012.md) is the last planned book study. Mark the planned curriculum complete upon independent review and approval. Route future discovery through the [mechanism index](docs/encyclopedia/STRATEGY_MECHANISM_INDEX.md) and [Astra handoff](docs/encyclopedia/ASTRA_DISCOVERY_HANDOFF.md). Start with executable one-leg comparisons and distinct economic predictions. The [newer technical status](docs/encyclopedia/study-012-applicability.md#readiness-as-of-2-december-2026) supersedes earlier pre-acquisition and staging-only notes. The original London handoff is timing-inconclusive (0/7 annual overall gates passed), US100 technical qualification is inconclusive, and US500 remains sample-only in reviewed evidence. HYP-002 and HYP-004 stay closed. No strategy is validated or selected here.
 
+The [five-strategy FTMO research shortlist](docs/research/FTMO_FIVE_STRATEGIES.md) ranks US100 closing hedge demand first and multiweek gold trend second. It gives executable starting rules for these and three more E0 designs, together with the strongest counterevidence, missing inputs and separate Challenge and funded-account criteria.
+
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
 - [Frozen research protocol](docs/RESEARCH.md) governs: preregistration, chronological splits, causal features, matched baselines, dependence-aware inference, multiplicity correction, economic hurdles and independent validation.

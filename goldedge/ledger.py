@@ -3,6 +3,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import platform
 import sqlite3
@@ -10,7 +11,7 @@ import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "experiments" / "registry.sqlite3"
+DB = Path(os.environ.get("GOLDEDGE_REGISTRY_DB") or ROOT / "experiments" / "registry.sqlite3")
 
 
 def now():

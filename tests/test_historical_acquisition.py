@@ -8,13 +8,15 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from goldedge.historical_acquisition import (
-    RECORD, _reservoir_push, _write_parquet_unit, compare_jforex, decode_bi5,
+    RECORD, AdaptiveRequestController, PersistentHTTPTransport,
+    _reservoir_push, _retry_after_seconds, _write_parquet_unit, compare_jforex, decode_bi5,
     fx_units, historical_zone, obtain_interval, interval, plan_for, RunLock,
     qualify_us100, _retry_delay, run_recoverable_workstream, _compact_qa_summary,
-    second_tuesday, us100_units,
+    second_tuesday, us100_units, RestrictionError, StopFileEvent,
+    request_acquisition_pause,
 )
 
 
@@ -156,9 +158,151 @@ class HistoricalAcquisitionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 obtain_interval(row, Path(folder))
 
+    def test_adaptive_download_records_verified_bytes_latency_and_retry_telemetry(self):
+        row = interval("EURUSD", "2015-02-10", 8)
+        payload = bi5([(1000, 108765, 108760, 0.75, 0.5)])
+        controller = AdaptiveRequestController(worker_cap=2)
+        telemetry = {"attempt_count": 0, "retry_count": 0, "request_latency_ms": [],
+                     "http_statuses": [], "retry_delays_seconds": []}
+        with tempfile.TemporaryDirectory() as folder:
+            data, meta = obtain_interval(row, Path(folder), opener=lambda *_a, **_k: FakeResponse(payload),
+                                         controller=controller, telemetry=telemetry)
+        self.assertEqual(data, payload)
+        self.assertEqual(meta["transport"]["attempt_count"], 1)
+        self.assertEqual(controller.snapshot()["verified_bytes"], len(payload))
+        self.assertEqual(controller.snapshot()["verified_ticks"], 1)
+        self.assertEqual(controller.snapshot()["requests_started"], 1)
+        self.assertEqual(telemetry["http_statuses"], [200])
+
     def test_http_retry_without_provider_hint_uses_bounded_backoff(self):
         self.assertEqual([_retry_delay({}, i) for i in range(5)], [10, 20, 40, 80, 120])
         self.assertEqual(_retry_delay({"Retry-After": "3"}, 0), 3)
+
+    def test_adaptive_controller_ramps_on_verified_data_and_reduces_on_overload(self):
+        controller = AdaptiveRequestController(worker_cap=4, healthy_window=2)
+        for _ in range(2):
+            started = controller.acquire()
+            controller.complete(started, status=200, outcome="verified",
+                                verified_bytes=50, verified_ticks=5, latency_ms=3)
+        self.assertEqual(controller.concurrency, 2)
+        self.assertEqual(controller.snapshot()["verified_bytes"], 100)
+        first = controller.acquire()
+        second = controller.acquire()
+        controller.complete(first, status=429, outcome="retryable", retry_after=0)
+        self.assertEqual(controller.concurrency, 1)
+        controller.complete(second, status=200, outcome="verified", latency_ms=5)
+        snapshot = controller.snapshot()
+        self.assertEqual(snapshot["retryable_errors"], 1)
+        self.assertEqual(snapshot["status_counts"]["429"], 1)
+
+    def test_adaptive_controller_honors_long_retry_after_and_stops_on_restriction(self):
+        self.assertEqual(_retry_after_seconds({"Retry-After": "601"}), 601.0)
+        controller = AdaptiveRequestController(worker_cap=2)
+        started = controller.acquire()
+        controller.complete(started, status=503, outcome="retryable", retry_after=601)
+        self.assertGreater(controller._cooldown_until - __import__("time").monotonic(), 600)
+        restricted = AdaptiveRequestController(worker_cap=2)
+        started = restricted.acquire()
+        restricted.complete(started, status=403, outcome="restricted")
+        with self.assertRaisesRegex(RestrictionError, "explicit provider restriction"):
+            restricted.acquire()
+
+    def test_acquisition_pause_is_a_cross_process_checkpoint_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data_root = Path(folder)
+            event = StopFileEvent(data_root / ".acquisition-pause.request")
+            self.assertFalse(event.is_set())
+            created = request_acquisition_pause(data_root)
+            self.assertTrue(event.is_set())
+            self.assertEqual(created, event.path)
+
+    def test_persistent_transport_reuses_thread_local_https_connection(self):
+        from email.message import Message
+        from unittest.mock import patch
+
+        class FakeSocket:
+            def settimeout(self, _timeout):
+                pass
+
+        class FakeHTTPResponse:
+            status, reason = 200, "OK"
+            def __init__(self):
+                self.headers = Message()
+                self.body = b"BI5"
+                self.closed = False
+            def read(self, size=-1):
+                if size < 0:
+                    result, self.body = self.body, b""
+                else:
+                    result, self.body = self.body[:size], self.body[size:]
+                if not self.body:
+                    self.closed = True
+                return result
+            def isclosed(self):
+                return self.closed
+            def getheader(self, _name):
+                return None
+
+        class FakeConnection:
+            def __init__(self, *_args, **_kwargs):
+                self.sock = None
+                self.requests = []
+            def request(self, method, path, body=None, headers=None):
+                self.requests.append((method, path, body, headers))
+                self.sock = FakeSocket()
+            def getresponse(self):
+                return FakeHTTPResponse()
+            def close(self):
+                self.sock = None
+
+        created = []
+        def factory(*args, **kwargs):
+            connection = FakeConnection(*args, **kwargs)
+            created.append(connection)
+            return connection
+
+        transport = PersistentHTTPTransport()
+        with patch("goldedge.historical_acquisition.http.client.HTTPSConnection", side_effect=factory):
+            for hour in (8, 9):
+                request = __import__("urllib.request", fromlist=["Request"]).Request(
+                    f"https://www.dukascopy.com/datafeed/EURUSD/2015/01/10/{hour:02}h_ticks.bi5")
+                with transport(request, timeout=30) as response:
+                    self.assertEqual(response.read(), b"BI5")
+        self.assertEqual(len(created), 1)
+        self.assertEqual(len(created[0].requests), 2)
+        self.assertEqual(transport.snapshot()["connections_reused"], 1)
+
+    def test_persistent_transport_rejects_redirect_outside_provider_domain(self):
+        from email.message import Message
+        from unittest.mock import patch
+
+        class FakeResponse:
+            status, reason = 302, "Found"
+            headers = Message()
+            def read(self, _size=-1):
+                return b""
+            def isclosed(self):
+                return True
+            def getheader(self, name):
+                return "https://example.net/data" if name == "Location" else None
+
+        class FakeConnection:
+            sock = None
+            def __init__(self, *_args, **_kwargs):
+                pass
+            def request(self, *_args, **_kwargs):
+                pass
+            def getresponse(self):
+                return FakeResponse()
+            def close(self):
+                pass
+
+        transport = PersistentHTTPTransport()
+        request = __import__("urllib.request", fromlist=["Request"]).Request(
+            "https://www.dukascopy.com/datafeed/EURUSD/2015/01/10/08h_ticks.bi5")
+        with patch("goldedge.historical_acquisition.http.client.HTTPSConnection", FakeConnection):
+            with self.assertRaisesRegex(URLError, "left the approved"):
+                transport(request, timeout=30)
 
     def test_automatic_resume_uses_bounded_backoff_and_stops_after_recovery(self):
         calls, delays = [], []

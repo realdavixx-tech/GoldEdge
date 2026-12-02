@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("preflight", "estimate", "start", "resume", "status", "qualify")]
+    [ValidateSet("preflight", "estimate", "start", "resume", "pause", "status", "qualify")]
     [string]$Action = "status",
     [ValidateSet("all", "fx-london", "us100")]
     [string]$Workstream = "all",

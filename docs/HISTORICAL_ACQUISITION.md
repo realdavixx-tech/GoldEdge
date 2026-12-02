@@ -38,7 +38,31 @@ Acquire the USATECH.IDX/USD feed for every session scheduled by the published Du
 
 The schedule generates 41,998 hourly source intervals. A provider 404 is recorded as `not_found_unverified`, not assumed to be a market closure. It remains incomplete until independently supported by the frozen schedule/calendar evidence; exhausted network errors and malformed files also remain distinct incomplete states.
 
-## Stall diagnosis and recovery checkpoint — 2026-12-02
+## Standalone JForex SDK acquisition — 2026-12-02
+
+The standalone SDK uses the locally installed JForex 3.6.51 Maven runtime and Java 17. It authenticated to the official demo service in about 4.5–4.9 seconds. The collector uses only `ITesterClient.downloadData` with `ALL_TICKS` on ranges from the existing frozen schedules. It never invokes a strategy. One SDK session handles both workstreams as alternating requests, with a default 4-hour FX window and up to 12 contiguous US100 hours per request. A four-instrument SDK batch reached 75% and timed out after 180 seconds without a verified tick sample. The single-instrument 2-hour US100 sample completed in 19.834 seconds. Sequential requests under one login then completed 12 pending US100 hours in 8.292 seconds (28,148 ticks, 562,960 native bytes) and 4 pending EURUSD hours in 3.676 seconds (24,418 ticks, 488,360 native bytes). The two pending retrieval batches measured 1.34 source hours per second combined, excluding authentication and ingest. This short trial does not establish a provider ceiling. [JForex SDK overview](https://wiki.dukascopy.com/en/development/get-started-api/use-jforex-sdk/download-jforex-sdk/) · [ITesterClient API](https://www.dukascopy.com/client/javadoc3/com/dukascopy/api/system/ITesterClient.html)
+
+The 2015-02-10 08:00 UTC native SDK records matched decompressed BI5 byte for byte for EURUSD (4,758 ticks), GBPUSD (4,860), USDJPY (4,747) and US100 (2,839). This comparison covers timestamp, scaled prices, float32 volumes, tick count and quote ordering. EURUSD and US100 also matched the audited desktop CSVs. No equivalent local desktop CSVs were available for the GBPUSD and USDJPY samples. Store SDK records as `.ticks` with a separate native-format hash and SDK provenance under `jforex-native`. The loader keeps existing BI5 and unresolved BI5 metadata authoritative. Ready units use the existing Parquet conversion and frozen qualification path.
+
+The desktop-cache fallback covered 110 additional pending hours. Native cache bytes and audited desktop CSVs matched in every imported hour. The cache importer recorded 20 EURUSD hours (121,917 ticks) and 90 US100 hours (1,087,138 ticks). Cache matching and writes ran concurrently and finished in about 8.05 seconds after indexing, equivalent to about 13.7 local imports per second. This was a local cache recovery. The import did not complete any new qualification day or session. Original inventories still match 1,588 FX BI5 files, 1,575 US100 BI5 files, 452 Parquet files and the two pause manifests. The old 12 FX and 46 US100 unresolved responses remain in the BI5 ledger.
+
+### SDK controls
+
+Use the reviewed acquisition worktree and the dedicated SDK cache containing the four exact-match 2015 samples. The worker opens the existing registry via its explicit environment path. The launch prompts accept demo credentials with hidden entry, pass them to the SDK through a private pipe, and keep them in process memory for bounded reconnects. A Windows restart needs a new launch and authentication. The verified source checkpoints survive restarts.
+
+```powershell
+$env:GOLDEDGE_REGISTRY_DB = 'C:\GoldEdge-historical-acquisition\experiments\registry.sqlite3'
+$root = 'C:\GoldEdge\local\historical-acquisition'
+$cache = Join-Path $root 'jforex-sdk\sequential-trial'
+$python = 'C:\GoldEdge\.venv\Scripts\python.exe'
+& $python -m goldedge.jforex_sdk background --data-root $root --cache $cache
+& $python -m goldedge.jforex_sdk status --data-root $root
+& $python -m goldedge.jforex_sdk pause --data-root $root
+```
+
+The live file is `jforex-sdk-live.json` in the data root. It shows the current interval range, request age, retries, last progress, recent verified intervals, ticks and bytes per second, and a rolling estimate based on remaining pending hours. Source bytes are native tick payload bytes. The SDK can also fetch ancillary candle files and use its cache, so the verified payload rate is not a network interface byte rate. Per-workstream event logs and manifests distinguish cache hits from previously uncached payloads. Treat the estimate as provisional until a sustained measurement is available. The process lock fences both acquisition sources. BI5 remains paused.
+
+## BI5 stall diagnosis and recovery checkpoint — 2026-12-02
 
 The original adaptive worker started at 01:46:41 UTC and verified zero new intervals. The event logs identify the failure on both workstreams. The former `www.dukascopy.com/datafeed` endpoint issued HTTP 301 with a `Location` on `http://datafeed.dukascopy.com/datafeed`. The client correctly rejected the HTTPS downgrade, but classified the redirect as a retryable network exception. Across both streams it recorded 66 failures and 61 retries, peaked at one in-flight request, and kept the executor waiting through shared cooldowns. Interval-level progress reporting hid these failed requests until futures completed. Both workers acknowledged a graceful pause, published manifests and released their locks.
 

@@ -605,7 +605,11 @@ def intervals_for(workstream: str) -> list[dict]:
 def decode_bi5(data: bytes, symbol: str, day: str, hour: int) -> list[tuple]:
     if not data or len(data) > MAX_COMPRESSED_BYTES:
         raise ValueError("BI5 payload is empty or exceeds the compressed size limit")
-    raw = lzma.decompress(data)
+    return decode_tick_records(lzma.decompress(data), symbol, day, hour)
+
+
+def decode_tick_records(raw: bytes, symbol: str, day: str, hour: int) -> list[tuple]:
+    """Decode native JForex tick records or the decompressed BI5 record stream."""
     if len(raw) > MAX_DECOMPRESSED_BYTES or len(raw) % RECORD.size:
         raise ValueError("Malformed or oversized BI5 record stream")
     if not raw:
@@ -635,6 +639,28 @@ def raw_paths(data_dir: Path, row: dict) -> tuple[Path, Path]:
     raw = data_dir / "raw" / row["feed"] / row["date"] / f"{row['hour_utc']:02}.bi5"
     meta = raw.with_suffix(".meta.json")
     return raw, meta
+
+
+def jforex_source_paths(data_dir: Path, row: dict) -> tuple[Path, Path]:
+    native = data_dir / "jforex-native" / row["feed"] / row["date"] / f"{row['hour_utc']:02}.ticks"
+    return native, native.with_suffix(".meta.json")
+
+
+def load_jforex_source(data_dir: Path, row: dict) -> tuple[bytes, dict] | None:
+    payload, sidecar = jforex_source_paths(data_dir, row)
+    if not sidecar.is_file():
+        return None
+    meta = read_json(sidecar)
+    if (meta.get("source_format") != "jforex_native_tick_records"
+            or meta.get("interval") != row["id"]
+            or meta.get("source") not in ("jforex_desktop_cache", "jforex_standalone_sdk")
+            or meta.get("status") != "downloaded"
+            or not meta.get("ticks", 0) > 0):
+        raise ValueError(f"Invalid native JForex provenance: {sidecar}")
+    data = payload.read_bytes()
+    if len(data) != meta.get("bytes") or sha256(data) != meta.get("sha256"):
+        raise ValueError(f"Existing native JForex tick hash mismatch: {payload}")
+    return data, meta
 
 
 def _validate_payload(data: bytes, row: dict) -> dict:
@@ -1180,7 +1206,8 @@ def _meta_for(data_dir: Path, row: dict) -> dict | None:
                            "status": "recovered", "recovered_utc": datetime.now(UTC).isoformat()})
             write_json_atomic(meta, parsed)
             return parsed
-        return None
+        native = load_jforex_source(data_dir, row)
+        return native[1] if native else None
     value = read_json(meta)
     if value.get("status") in ("downloaded", "valid_empty", "recovered"):
         if not raw.is_file() or file_sha256(raw) != value.get("sha256"):
@@ -1192,9 +1219,12 @@ def _interval_status(data_dir: Path, row: dict) -> dict:
     meta = _meta_for(data_dir, row)
     if meta is None:
         return {"status": "pending", "ticks": 0, "bytes": 0}
-    return {k: meta.get(k) for k in ("status", "ticks", "bytes", "sha256", "http_status",
+    result = {k: meta.get(k) for k in ("status", "ticks", "bytes", "sha256", "http_status",
                                      "first_utc", "last_utc", "classification", "error_type",
                                      "error_detail", "content_length", "content_type")}
+    if meta.get("source_format"):
+        result.update(source=meta["source"], source_format=meta["source_format"])
+    return result
 
 
 def _unit_ready(unit: dict, states: dict[str, dict]) -> bool:
@@ -1218,10 +1248,14 @@ def _rows_for_unit(unit: dict, data_dir: Path) -> dict[str, list[tuple]]:
     start, end = datetime.fromisoformat(unit["start_utc"]), datetime.fromisoformat(unit["end_utc"])
     for row in unit["intervals"]:
         cached = load_cached(data_dir, row)
+        decoder = decode_bi5
+        if cached is None:
+            cached = load_jforex_source(data_dir, row)
+            decoder = decode_tick_records
         if cached is None or cached[1].get("status") == "not_found_unverified":
             continue
         data, _ = cached
-        for tick in decode_bi5(data, row["symbol"], row["date"], row["hour_utc"]):
+        for tick in decoder(data, row["symbol"], row["date"], row["hour_utc"]):
             if start <= tick[0] < end:
                 result[row["symbol"]].append(tick)
     for symbol, ticks in result.items():
@@ -1267,8 +1301,11 @@ def _write_parquet_unit(workstream: str, unit: dict, data_dir: Path) -> dict:
             row_meta = {"unit": unit["id"], "symbol": symbol, "ticks": df.height,
                         "first_utc": rows[0][0].isoformat(), "last_utc": rows[-1][0].isoformat(),
                         "parquet_bytes": target.stat().st_size, "parquet_sha256": digest,
-                        "raw_intervals": [{"id": r["id"], "sha256": _interval_status(data_dir, r).get("sha256")}
-                                          for r in unit["intervals"] if r["symbol"] == symbol]}
+                        "raw_intervals": [
+                            {"id": row["id"], "sha256": state.get("sha256"),
+                             **{key: state[key] for key in ("source", "source_format") if key in state}}
+                            for row in unit["intervals"] if row["symbol"] == symbol
+                            for state in (_interval_status(data_dir, row),)]}
             write_json_atomic(target.with_suffix(".meta.json"), row_meta)
             result["symbols"][symbol] = row_meta
         finally:

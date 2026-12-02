@@ -1,5 +1,7 @@
 # Institutional execution and transaction cost analysis
 
+For signal expiry, entry versus liquidation economics, and what actual signed events and depth can show, see [Study 012's rules and data boundaries](study-012-strategy-cards.md#ge-s012-04) and [execution controls](study-012-strategy-cards.md#ge-s012-09). The original institutional execution problem starts with a required order. Reducing its cost is different from finding a reason to take the position.
+
 **EX-001 · From parent order to child fills.** A portfolio decision has a reference time, desired signed quantity, limit and completion deadline. Split into child orders only where venue rules, participation limits and inventory allow. Record decision, submission, acknowledgement, modification, cancel request, cancellation confirmation, partial fill and final allocation. A cancellation in flight can still fill. The system must reconcile surviving inventory after reconnect. A target portfolio can have attractive theoretical turnover yet be impossible to execute at the modeled size. D25/D26; [LIT-002 T01–02](../research/lit-002/methods.md).
 
 | ID / technique | Objective and mechanism | Suitable conditions and failure test |

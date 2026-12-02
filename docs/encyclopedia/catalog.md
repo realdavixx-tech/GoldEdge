@@ -4,6 +4,8 @@ Click an ID for the full entry. Entries group close variants of the same calcula
 
 ## Expected-return mechanisms
 
+For return sources deduplicated across all twelve studies, use the [strategy mechanism index](STRATEGY_MECHANISM_INDEX.md). [GE-S012-01–10](study-012-strategy-matrix.md) routes to concrete one-leg residual, pairs, timing and execution changes. Their underlying strategy references retain their existing IDs.
+
 REM-001–012 are mechanism records rather than additional strategies; see the [Study 008 expected-return matrix](study-008-mechanism-matrix.md) and its references to existing ST, MC, DV, BH and RK entries.
 
 ## Strategies

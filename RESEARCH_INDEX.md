@@ -1,6 +1,10 @@
 # GoldEdge Research Index
 Last review 2026-12-02. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
 
+## Discovery transition · Study 012
+
+[Chan and Cartea et al.](docs/encyclopedia/study-012.md) add a worked one-leg residual precedent, per-asset error correction and timing/cost checks. Retrieve [GE-S012-01–10](docs/encyclopedia/study-012-strategy-matrix.md), [implementation cards](docs/encyclopedia/study-012-strategy-cards.md), [D87–D95](docs/encyclopedia/sources.md#study-012-strategy-and-execution-sources) and [EV-026/027](docs/encyclopedia/evidence.md#ev-026). [Applicability](docs/encyclopedia/study-012-applicability.md) has the newer FX/US100 technical status and verified CFD terms. [Consolidated mechanisms](docs/encyclopedia/STRATEGY_MECHANISM_INDEX.md) and [Astra handoff](docs/encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) route through all twelve studies, including closed designs and validation rules. Pending independent review and approval, this is the final planned book study.
+
 ## Trading knowledge · Study 008
 
 [Antti Ilmanen Study 008](docs/encyclopedia/study-008.md) classifies the complete contents and records source verification plus resumable chapter coverage. High-priority return-mechanism chapters are complete at the section-led depth described there; medium chapters are selective, and Chapter 27 is deferred. Retrieve the [REM-001–012 mechanism matrix](docs/encyclopedia/study-008-mechanism-matrix.md) for participants, formulas, horizons, observable inputs, evidence, data/cost limits and cross-references; use the [GoldEdge applicability assessment](docs/encyclopedia/study-008-applicability.md) for XAUUSD/EURUSD/US100/US500 and FTMO path-risk caveats. Source records D52–D60 are in the [encyclopedia bibliography](docs/encyclopedia/sources.md#study-008-expected-return-sources). This is knowledge synthesis, not a strategy selection or validated GoldEdge edge.

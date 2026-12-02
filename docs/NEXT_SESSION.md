@@ -1,6 +1,12 @@
 # GoldEdge next-session checkpoint | 2026-12-02
 This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNAL.md retain prior states.
 
+## Study 012 · Resumable discovery transition · 2026-12-02
+
+The final planned book study is documented and pending independent review and approval. On approval, record the planned book program complete and use the [Astra discovery handoff](encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) and [consolidated mechanism index](encyclopedia/STRATEGY_MECHANISM_INDEX.md). Other books remain references. Resume source review from the [two edition and chapter audits](encyclopedia/study-012.md#source-verification-and-access) and [GE-S012-01–10](encyclopedia/study-012-strategy-matrix.md). The key unresolved source areas are the damaged parts of the CJP scan and incomplete author execution/model details. Neither blocks use of the verified excerpts or implementation comparisons. Draft work changes documentation only. No strategy is selected.
+
+Read [the newer readiness snapshot](encyclopedia/study-012-applicability.md#readiness-as-of-2-december-2026) before using any clock: London FX inconclusive, 0/7 annual overall gates passed, and US100 technical report inconclusive. The separate technical qualification workstream owns those records and remediation. Gold's earlier bounded QA and US500's sample-only status remain separately scoped. Do not start price replay, alter schedules, assume concurrent-position or passive-fill support, or reopen HYP-002/HYP-004. Prospective discovery is a new separately authorized assignment under the [frozen protocol](RESEARCH.md).
+
 ## Active checkpoint · Discovery data qualification
 
 The desktop exports are reconciled and converted through the offline qualification route. Use the [discovery qualification report](research/DISCOVERY_DATA_QUALIFICATION.md) for the frozen decisions, exact source and timing coverage, and the backtest infrastructure audit. Preserve the news handling, FTMO cost snapshot, execution timing, economic hurdle, and full Holm family power requirements for future preregistration.

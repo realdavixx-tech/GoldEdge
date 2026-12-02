@@ -121,3 +121,7 @@ The [original operator result](docs/research/HYP_004_RESULTS.md) remains availab
 
 ## COST-001
 - [COST-001 provider research](docs/research/COST_001.md): modern operational sources C01–C11, cost accounting and proposed calibration protocol; E0 empirical status. [Collector design](docs/research/COST_001_COLLECTOR.md). No reserved-period market outcome access; no order authorization.
+
+## Trading knowledge · Study 009
+
+Retrieve [chapter coverage and synthesis](docs/encyclopedia/study-009.md), [FML-001–017](docs/encyclopedia/study-009-methodology-matrix.md), [GoldEdge applicability and Astra guidance](docs/encyclopedia/study-009-applicability.md) and [D61–D69](docs/encyclopedia/sources.md#study-009-financial-machine-learning-sources). [RM-012](docs/encyclopedia/methodology.md#rm-012) covers event timing.

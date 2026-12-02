@@ -108,3 +108,7 @@ Metadata for each row: type=indicator, formula=E1 within convention, standalone 
 | [IN-043](indicators/breadth.md#in-043) | Implied move from straddle premium | breadth |
 | [IN-044](indicators/breadth.md#in-044) | IV skew / risk reversal | breadth |
 | [IN-045](indicators/oscillators.md#in-045) | True Strength Index (TSI) | oscillators |
+
+## Financial machine learning methodology
+
+[ENC:FML-001–017](study-009-methodology-matrix.md) covers the observation clock, targets, dependence, search and validation, feature diagnostics, sizing and computational constraints.

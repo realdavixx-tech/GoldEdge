@@ -81,3 +81,7 @@ For general trading questions start with the [encyclopedia](docs/encyclopedia/RE
 ## GoldEdge automation qualification
 
 [Controller V1 qualification and design](docs/GOLDEDGE_AUTOMATION_V1.md) records the direct Windows CLI and operator-reported live launcher results. Deterministic replay and one read-only AI invocation passed. Actual backend model/effort are unverified in JSONL. [V2.1 offline qualification](docs/GOLDEDGE_AUTOMATION_V21.md) defines manifest, synthetic workspace, review and approval controls. OS isolation, live write execution, remote management and usage monitoring remain unqualified. See [next-session roadmap](docs/NEXT_SESSION.md).
+
+## Education checkpoint · Study 009
+
+The [financial machine learning study](docs/encyclopedia/study-009.md) adds event/label timing, dependence diagnostics and fold-local selection methods. [FML-001–017](docs/encyclopedia/study-009-methodology-matrix.md) gives assumptions, required inputs and applicability. The [Astra handoff](docs/encyclopedia/study-009-applicability.md) sets out the evidence needed to compare a learned overlay against a simple executable baseline. Chronological evaluation remains the governing protocol.

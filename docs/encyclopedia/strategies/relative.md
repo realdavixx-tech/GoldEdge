@@ -146,7 +146,7 @@
 
 **Market, implementation and failure.** Listed indices or equity futures, monthly cadence. Calendar, futures roll and auction quotes. Automatable. Rule variation across markets and decades creates severe multiplicity.
 
-**Evidence and falsification.** Q02 historical calendar-snooping work, L2 S05 distinct fixing evidence. Test against matched non-month-end windows and adjust for all schedules. E0 exact window.
+**Evidence and falsification.** Q02 historical calendar-snooping work, L2 S05 distinct fixing evidence. Kaufman documents physical harvest, storage and carry as a mechanism-specific source of commodity seasonality, not a generic month effect (D45, Ch. 10, pp. 404, 428). Test against matched non-month-end windows and adjust for all schedules. E0 exact window.
 
 <a id="st-030"></a>
 

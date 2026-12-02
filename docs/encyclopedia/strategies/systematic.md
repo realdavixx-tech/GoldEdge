@@ -28,7 +28,7 @@
 
 **Market, implementation and failure.** Liquid markets with marked daily returns, days/weeks. Automatable. Rare states and label switching create instability. Late detection after a jump or deleveraging into a rebound can worsen risk.
 
-**Evidence and falsification.** L2 T03 defines filtering; S16–17 in L2 challenge simple portfolio timing. E0 local policy. Compare against a transparent lag-vol rule at matched average exposure, charges and tail target.
+**Evidence and falsification.** L2 T03 defines filtering; S16–17 in L2 challenge simple portfolio timing. Kaufman treats ER/noise and volatility as possible state or risk inputs, not future direction proofs (D45, Chs. 17 and 20, pp. 731–751, 791–814). E0 local policy. Compare against a transparent lag-vol or fixed-state rule at matched average exposure, charges and tail target.
 
 <a id="st-039"></a>
 

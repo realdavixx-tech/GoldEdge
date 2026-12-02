@@ -50,6 +50,8 @@ Metadata for each row: type=strategy family, status=illustrative, economic claim
 | [ST-040](strategies/systematic.md#st-040) | Cash–futures basis / index arbitrage | systematic |
 | [ST-041](strategies/systematic.md#st-041) | Bull call spread / debit vertical | systematic |
 | [ST-042](strategies/systematic.md#st-042) | Inventory-aware intraday index hedge / overlay | systematic |
+| [ST-043](strategies/price.md#st-043) | One-day shock reversal / opening-gap fade | price |
+| [ST-044](strategies/price.md#st-044) | Adaptive, volatility-normalized intraday breakout | price |
 
 ## Indicators
 
@@ -101,3 +103,4 @@ Metadata for each row: type=indicator, formula=E1 within convention, standalone 
 | [IN-042](indicators/breadth.md#in-042) | Curve slope / annualized basis | breadth |
 | [IN-043](indicators/breadth.md#in-043) | Implied move from straddle premium | breadth |
 | [IN-044](indicators/breadth.md#in-044) | IV skew / risk reversal | breadth |
+| [IN-045](indicators/oscillators.md#in-045) | True Strength Index (TSI) | oscillators |

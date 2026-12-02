@@ -1,4 +1,9 @@
 # GoldEdge next-session checkpoint | 2026-12-02
+
+## Current · Independent strategy discovery 001
+
+Resume at the [ranked specifications](research/strategy-discovery-001/README.md) and [independent review questions](research/strategy-discovery-001/ADVERSARIAL_REVIEW.md). PRs #91–93 are merged. First review the gold quote-withdrawal state, its control, cost hurdle and synthetic power requirement. US100 and EURUSD need the exact [clock qualifications](research/strategy-discovery-001/DATA_AND_EXECUTION_FEASIBILITY.md). Record the review decision before any registration or price access. No experiment was registered or run. HYP-001 and the original London handoff remain blocked, HYP-003 deferred, HYP-002 and HYP-004 rejected and closed. [Later authorized implementation sequence](research/strategy-discovery-001/IMPLEMENTATION_HANDOFF.md)
+
 This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNAL.md retain prior states.
 
 ## Study 012 · Resumable discovery transition · 2026-12-02

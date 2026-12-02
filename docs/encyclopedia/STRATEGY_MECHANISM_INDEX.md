@@ -1,5 +1,7 @@
 # GoldEdge strategy mechanism index
 
+For the first independent selection from this catalogue, see [Discovery 001](../research/strategy-discovery-001/README.md) and its [mechanism-specific counterfactuals](../research/strategy-discovery-001/ECONOMIC_INDEPENDENCE.md). The proposed signals are E0.
+
 A navigation layer for Astra across [Studies 001–012](ASTRA_DISCOVERY_HANDOFF.md#complete-knowledge-base). The classes below group trades by why someone may pay, why a price might move later, or which risk the provider is being paid to hold. The priority reflects evidence, economics and the [current data/operations gates](study-012-applicability.md). It is a research queue, with no assignments, tests or formal registrations. Source-specific IDs remain stable. Models, thresholds and risk overlays do not multiply the family count.
 
 | Mechanism and strategy IDs | Economic prediction and strongest sources | Suitable observations, clocks and execution | Counterevidence, overlap and decisive benchmark | Priority |

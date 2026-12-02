@@ -1,0 +1,42 @@
+# Strategy discovery 001 · Three trades worth trying to disprove
+
+**Decision for independent review.** Start with XAUUSD quote withdrawal and recovery. It is the only shortlisted question with both the required historical clock and a compatible execution path already in the repository. US100 closing hedge demand has the strongest external evidence, but its exact cash-session inputs remain unqualified. EURUSD stop cascades have an observable, falsifiable price-level prediction and a demanding economic hurdle. Eighteen screened concepts yielded three specifications. The next two institutional candidates require unavailable signed auction data or an out-of-scope fixing clock. Adding them would not produce two more testable trades.
+
+| Priority | Proposal | Rank and readiness |
+|---|---|---|
+| 1 | [XAUUSD recovery after a quote withdrawal](STRATEGY_01.md) | **READY for immediate preregistration of the discovery question.** An outward move on one side of the displayed quote followed by two-sided repricing identifies a possible concession once the width normalizes. Strongest readiness and lowest engineering cost, weakest direct evidence for persistence to noon. Event frequency and power unknown. A control on equally displaced two-sided repricings can defeat the story. |
+| 2 | [US100 pre-close hedge demand](STRATEGY_02.md) | **CONDITIONAL.** Direct futures precedent, clear clock prediction, potential daily cadence and only one traded leg. Biggest objections are a quoted CFD close versus an auction and flow completed before entry. Require exact prior-close and same-day cash-window qualification, CFD cash-event treatment and cost profile. |
+| 3 | [EURUSD continuation through stop clusters](STRATEGY_03.md) | **CONDITIONAL.** Standing orders offer a different source of demand from a time deadline. A shifted lattice makes generic continuation a testable alternative. Historical bank orders are closer to the mechanism than a broker quote but much older than this intended use. Sparse eligible crossings could make the paired hurdle impractical. Require independent single-pair minute/exit qualification. |
+
+Readiness is a design judgment, not registration. Even 01 needs independent review, a funded-compatible calendar, synthetic power and implementation checks, cost/risk freeze and separate authorization before a commercial discovery replay. No candidate has a GoldEdge expectancy estimate. For all three the claim is a new E0 hypothesis, local statistical support and net profitability are untested, robustness is unknown, funded suitability is unassessed and deployment is unapproved. No experiment IDs, attempt hashes or results exist for these proposals.
+
+## Why these ranks are useful for a trading business
+
+| Criterion | Gold withdrawal | US100 close | EURUSD cluster |
+|---|---|---|---|
+| Economic cause / observable prediction | Two-sided state visible, dealer inventory hidden | Hedge deadline known, aggregate exposure hidden | Historical order clustering, current stop population hidden |
+| Evidence for target and horizon | Indirect equity half-hour evidence and a failed generic gold fade | Closest instrument/horizon analogue, retail close untested | Older interbank studies, residual move after a retail fill unknown |
+| Execution economics | Must pay the normalized spread out of the remaining concession | Many opportunities but frequent round trips and close slippage | Few-pip friction and a high all-day hurdle on infrequent crossings |
+| Statistical feasibility | Qualified 1,800 raw formation days, active count unknown | Potentially frequent, calendar gates could remove many days | Low common support with displaced grid may defeat identification |
+| Account path | Gold gap and macro release through a time exit | One-way equity shocks and close gaps | Intraday and small lot, but short USD loss streaks and jump-through levels |
+| Marginal information / work | Existing replay isolates a side-specific state at low cost | A cash-session adapter can distinguish closing pressure from ordinary trend | A minute-grid adapter can distinguish level effects from momentum |
+| Independence | Compensated recovery | Deadline-driven continuation | Price-triggered continuation |
+
+The first result worth paying attention to is the difference **after costs versus the simpler mechanism**, with all idle weekdays counted. A positive gold result that cannot beat an ordinary two-sided move, for example, leaves the specific withdrawal hypothesis without support. None of the three should be taken to FTMO on the strength of the literature or the arithmetic examples.
+
+## Read the decision trail
+
+- [Candidate pool](CANDIDATE_POOL.md) and [rejection ledger](REJECTION_LEDGER.md) give the 18 concepts, costs, risks and dispositions. [Adversarial review](ADVERSARIAL_REVIEW.md) states the strongest objections to selection.
+- [Economic independence](ECONOMIC_INDEPENDENCE.md) distinguishes different causes from still-unmeasured common losses. [Data and execution feasibility](DATA_AND_EXECUTION_FEASIBILITY.md) binds exact clocks, two cost scenarios, source scope, existing code and minimum additions.
+- [Validation plan](VALIDATION_PLAN.md) specifies nine accounted-for comparisons, synthetic power gates, paired daily estimands, chronological partitions and failure rules. [Account applicability](FTMO_APPLICABILITY.md) covers the USD 100,000 Standard 2-Step and the limits of a time-only probe.
+- [Implementation handoff](IMPLEMENTATION_HANDOFF.md) sets out the first go/no-go review, the tests, dependencies and later authorized run sequence.
+
+## Sources, dates and access boundary
+
+Base revision `3f06dbc1792cb11daf93a9f2b576750244041c84` incorporates Studies 011/012 and data qualification. The five inventories total 696,427,790 verified source ticks. The archive is private. The source and code audit, integration decisions, exact approved windows and absent US100 cash-session approval are in the [feasibility record](DATA_AND_EXECUTION_FEASIBILITY.md). It supersedes earlier gross-count and “draft” notes for this decision.
+
+Start from the [master knowledge file](../../../MASTER_KNOWLEDGE.md), [research index](../../../RESEARCH_INDEX.md), [project mandate](../../../PROJECT_MASTER.md), [status](../../../PROJECT_STATUS.md), [journal](../../../RESEARCH_JOURNAL.md) and [resumable checkpoint](../../NEXT_SESSION.md). The [Astra handoff](../../encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) maps Studies 001–012 and all 13 books. The [mechanism index](../../encyclopedia/STRATEGY_MECHANISM_INDEX.md), [catalog](../../encyclopedia/catalog.md), [evidence ledger](../../encyclopedia/evidence.md), [strategy cards 010](../../encyclopedia/study-010-strategy-cards.md), [011](../../encyclopedia/study-011-strategy-cards.md) and [012](../../encyclopedia/study-012-strategy-cards.md) provide the comparison set. New empirical citations use original studies with pre-2022 samples. Later book cards supply strategy definitions and execution caveats. Publication results are source-reported, sometimes overlapping the discovery years. Institutional FTMO pages are operational evidence only.
+
+**Access record, 2 December 2026.** Work used tracked documents, approved aggregate technical metadata, code inspection, the required canonical closed-study summaries, pre-2022 academic sources and hypothetical calculations. No historical quote archive, dated trade ledger, signed feature series, reserved partition, broker account or market backtest was opened. No new historical outcomes informed selection. The prior registered failures are explicitly binding counterevidence. No registration, optimization, order, acquisition or protocol change.
+
+Public search results incidentally displayed December 2026 U.S. equity/index news snippets, a 2026 equity ETF replication headline/summary discussing later samples, and a 2026 aggregate leveraged-ETF policy snippet. None was opened, cited as efficacy evidence or used to select the index, direction, time, parameters or rank. Only the pre-2022 studies and the original source-clock rationale enter 02. Preserve this exposure record with [prior public-source limitations](../../LIT_001.md). Do not describe the researcher as blind to all public U.S. equity commentary. Before any lockbox decision, independent review must determine whether the exposed index hypothesis requires genuinely fresh prospective confirmation. Uncertain independence precludes a clean confirmation claim.

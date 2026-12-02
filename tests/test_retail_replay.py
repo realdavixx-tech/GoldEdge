@@ -1,6 +1,8 @@
 """Invented quote fixtures only. No local market data or registry access."""
+from dataclasses import replace
 import unittest
 from goldedge.execution import Quote, Order
+from goldedge.hyp002_core import SCENARIOS, scenario_quote
 from goldedge.retail_replay import (
     BracketReplay, CachedBracketReplay, WithdrawalFormation, closing_demand,
     risk_lots, rounded_distance, stressed_friction,
@@ -108,6 +110,38 @@ class RetailPrimitivesTests(unittest.TestCase):
                 a.step(q)
                 b.step(q)
                 self.assertEqual(a.snapshot(q.ts),b.snapshot(q.ts))
+
+    def test_cached_equivalence_across_costs_and_exit_paths(self):
+        tapes = {
+            "stop_observed": [(1500, 100.), (2000, 98.), (3100, 96.937)],
+            "target_observed": [(1500, 100.), (2000, 102.), (3100, 103.063)],
+            "scheduled": [(1500, 100.), (10000, 100.), (15000, 99.937)],
+            "expired": [(32000, 100.)],
+            "no_service": [(1500, 100.), (10000, 100.)],
+        }
+        for scenario_name, scenario in SCENARIOS.items():
+            for direction in (-1, 1):
+                for path, ticks in tapes.items():
+                    with self.subTest(scenario=scenario_name, side=direction, path=path):
+                        spec = replace(order(direction, latency=scenario.latency_ms),
+                                       slippage_price=scenario.slippage,
+                                       commission_per_lot_side=scenario.fee)
+                        reference = BracketReplay(spec, 10000, 1.)
+                        cached = CachedBracketReplay(spec, 10000, 1.)
+                        for ts, center in ticks:
+                            mid = 100. + direction * (center - 100.)
+                            q = scenario_quote(Quote(ts, mid - .107, mid + .123), scenario)
+                            reference.step(q)
+                            cached.step(q)
+                            self.assertEqual(reference.snapshot(ts), cached.snapshot(ts))
+                            self.assertEqual(reference.events, cached.events)
+                        if path == "expired":
+                            self.assertTrue(cached.expired)
+                        elif path == "no_service":
+                            self.assertEqual(cached.snapshot(16000)["status"], "open_unresolved")
+                        else:
+                            self.assertEqual(cached.reason, path)
+                            self.assertIsNotNone(cached.exit)
 
 
 if __name__ == "__main__":

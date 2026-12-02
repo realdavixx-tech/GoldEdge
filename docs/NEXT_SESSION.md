@@ -1,7 +1,7 @@
 # GoldEdge next-session checkpoint | 2026-12-02
 This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNAL.md retain prior states.
 
-**Five-strategy design handoff, 2 December.** Resume from the [ranked retail FTMO specifications](research/FTMO_FIVE_STRATEGIES.md). The first economic question is whether US100 continuation survives liquidation at 15:59. The lowest-cost local data question is the frequency of gold quote withdrawals with room to recover after stress costs. A future authorized design review needs exact-clock coverage, event counts, cost inputs and a prespecified comparison. The five remain unregistered and untested.
+**Retail discovery checkpoint, 3 December.** [The qualification record](research/RETAIL_DISCOVERY_QUALIFICATION.md) binds three discovery QA attempts. Gold recovery had zero viable candidates under its specified rule. US100 has 1,585 technically ready cash-close inputs, with dated cash adjustments, restricted news and control clocks unresolved. Gold trend has unresolved holding-period coverage, financing and Prague-reset treatment. These attempts generated no strategy outcome data. Earnings and Treasury auctions remain deferred.
 
 ## Study 012 · Resumable discovery transition · 2026-12-02
 

@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "budget_id": "OHLC-SCREEN-30-V1",
+  "intent": "exploratory_discovery_only",
+  "expected_trials": 30,
+  "market_runs_completed": 0,
+  "date_limits_utc": {
+    "start_inclusive": "2015-01-01T00:00:00Z",
+    "end_exclusive": "2022-01-01T00:00:00Z"
+  },
+  "contract": "../docs/research/OHLC_SCREEN_30.md",
+  "instruments": {
+    "XAUUSD": {
+      "intraday_profile": "gold_ny",
+      "tick_size": 0.01,
+      "usd_per_price_unit_per_lot": 100,
+      "min_lot": 0.01,
+      "lot_step": 0.01,
+      "base": {
+        "spread": 0.35,
+        "slippage": 0.05,
+        "commission_usd_lot_side": 3.5
+      },
+      "stress": {
+        "spread": 0.7,
+        "slippage": 0.1,
+        "commission_usd_lot_side": 7
+      },
+      "source": "Dukascopy XAUUSD midpoint OHLC"
+    },
+    "US100": {
+      "intraday_profile": "index_ny",
+      "tick_size": 0.01,
+      "usd_per_price_unit_per_lot": 1,
+      "min_lot": 0.01,
+      "lot_step": 0.01,
+      "base": {
+        "spread": 2,
+        "slippage": 0.25,
+        "commission_usd_lot_side": 0.5
+      },
+      "stress": {
+        "spread": 4,
+        "slippage": 0.5,
+        "commission_usd_lot_side": 1
+      },
+      "source": "Dukascopy USATECH.IDX/USD midpoint OHLC"
+    },
+    "EURUSD": {
+      "intraday_profile": "eur_london",
+      "tick_size": 0.00001,
+      "usd_per_price_unit_per_lot": 100000,
+      "min_lot": 0.01,
+      "lot_step": 0.01,
+      "base": {
+        "spread": 0.00008,
+        "slippage": 0.00002,
+        "commission_usd_lot_side": 2.5
+      },
+      "stress": {
+        "spread": 0.00016,
+        "slippage": 0.00004,
+        "commission_usd_lot_side": 5
+      },
+      "source": "Dukascopy EURUSD midpoint OHLC"
+    }
+  },
+  "profiles": {
+    "gold_ny": {
+      "timezone": "America/New_York",
+      "start": "09:00",
+      "end": "12:00",
+      "eligibility": "scheduled open weekdays"
+    },
+    "index_ny": {
+      "timezone": "America/New_York",
+      "start": "09:30",
+      "end": "15:30",
+      "eligibility": "full Nasdaq regular sessions plus provider availability"
+    },
+    "eur_london": {
+      "timezone": "Europe/London",
+      "start": "07:00",
+      "end": "09:30",
+      "eligibility": "scheduled open weekdays within discovery staging window"
+    },
+    "gold_swing": {
+      "timezone": "America/New_York",
+      "daily_end": "10:30",
+      "account": "2-step Swing",
+      "eligibility": "scheduled weekday boundaries and provider-open segments",
+      "carry_usd_per_lot_per_calendar_night": {
+        "base": 10,
+        "stress": 40
+      }
+    }
+  },
+  "common": {
+    "input_price": "midpoint",
+    "atr_lookback": 14,
+    "intraday_account": "2-step Standard",
+    "swing_profile": "gold_swing",
+    "initial_usd": 100000,
+    "max_entries_per_intraday_session": 1,
+    "min_stop_to_stress_friction_ratio": 4,
+    "intraday_gap_reserve_r": 0.25,
+    "swing_gap_reserve_r": 1,
+    "swing_carry_reserve_nights": 5,
+    "swing_carry_booking_timezone": "Europe/Prague",
+    "swing_carry_booking_time": "00:00",
+    "restricted_event_buffer_minutes": 5,
+    "intraday_earliest_entry_minutes_after_start": 15,
+    "entry": "next_scheduled_bar_open_or_expire",
+    "signal_exit": "next_available_scheduled_bar_open",
+    "same_bar_priority": "stop_first",
+    "stop_gap": "first_opening_liquidation_side",
+    "target_gap": "cap_at_target",
+    "intraday_flatten": "last_scheduled_bar_open",
+    "partition_flatten": "last_open_inside_partition",
+    "missing_exit": "retain_exposure_until_next_available_open",
+    "execution_cost_scenarios": [
+      "base",
+      "stress"
+    ],
+    "signal_engineering_reference": "goldedge/ohlc_signals.py"
+  },
+  "prior_evidence": [
+    {
+      "ids": [
+        "HYP-002",
+        "HYP-004"
+      ],
+      "disposition": "rejected_closed",
+      "records": [
+        "../docs/HYP_002_RESULTS.md",
+        "../docs/research/HYP_004_RESEARCH_RECORD.md"
+      ],
+      "excluded": "Gold fixed half-hour endpoint reversal/continuation and NY opening range breakout"
+    },
+    {
+      "ids": [
+        "retail-gold-recovery-qa-001"
+      ],
+      "disposition": "zero_eligible_discontinued",
+      "records": [
+        "../docs/research/RETAIL_DISCOVERY_QUALIFICATION.md"
+      ],
+      "excluded": "One-sided quote withdrawal and recovery"
+    },
+    {
+      "ids": [
+        "retail-gold-trend-exploratory-001",
+        "retail-us100-exploratory-001"
+      ],
+      "disposition": "negative_exploratory_do_not_repeat",
+      "records": [
+        "../docs/research/RETAIL_EXPLORATORY_RESULTS.md"
+      ],
+      "excluded": "Gold 16/64 daily EMA crossover and US100 closing hedge demand including overlapping close variant"
+    },
+    {
+      "ids": [
+        "HYP-001",
+        "original FX London handoff"
+      ],
+      "disposition": "timing_blocked_or_inconclusive",
+      "records": [
+        "../docs/HYP_001_DESIGN.md",
+        "../docs/research/DISCOVERY_DATA_QUALIFICATION.md"
+      ],
+      "excluded": "Original timing-dependent gold reversal and cross-instrument London handoff"
+    }
+  ],
+  "future_log": {
+    "run_identity_fields": [
+      "budget_id",
+      "trial_id",
+      "resolved_sha256",
+      "manifest_sha256",
+      "code_sha256",
+      "bars_sha256",
+      "coverage_sha256",
+      "calendar_sha256",
+      "account_profile",
+      "start_utc",
+      "end_utc",
+      "attempt_id",
+      "started_utc",
+      "completed_utc",
+      "status",
+      "reason"
+    ],
+    "statuses": [
+      "unrun",
+      "coverage_blocked",
+      "error",
+      "completed"
+    ],
+    "per_scenario_fields": [
+      "eligible_sessions",
+      "missing_sessions",
+      "zero_signal_sessions",
+      "signal_count",
+      "entries",
+      "cost_vetoes",
+      "exit_causes",
+      "ambiguous_bar_count",
+      "unresolved_trades",
+      "gross_usd",
+      "net_usd",
+      "marked_drawdown_proxy_usd",
+      "net_r_by_session"
+    ],
+    "control_arms": [
+      "flat",
+      "same-entry-opportunities-long"
+    ],
+    "controls_can_promote": false
+  },
+  "templates": {
+    "slope": {
+      "why": "Persistent drift with a positive volatility-scaled average slope",
+      "features": [["m",["ema","C","$slow"]],["grad",["div",["sub","m",["lag","m","$slope_bars"]],"a"]]],
+      "entry": ["all",["all",["gt","grad","$min_slope"],["le",["lag","grad",1],["lag","$min_slope",1]]],["gt","C","m"]],
+      "exit": ["le","C","m"]
+    },
+    "channel": {
+      "why": "Continuation beyond a rolling multiday extreme",
+      "features": [["edge",["max",["lag","H",1],"$lookback"]],["floor",["min",["lag","L",1],"$exit_lookback"]]],
+      "entry": ["all",["gt","C",["add","edge",["mul","$buffer_atr",["lag","a",1]]]],["le",["lag","C",1],["lag","edge",1]]],
+      "exit": ["lt","C","floor"]
+    },
+    "pullback": {
+      "why": "Renewed demand after a retracement in an established trend",
+      "features": [["f",["ema","C","$fast"]],["s",["ema","C","$slow"]]],
+      "entry": ["all",["gt","f","s"],["gt","s",["lag","s","$slope_bars"]],["gt","C","f"],["le",["lag","C",1],["lag","f",1]],["gt",["lag","L",1],["lag","s",1]]],
+      "exit": ["le","C","s"]
+    },
+    "failed_range": {
+      "why": "Rejection below an established low without a directional trend",
+      "features": [["floor",["min",["lag","L",1],"$lookback"]],["eff",["er",["lag","C",1],"$lookback"]]],
+      "entry": ["all",["le","eff","$max_er"],["lt","L",["sub","floor",["mul","$penetration_atr",["lag","a",1]]]],["gt","C","floor"],["gt","C","O"]],
+      "exit": null
+    },
+    "bands": {
+      "why": "Volatility-scaled deviation that starts reverting in a low-slope market",
+      "features": [["m",["sma",["lag","C",1],"$lookback"]],["band",["sub","m",["mul","$stdev",["std",["lag","C",1],"$lookback"]]]]],
+      "entry": ["all",["le",["abs",["sub","m",["lag","m",3]]],["mul","$max_slope_atr",["lag","a",1]]],["lt",["lag","C",1],["lag","band",1]],["gt","C","band"],["lt","C","m"]],
+      "exit": ["ge","C","m"]
+    },
+    "compression": {
+      "why": "Momentum after sustained low true range ends",
+      "features": [["q",["div",["sma",["lag","TR",1],"$fast_tr"],["sma",["lag","TR",1],"$slow_tr"]]],["edge",["max",["lag","H",1],"$break_bars"]]],
+      "entry": ["all",["le","q","$max_ratio"],["gt","C","edge"],["ge","TR",["mul","$impulse_atr",["lag","a",1]]]],
+      "exit": null
+    },
+    "inside": {
+      "why": "A local pause resolves in the direction of a broader move",
+      "features": [["m",["ema","C","$trend"]],["cap",["lag","H",2]],["base",["lag","L",2]]],
+      "entry": ["all",["ge","session_bar",3],["lt",["lag","H",1],"cap"],["gt",["lag","L",1],"base"],["gt","C","cap"],["gt","C","m"],["gt","m",["lag","m",3]]],
+      "exit": null
+    },
+    "impulse": {
+      "why": "Directional range expansion with strong finish and prior alignment",
+      "features": [["clv",["div",["sub","C","L"],["sub","H","L"]]],["past_move",["sub",["lag","C",1],["lag","C","$past_bars"]]]],
+      "entry": ["all",["gt","session_bar","$past_bars"],["gt","past_move",0],["ge",["sub","C","O"],["mul","$body_atr",["lag","a",1]]],["ge","clv","$min_clv"]],
+      "exit": null
+    },
+    "gap_fill": {
+      "why": "A material US equity opening gap reverses after a partial reclaim",
+      "features": [["gap",["sub","prior_close","session_open"]],["reclaim",["div",["sub","C","session_open"],"gap"]]],
+      "entry": ["all",["ge","session_bar","$first_bar"],["le","session_bar","$last_bar"],["ge","gap",["mul","$min_gap_atr",["lag","a",1]]],["le","gap",["mul","$max_gap_atr",["lag","a",1]]],["ge","reclaim","$reclaim_min"],["le","reclaim","$reclaim_max"],["gt","C","O"]],
+      "exit": ["ge","C","prior_close"]
+    },
+    "high_vol": {
+      "why": "Directional persistence when elevated volatility is already established",
+      "features": [["q",["div",["sma",["lag","TR",1],"$fast_tr"],["sma",["lag","TR",1],"$slow_tr"]]],["mom",["div",["sub","C",["lag","C","$momentum_bars"]],["lag","a",1]]]],
+      "entry": ["all",["gt","session_bar",["add","$momentum_bars",1]],["ge","q","$min_ratio"],["all",["gt","mom","$min_momentum"],["le",["lag","mom",1],["lag","$min_momentum",1]]],["gt","C","O"]],
+      "exit": null
+    },
+    "rsi_dip": {
+      "why": "A short pullback reverses within an established bull trend",
+      "features": [["m",["ema","C","$trend"]],["r",["rsi","C",2]]],
+      "entry": ["all",["gt","C","m"],["gt","m",["lag","m","$slope_bars"]],["lt",["lag","r",1],"$oversold"],["gt","r","$oversold"],["gt","C",["lag","H",1]]],
+      "exit": ["ge","r","$release"]
+    }
+  },
+  "trials": [
+    {"id":"OHLC30-01","template":"slope","instrument":"XAUUSD","timeframe":"M30","directions":"both","params":{"slow":24,"slope_bars":4,"min_slope":0.45},"stop_atr":1.6,"target_r":null,"max_hold_bars":5,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-02","template":"slope","instrument":"US100","timeframe":"M30","directions":"both","params":{"slow":20,"slope_bars":4,"min_slope":0.6},"stop_atr":1.6,"target_r":null,"max_hold_bars":7,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-03","template":"slope","instrument":"XAUUSD","timeframe":"D1","directions":"both","params":{"slow":50,"slope_bars":10,"min_slope":1},"stop_atr":2.4,"target_r":null,"max_hold_bars":24,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-04","template":"channel","instrument":"XAUUSD","timeframe":"H1","directions":"both","params":{"lookback":24,"exit_lookback":8,"buffer_atr":0.1},"stop_atr":1.6,"target_r":null,"max_hold_bars":2,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-05","template":"channel","instrument":"US100","timeframe":"H1","directions":"both","params":{"lookback":36,"exit_lookback":12,"buffer_atr":0.15},"stop_atr":1.5,"target_r":null,"max_hold_bars":4,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-06","template":"channel","instrument":"XAUUSD","timeframe":"D1","directions":"both","params":{"lookback":55,"exit_lookback":20,"buffer_atr":0.1},"stop_atr":2.6,"target_r":null,"max_hold_bars":40,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-07","template":"pullback","instrument":"XAUUSD","timeframe":"M15","directions":"both","params":{"fast":8,"slow":26,"slope_bars":4},"stop_atr":1.5,"target_r":2,"max_hold_bars":7,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-08","template":"pullback","instrument":"US100","timeframe":"M15","directions":"both","params":{"fast":10,"slow":34,"slope_bars":5},"stop_atr":1.5,"target_r":2.2,"max_hold_bars":12,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-09","template":"pullback","instrument":"EURUSD","timeframe":"M15","directions":"both","params":{"fast":8,"slow":24,"slope_bars":4},"stop_atr":1.8,"target_r":2,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-10","template":"failed_range","instrument":"XAUUSD","timeframe":"M15","directions":"both","params":{"lookback":24,"max_er":0.35,"penetration_atr":0.2},"stop_atr":1.3,"target_r":1.8,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-11","template":"failed_range","instrument":"US100","timeframe":"M15","directions":"both","params":{"lookback":32,"max_er":0.4,"penetration_atr":0.2},"stop_atr":1.4,"target_r":1.8,"max_hold_bars":10,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-12","template":"failed_range","instrument":"EURUSD","timeframe":"M15","directions":"both","params":{"lookback":20,"max_er":0.35,"penetration_atr":0.15},"stop_atr":1.4,"target_r":1.7,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-13","template":"bands","instrument":"XAUUSD","timeframe":"M5","directions":"both","params":{"lookback":24,"stdev":2.4,"max_slope_atr":0.45},"stop_atr":1.7,"target_r":1.6,"max_hold_bars":14,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-14","template":"bands","instrument":"US100","timeframe":"M15","directions":"both","params":{"lookback":20,"stdev":2.3,"max_slope_atr":0.5},"stop_atr":1.5,"target_r":1.7,"max_hold_bars":10,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-15","template":"bands","instrument":"EURUSD","timeframe":"M15","directions":"both","params":{"lookback":20,"stdev":2.35,"max_slope_atr":0.45},"stop_atr":1.9,"target_r":1.6,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-16","template":"compression","instrument":"XAUUSD","timeframe":"M15","directions":"both","params":{"fast_tr":6,"slow_tr":30,"max_ratio":0.7,"break_bars":6,"impulse_atr":1.2},"stop_atr":1.5,"target_r":2.2,"max_hold_bars":7,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-17","template":"compression","instrument":"US100","timeframe":"M30","directions":"both","params":{"fast_tr":4,"slow_tr":24,"max_ratio":0.65,"break_bars":4,"impulse_atr":1.25},"stop_atr":1.5,"target_r":2.3,"max_hold_bars":7,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-18","template":"compression","instrument":"EURUSD","timeframe":"M15","directions":"both","params":{"fast_tr":5,"slow_tr":24,"max_ratio":0.7,"break_bars":5,"impulse_atr":1.2},"stop_atr":1.5,"target_r":2,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-19","template":"inside","instrument":"XAUUSD","timeframe":"M30","directions":"both","params":{"trend":20},"stop_atr":1.4,"target_r":2.1,"max_hold_bars":3,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-20","template":"inside","instrument":"US100","timeframe":"M30","directions":"both","params":{"trend":24},"stop_atr":1.4,"target_r":2.2,"max_hold_bars":6,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-21","template":"impulse","instrument":"XAUUSD","timeframe":"M15","directions":"both","params":{"past_bars":4,"body_atr":1.25,"min_clv":0.82},"stop_atr":1.6,"target_r":2,"max_hold_bars":6,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-22","template":"impulse","instrument":"US100","timeframe":"M15","directions":"both","params":{"past_bars":5,"body_atr":1.35,"min_clv":0.85},"stop_atr":1.6,"target_r":2.2,"max_hold_bars":10,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-23","template":"impulse","instrument":"US100","timeframe":"M30","directions":"both","params":{"past_bars":3,"body_atr":1.15,"min_clv":0.8},"stop_atr":1.5,"target_r":2.1,"max_hold_bars":6,"risk_bp":15,"initial_status":"unrun"},
+    {"id":"OHLC30-24","template":"gap_fill","instrument":"US100","timeframe":"M5","directions":"both","params":{"first_bar":3,"last_bar":8,"min_gap_atr":2,"max_gap_atr":6,"reclaim_min":0.2,"reclaim_max":0.5},"stop_atr":1.7,"target_r":1.8,"max_hold_bars":12,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-25","template":"gap_fill","instrument":"US100","timeframe":"M15","directions":"both","params":{"first_bar":1,"last_bar":3,"min_gap_atr":1.5,"max_gap_atr":4.5,"reclaim_min":0.25,"reclaim_max":0.55},"stop_atr":1.5,"target_r":1.8,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-26","template":"high_vol","instrument":"XAUUSD","timeframe":"M30","directions":"both","params":{"fast_tr":4,"slow_tr":24,"min_ratio":1.4,"momentum_bars":3,"min_momentum":1.4},"stop_atr":1.7,"target_r":2.3,"max_hold_bars":3,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-27","template":"high_vol","instrument":"US100","timeframe":"M30","directions":"both","params":{"fast_tr":5,"slow_tr":30,"min_ratio":1.5,"momentum_bars":4,"min_momentum":1.6},"stop_atr":1.8,"target_r":2.5,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-28","template":"rsi_dip","instrument":"XAUUSD","timeframe":"D1","directions":"long_only","params":{"trend":100,"slope_bars":10,"oversold":15,"release":80},"stop_atr":2,"target_r":2.5,"max_hold_bars":8,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-29","template":"rsi_dip","instrument":"US100","timeframe":"M15","directions":"long_only","params":{"trend":48,"slope_bars":6,"oversold":15,"release":80},"stop_atr":1.5,"target_r":2,"max_hold_bars":10,"risk_bp":10,"initial_status":"unrun"},
+    {"id":"OHLC30-30","template":"rsi_dip","instrument":"US100","timeframe":"M30","directions":"long_only","params":{"trend":36,"slope_bars":5,"oversold":20,"release":85},"stop_atr":1.5,"target_r":2,"max_hold_bars":6,"risk_bp":10,"initial_status":"unrun"}
+  ]
+}

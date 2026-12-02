@@ -9,6 +9,8 @@ The [retail discovery qualifications](docs/research/RETAIL_DISCOVERY_QUALIFICATI
 
 The separately registered [retail exploratory replays](docs/research/RETAIL_EXPLORATORY_RESULTS.md) found modeled losses under base and stress for US100 closing demand and gold's daily EMA direction. Neither met its threshold for further qualification. Gold quote recovery was discontinued after its zero-candidate audit.
 
+The [OHLC Screen 30 budget](docs/research/OHLC_SCREEN_30.md) defines 30 unrun discovery configurations with an executable causal signal specification. It preserves the closed and negative retail findings above and records missing data qualification separately from strategy performance.
+
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
 - [Frozen research protocol](docs/RESEARCH.md) governs: preregistration, chronological splits, causal features, matched baselines, dependence-aware inference, multiplicity correction, economic hurdles and independent validation.

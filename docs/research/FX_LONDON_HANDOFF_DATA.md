@@ -47,3 +47,7 @@ The optimized persistent-HTTPS/AIMD process started at 01:46:41 UTC and owns thi
 The local Dukascopy event timestamp is not local receipt time and cannot prove live cross-pair arrival order or FTMO execution quality. Coverage does not establish a predictive relation, profitability, funded-account suitability or deployment approval. Any unresolved 404 or incomplete interval remains visible and fails readiness; no missing weekday is silently removed.
 
 See [headless acquisition runbook](../HISTORICAL_ACQUISITION.md), [prior feasibility review](EURUSD_LONDON_HANDOFF_FEASIBILITY.md), and the [next-session checkpoint](../NEXT_SESSION.md).
+
+## Desktop export qualification
+
+The standalone SDK and desktop collector later established exact binary sample equivalence for all three pairs. The offline import and frozen timing decision are recorded in the [discovery qualification report](DISCOVERY_DATA_QUALIFICATION.md).

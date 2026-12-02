@@ -653,7 +653,7 @@ def load_jforex_source(data_dir: Path, row: dict) -> tuple[bytes, dict] | None:
     meta = read_json(sidecar)
     if (meta.get("source_format") != "jforex_native_tick_records"
             or meta.get("interval") != row["id"]
-            or meta.get("source") not in ("jforex_desktop_cache", "jforex_standalone_sdk")
+            or meta.get("source") not in ("jforex_desktop_cache", "jforex_standalone_sdk", "jforex_desktop_export")
             or meta.get("status") != "downloaded"
             or not meta.get("ticks", 0) > 0):
         raise ValueError(f"Invalid native JForex provenance: {sidecar}")
@@ -1212,6 +1212,10 @@ def _meta_for(data_dir: Path, row: dict) -> dict | None:
     if value.get("status") in ("downloaded", "valid_empty", "recovered"):
         if not raw.is_file() or file_sha256(raw) != value.get("sha256"):
             raise ValueError(f"Existing raw data hash mismatch: {raw}")
+    if value.get("status") in UNRESOLVED_SOURCE_STATES:
+        native = load_jforex_source(data_dir, row)
+        if native is not None and native[1]["source"] == "jforex_desktop_export":
+            return native[1]
     return value
 
 
@@ -1252,6 +1256,11 @@ def _rows_for_unit(unit: dict, data_dir: Path) -> dict[str, list[tuple]]:
         if cached is None:
             cached = load_jforex_source(data_dir, row)
             decoder = decode_tick_records
+        elif cached[1].get("status") in UNRESOLVED_SOURCE_STATES:
+            native = load_jforex_source(data_dir, row)
+            if native is None or native[1]["source"] != "jforex_desktop_export":
+                continue
+            cached, decoder = native, decode_tick_records
         if cached is None or cached[1].get("status") == "not_found_unverified":
             continue
         data, _ = cached
@@ -1264,24 +1273,29 @@ def _rows_for_unit(unit: dict, data_dir: Path) -> dict[str, list[tuple]]:
     return result
 
 
-def _write_parquet_unit(workstream: str, unit: dict, data_dir: Path) -> dict:
+def _write_parquet_unit(workstream: str, unit: dict, data_dir: Path, *, frames=None) -> dict:
     import polars as pl
-    rows_by_symbol = _rows_for_unit(unit, data_dir)
+    rows_by_symbol = _rows_for_unit(unit, data_dir) if frames is None else None
     symbols = SYMBOLS[workstream]
-    if any(not rows_by_symbol.get(symbol) for symbol in symbols):
+    if frames is None and any(not rows_by_symbol.get(symbol) for symbol in symbols):
+        raise ValueError(f"No in-window quotes for {unit['id']}")
+    if frames is not None and any(symbol not in frames or frames[symbol].is_empty() for symbol in symbols):
         raise ValueError(f"No in-window quotes for {unit['id']}")
     key = unit.get("date", unit.get("session_open_date"))
     result = {"id": unit["id"], "start_utc": unit["start_utc"], "end_utc": unit["end_utc"],
               "symbols": {}}
     for symbol in symbols:
-        rows = rows_by_symbol[symbol]
-        stamps = [int(row[0].timestamp() * 1000) for row in rows]
-        df = pl.DataFrame({
-            "timestamp_utc": pl.Series("timestamp_utc", stamps, dtype=pl.Int64).cast(pl.Datetime("ms", "UTC")),
-            "bid": [row[1] for row in rows], "ask": [row[2] for row in rows],
-            "bid_volume": [row[3] for row in rows], "ask_volume": [row[4] for row in rows]},
-            schema={"timestamp_utc": pl.Datetime("ms", "UTC"), "bid": pl.Float64,
-                    "ask": pl.Float64, "bid_volume": pl.Float64, "ask_volume": pl.Float64})
+        if frames is not None:
+            df = frames[symbol]
+        else:
+            rows = rows_by_symbol[symbol]
+            stamps = [int(row[0].timestamp() * 1000) for row in rows]
+            df = pl.DataFrame({
+                "timestamp_utc": pl.Series("timestamp_utc", stamps, dtype=pl.Int64).cast(pl.Datetime("ms", "UTC")),
+                "bid": [row[1] for row in rows], "ask": [row[2] for row in rows],
+                "bid_volume": [row[3] for row in rows], "ask_volume": [row[4] for row in rows]},
+                schema={"timestamp_utc": pl.Datetime("ms", "UTC"), "bid": pl.Float64,
+                        "ask": pl.Float64, "bid_volume": pl.Float64, "ask_volume": pl.Float64})
         folder = data_dir / "parquet" / symbol / key[:4] / key
         target = folder / "ticks.parquet"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1291,22 +1305,29 @@ def _write_parquet_unit(workstream: str, unit: dict, data_dir: Path) -> dict:
             loaded = pl.read_parquet(tmp)
             if not df.equals(loaded):
                 raise ValueError(f"Parquet roundtrip mismatch: {symbol}/{key}")
-            digest = file_sha256(tmp)
             if target.exists():
-                if file_sha256(target) != digest:
+                if not df.equals(pl.read_parquet(target)):
                     raise ValueError(f"Refusing to overwrite conflicting Parquet: {target}")
                 tmp.unlink()
             else:
                 os.replace(tmp, target)
+            digest = file_sha256(target)
             row_meta = {"unit": unit["id"], "symbol": symbol, "ticks": df.height,
-                        "first_utc": rows[0][0].isoformat(), "last_utc": rows[-1][0].isoformat(),
+                        "first_utc": df["timestamp_utc"][0].isoformat(),
+                        "last_utc": df["timestamp_utc"][-1].isoformat(),
                         "parquet_bytes": target.stat().st_size, "parquet_sha256": digest,
                         "raw_intervals": [
                             {"id": row["id"], "sha256": state.get("sha256"),
                              **{key: state[key] for key in ("source", "source_format") if key in state}}
                             for row in unit["intervals"] if row["symbol"] == symbol
                             for state in (_interval_status(data_dir, row),)]}
-            write_json_atomic(target.with_suffix(".meta.json"), row_meta)
+            sidecar = target.with_suffix(".meta.json")
+            if sidecar.exists():
+                previous = read_json(sidecar)
+                if previous.get("parquet_sha256") != digest or previous.get("ticks") != df.height:
+                    raise ValueError(f"Existing Parquet metadata mismatch: {sidecar}")
+            else:
+                write_json_atomic(sidecar, row_meta)
             result["symbols"][symbol] = row_meta
         finally:
             if tmp.exists():

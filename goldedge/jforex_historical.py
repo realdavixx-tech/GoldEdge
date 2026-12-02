@@ -67,8 +67,10 @@ def check_samples(data_root: Path, cache: Path, references: Path | None, years) 
 
 def persist_native_hour(data_dir: Path, row: dict, data: bytes, ticks, cache_root: Path,
                         *, source: str, evidence: dict) -> dict:
-    # Preexisting BI5 evidence takes precedence, including unresolved responses.
-    if any(p.exists() for p in acquisition.raw_paths(data_dir, row)):
+    # Preserve published BI5 data and metadata. Verified exports can fill an unresolved hour.
+    raw, raw_meta = acquisition.raw_paths(data_dir, row)
+    if raw.exists() or (raw_meta.exists() and (source != "jforex_desktop_export"
+            or acquisition.read_json(raw_meta).get("status") not in acquisition.UNRESOLVED_SOURCE_STATES)):
         raise ValueError("An existing BI5 interval must be preserved")
     if not ticks:
         raise ValueError(f"No native tick records for {row['id']}")
@@ -81,7 +83,8 @@ def persist_native_hour(data_dir: Path, row: dict, data: bytes, ticks, cache_roo
         "source_format": "jforex_native_tick_records", "bytes": len(data), "sha256": digest,
         "ticks": len(ticks), "first_utc": ticks[0][0].isoformat(), "last_utc": ticks[-1][0].isoformat(),
         "imported_utc": datetime.now(UTC).isoformat(),
-        "source_cache_path": cache_path(cache_root, row).relative_to(cache_root).as_posix(),
+        **({"source_cache_path": cache_path(cache_root, row).relative_to(cache_root).as_posix()}
+           if source != "jforex_desktop_export" else {}),
         **evidence,
     }
     payload.parent.mkdir(parents=True, exist_ok=True)

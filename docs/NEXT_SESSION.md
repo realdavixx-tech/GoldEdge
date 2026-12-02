@@ -158,3 +158,7 @@ Do not start these V2 tasks until separately assigned. No additional AI smoke te
 ### 1 December — Controller V2.1
 
 The [offline qualification guide](GOLDEDGE_AUTOMATION_V21.md) records synthetic fixture review, the threat model and the V2.2 procedure. Keep live write mode disabled until independent OS isolation checks and explicit authorization. V1 live qualification need not be repeated.
+
+### Trading education checkpoint — Aronson Study 004 | 2 December 2026
+
+The source, contents and progress map are verified in [Study 004](encyclopedia/study-004.md). High-priority Chapters 1, 3–6 and 8–9 received deep, section-led study; Chapters 2 and 7 were selective; relevant notes were consulted selectively, the full note set and low-priority appendices were deferred except for the targeted Appendix proof. Before the next new directional experiment, review the separate [methodological gap assessment](encyclopedia/study-004-gap-assessment.md). No frozen protocol, market data, backtest or active acquisition worker was accessed or changed. HYP-002 and HYP-004 remain closed.

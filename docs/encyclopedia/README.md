@@ -1,6 +1,6 @@
 # GoldEdge trading encyclopedia
 
-Edition 1 · 1 December 2026. A general reference across instruments, trading styles and research traditions. Start with the question, open one module, then follow its evidence IDs. [Catalog of individual entries](catalog.md) · [Coverage and unfinished work](coverage.md) · [Source bibliography](sources.md)
+Edition 1 · 2 December 2026. A general reference across instruments, trading styles and research traditions. Start with the question, open one module, then follow its evidence IDs. [Catalog of individual entries](catalog.md) · [Coverage and unfinished work](coverage.md) · [Source bibliography](sources.md)
 
 | I want to understand… | Read |
 |---|---|
@@ -10,6 +10,7 @@ Edition 1 · 1 December 2026. A general reference across instruments, trading st
 | Holding horizons, discretionary charting and trade management | [Trading styles](styles.md) |
 | Execution, transaction costs, risk budgets or diversification | [Institutional execution](execution.md) · [Portfolio and risk](risk.md) |
 | Regimes, statistical arbitrage, factors, ML or model evaluation | [Quantitative methods](quant.md) · [Research methodology](methodology.md) |
+| Falsifiable trading claims, sampling uncertainty, multiple testing and data-mining bias | [Aronson Study 004 and chapter progress](study-004.md) · [Quantitative methods](quant.md) · [Methodological gap assessment](study-004-gap-assessment.md) |
 | Professional methods, psychology and differences between education and evidence | [Professional register](professionals.md) · [Behavioral finance](behavior.md) |
 | What already failed, what is contradictory and what remains untested | [Evidence ledger](evidence.md) · [Original LIT-002 negative record](../research/lit-002/negative.md) |
 | How urgency, informed flow and venue design affect execution and price discovery | [Harris Study 001 and chapter checkpoint](study-001.md) · [Trading motives and immediacy](mechanics.md#mc-013) |

@@ -1,5 +1,5 @@
 # GoldEdge Research Index
-Last review 2026-12-01. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
+Last review 2026-12-02. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
 
 ## Integrated Research Synthesis 001
 
@@ -90,7 +90,7 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 
 - [HYP-004 synthetic power assessment](docs/research/HYP_004_POWER.md) E1 planning illustration only: 1500 simulated panels, 7500 correlated profile/effect evaluations, 1999 bootstrap draws per panel; results and reproducible optional NumPy script. No actual strategy edge or promotion probability. Decision: proceed to synthetic execution qualification, retain single candidate and $2.50 paired hurdle, no historical outcome access.
 
-## ENC · general trading encyclopedia, edition 1 · 2026-11-29
+## ENC · general trading encyclopedia, edition 1 · 2026-12-02
 
 | Namespace | Retrieval |
 |---|---|
@@ -98,10 +98,11 @@ E3 descriptive operator-reported attempt 7b5422b4-aeeb-4acc-ac64-ba9cad76fcaa; 2
 | ENC:MC, DV, TS, EX | [Market mechanics](docs/encyclopedia/mechanics.md), [derivatives](docs/encyclopedia/derivatives.md), [styles and exits](docs/encyclopedia/styles.md), [institutional execution](docs/encyclopedia/execution.md) |
 | ENC:QM, RK, RM | [Quantitative methods and ML](docs/encyclopedia/quant.md), [portfolio and risk](docs/encyclopedia/risk.md), [research methodology](docs/encyclopedia/methodology.md) |
 | ENC:BH, PR, EV | [Behavioral finance](docs/encyclopedia/behavior.md), [professional methods](docs/encyclopedia/professionals.md), [negative and contradictory evidence](docs/encyclopedia/evidence.md) |
-| ENC:S01–10, Q01–03, D01–35 | [Bibliography, research windows, access and eligibility](docs/encyclopedia/sources.md) |
+| ENC:S01–10, Q01–03, D01–40 | [Bibliography, research windows, access and eligibility](docs/encyclopedia/sources.md) |
 | ENC:D32–33, MC-013–015, EX-006/008/009/011/012, ST-023, PR-004 | [Study 001 · Larry Harris](docs/encyclopedia/study-001.md), [29-chapter relevance and progress map](docs/encyclopedia/study-001.md#chapter-selection-and-progress), [participant motives and liquidity](docs/encyclopedia/mechanics.md#mc-013), [execution rules and measurement](docs/encyclopedia/execution.md#ex-011). E1 mechanisms, practitioner illustrations and E0 transfer questions. |
 | ENC:D34, ST-021-030/036, QM-003/005, RK-003-008 | [Chan Study 002 - Algorithmic Trading](docs/encyclopedia/study-002.md), [selective chapter status and source verification](docs/encyclopedia/study-002.md#complete-contents-and-relevance-classification), [relative strategy, quant and risk entries](docs/encyclopedia/catalog.md). E1 mechanisms and author-reported historical illustrations; GoldEdge efficacy E0. |
 | ENC:D35, PR-015, QM-011–012, RK-010, EX-013 | [Carver Study 003](docs/encyclopedia/study-003.md), [chapter relevance and resumable progress](docs/encyclopedia/study-003.md#complete-contents-and-relevance-classification), [professional methods](docs/encyclopedia/professionals.md), [forecast combination](docs/encyclopedia/quant.md), [risk](docs/encyclopedia/risk.md), [costs](docs/encyclopedia/execution.md). Chapters 1–12 and 15 received deep study; 13–14 selective; E1 synthesis, GoldEdge efficacy/FTMO suitability E0. |
+| ENC:D36–40, QM-013, RM-009/010, EV-013 | [Aronson Study 004](docs/encyclopedia/study-004.md), [chapter classification and resumable progress](docs/encyclopedia/study-004.md#complete-contents-and-relevance-classification), [methodological gap assessment](docs/encyclopedia/study-004-gap-assessment.md), [selection-adjusted inference](docs/encyclopedia/quant.md), [methodology](docs/encyclopedia/methodology.md), [negative case evidence](docs/encyclopedia/evidence.md). Deep, section-led review of high-priority chapters; selective review of medium-priority chapters. E1 methods, one E2 source-reported case and no GoldEdge outcome. |
 | Editorial continuation | [Coverage matrix and remaining work](docs/encyclopedia/coverage.md) |
 
 Use ENC for general learning across the instrument universe. LIT-002 retains its original IDs and historical remit. The new source namespace avoids collisions with its local S/T identifiers. E2 covers the specific published claim; implementations and trading efficacy have separate status.

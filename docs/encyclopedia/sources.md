@@ -172,3 +172,25 @@ See [D43](#d43) and [D44](#d44) for the existing original PBO and DSR records.
 <a id="d77"></a>D77 · Lo and MacKinlay (1990), “When Are Contrarian Profits Due to Stock Market Overreaction?” Cross-autocorrelation can produce apparent contrarian profits. Distinguishes pair lead–lag and own-price reversal. [Author working paper](https://www.nber.org/papers/w2977) · [Article](https://doi.org/10.1093/rfs/3.2.175).
 
 Use the [existing GoldEdge literature index](../../RESEARCH_INDEX.md) for GE-LIT-003/007/008/017–021/025–026 and [D59](#d59) for the value and momentum source. [Study 010 evidence comparison](study-010.md#independent-evidence-and-counterevidence) records access depth and transfer limits.
+
+## Study 011 intermarket sources
+
+<a id="d78"></a>D78 · Ashraf Laïdi, *Currency Trading and Intermarket Analysis*. John Wiley & Sons, copyright 2009, original edition first-print number line. Cloth ISBN 978-0-470-22623-0. Local copy 305 PDF pages and SHA-256 `9ab2824c167c667a24b46d1158884d8a5c4b2b5c4da3e3e46f8bf571edd4ec30`. [Study and extraction limits](study-011.md#edition-completeness-and-review-depth) · [Wiley published contents](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119197911).
+
+<a id="d79"></a>D79 · Andersen, Bollerslev, Diebold & Vega (2007), “Real-Time Price Discovery in Global Stock, Bond and Foreign Exchange Markets.” Five-minute surprise and business-cycle analysis. [Fed author paper](https://www.federalreserve.gov/pubs/ifdp/2006/871/ifdp871.pdf). See GE-LIT-012 for their earlier FX-only study.
+
+<a id="d80"></a>D80 · Gürkaynak, Sack & Swanson (2005), “Do Actions Speak Louder Than Words?” Intraday separation of announced target and expected policy path. [Fed paper](https://www.federalreserve.gov/pubs/feds/2004/200466/200466pap.pdf).
+
+<a id="d81"></a>D81 · Breedon & Ranaldo (2013), “Intraday Patterns in FX Returns and Order Flow” and Wang & Yang (2011), “Housewives of Tokyo versus the Gnomes of Zurich.” Separate evidence for ordinary time-of-day drift and unequal information share in successive trading sessions. [SNB working paper](https://www.snb.ch/fr/publications/research/working-papers/2011/working_paper_2011_04) · [Wang & Yang](https://doi.org/10.1016/j.finmar.2010.08.002).
+
+<a id="d82"></a>D82 · Baur & Lucey (2010), “Is Gold a Hedge or a Safe Haven?”, and Baur & McDermott (2010), “Is Gold a Safe Haven? International Evidence.” Daily gold and equity tail associations vary with base currency and market. [First author paper](https://brianmlucey.com/wp-content/uploads/2011/05/gold_safehavenorhedge_fr.pdf) · [International study](https://www.sciencedirect.com/science/article/abs/pii/S0378426609003343).
+
+<a id="d83"></a>D83 · Ranaldo & Söderlind (2010), “Safe Haven Currencies” and Botman, de Carvalho Filho & Lam (2013), “The Curious Case of the Yen as a Safe Haven Currency.” High-frequency risk co-movement, flow counterevidence and positioning interpretation. [Journal article](https://academic.oup.com/rof/article-abstract/14/3/385/1592162) · [IMF study](https://www.elibrary.imf.org/view/journals/001/2013/228/article-A001-en.xml).
+
+<a id="d84"></a>D84 · Hau & Rey (2006), “Exchange Rates, Equity Prices, and Capital Flows” and Melvin & Prins (2015), “Equity Hedging and Exchange Rates at the London 4 p.m. Fix.” Contemporaneous incomplete-hedging model and event-clock equity-hedge evidence. [Hau & Rey](https://haraldhau.com/RFS2006_HauRey.pdf) · [Melvin & Prins](https://www.sciencedirect.com/science/article/pii/S1386418114000779).
+
+<a id="d85"></a>D85 · Ferraro, Rogoff & Rossi (2015), “Can Oil Prices Forecast Exchange Rates?” Distinguishes observed contemporaneous daily fit from conditional prior-data forecasting and instability. [Author version](https://crei.cat/wp-content/uploads/users/working-papers/Rossi_OilAndExchangeRates2015.pdf).
+
+<a id="d86"></a>D86 · Evans & Lyons (2005), “Do Currency Markets Absorb News Quickly?” Flow and price responses over days give a horizon comparison to immediate jump studies. [NBER paper](https://www.nber.org/papers/w11041).
+
+The [existing literature index](../../RESEARCH_INDEX.md#lit-002--trading-intelligence-reviewed-29-november-2026) preserves GE-LIT-010/012/014/015. The [Study 011 evidence table](study-011.md#independent-evidence) records access depth, sample and applicability. GE-LIT-014 now also has a [final journal article](https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.13306), with a 1999–2019 baseline and a dealer/client cost comparison.

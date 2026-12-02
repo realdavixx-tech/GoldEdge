@@ -171,3 +171,7 @@ Study 008 adds economic interpretations and limits to existing entries; it does 
 ## Study 010 implementation links
 
 [Relative momentum](../study-010-strategy-cards.md#ge-s010-19) extends ST-021 with a normalised peer index and ordinary outright sizing. Carver's [spread and triplet rules](../study-010-strategy-cards.md#ge-s010-28) trade trend or carry in a synthetic multi-leg price. This differs from ST-023's stationary-spread convergence. The [calendar trading card](../study-010-strategy-cards.md#ge-s010-30) routes to same-underlying expiry slope and curvature. [FX and equity leg economics](../study-010-applicability.md#one-target-two-leg-residual-and-three-leg-package) explains what would need to be established for venue and account transfer.
+
+## Study 011 intermarket implementation links
+
+[Laïdi Study 011](../study-011.md) distinguishes joint USD/equity exposure, delayed information and residual convergence. Its [late equity-to-yen card](../study-011-strategy-cards.md#ge-s011-03) gives a stage-gated ST-030 application. [Relative rates](../study-011-strategy-cards.md#ge-s011-05) and [equity hedge timing](../study-011-strategy-cards.md#ge-s011-08) improve causal controls for ST-028 and ST-029. A peer can supply information while only the target instrument is traded. An economic spread requires both legs' execution and an anchor.

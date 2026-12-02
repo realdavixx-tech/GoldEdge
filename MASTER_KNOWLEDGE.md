@@ -5,6 +5,10 @@ Last review: 2026-12-02. Read this first for relevant research, then retrieve on
 
 The [five-strategy FTMO research shortlist](docs/research/FTMO_FIVE_STRATEGIES.md) ranks US100 closing hedge demand first and multiweek gold trend second. It gives executable starting rules for these and three more E0 designs, together with the strongest counterevidence, missing inputs and separate Challenge and funded-account criteria.
 
+The [retail discovery qualifications](docs/research/RETAIL_DISCOVERY_QUALIFICATION.md) found zero gold quote-recovery candidates, narrower usable US100 cash-close coverage, and unresolved gold trend hold and reset coverage. All three stopped before outcome replay.
+
+The separately registered [retail exploratory replays](docs/research/RETAIL_EXPLORATORY_RESULTS.md) found modeled losses under base and stress for US100 closing demand and gold's daily EMA direction. Neither met its threshold for further qualification. Gold quote recovery was discontinued after its zero-candidate audit.
+
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
 - [Frozen research protocol](docs/RESEARCH.md) governs: preregistration, chronological splits, causal features, matched baselines, dependence-aware inference, multiplicity correction, economic hurdles and independent validation.

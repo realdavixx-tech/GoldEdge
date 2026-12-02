@@ -1,0 +1,8 @@
+{
+  "id": "RETAIL-GOLD-TREND-QA-001",
+  "kind": "discovery input qualification",
+  "question": "Can the verified gold archive support 10:30 daily boundaries, full holding-period coverage and causal Prague reset marks?",
+  "inputs": "DATA-CONT-002 discovery manifest and DATA-QA-001 coverage inventory, 2015–2021 only.",
+  "method": "Read only verified timestamps. On discovery weekdays require a strict prior and an on-or-after quote within ten seconds of 10:30 New York. At every in-partition Prague midnight record strict-prior age and first reopening observation when available. Group archived gaps by overnight/weekend reference category and count residual open-time gaps greater than 60 seconds separately. Retain all dates and note that the provider closure calendar is provisional.",
+  "decision_rule": "This timestamp-only audit cannot clear uncertain scheduled closures, historical financing, or fundability. Block historical P&L when full holding coverage or required cost inputs are unresolved."
+}

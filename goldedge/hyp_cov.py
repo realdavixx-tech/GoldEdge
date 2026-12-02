@@ -23,7 +23,7 @@ LATENCY=250
 WINDOW=5000
 
 
-def stamps_for_day(archive,day):
+def stamps_for_day(archive,day,*,source=SOURCE):
     """Bind actual bytes to the QA-verified source; decode timestamp column only."""
     import polars as pl
     start,end=bounds(day)
@@ -31,7 +31,7 @@ def stamps_for_day(archive,day):
     if row["status"] in MISSING:
         return row["status"],[],[]
     require(row["status"]=="saved","Unexpected archive status")
-    path=SOURCE/str(day.year)/str(day)/"ticks.parquet"
+    path=source/str(day.year)/str(day)/"ticks.parquet"
     blob=path.read_bytes()
     require(hashlib.sha256(blob).hexdigest()==row["files"]["ticks.parquet"],"Tick checksum mismatch")
     df=pl.read_parquet(io.BytesIO(blob),columns=["timestamp_utc"])

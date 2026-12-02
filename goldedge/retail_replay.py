@@ -177,15 +177,16 @@ class BracketReplay(Replay):
     execution. Stop gaps remain losses; target fills are capped at the target.
     Mark-to-market remains uncapped conservative liquidation. Entry deadline
     follows PR #95 (decision + entry_window_ms, inclusive). No broker orders.
-    Strictly increasing timestamps only; an index tie-preserving adapter is
-    still needed if the native feed includes same-millisecond updates.
+    The default requires strictly increasing timestamps. Feed-order ties can
+    be enabled for native index quotes and do not advance execution latency.
     """
-    def __init__(self, order, exit_ms, target_distance=None):
+    def __init__(self, order, exit_ms, target_distance=None, *, allow_ties=False):
         super().__init__(order)
         check(type(exit_ms) is int and exit_ms > order.decision_ms
               and order.stop_distance is not None and order.tick_size is not None,
               "Absolute clock, stop and grid required")
         self.exit_ms = exit_ms
+        self.allow_ties = allow_ties
         self.deadline = min(order.decision_ms+order.entry_window_ms,exit_ms-1)
         self.stop_distance = rounded_distance(order.stop_distance,order.tick_size)
         self.target_distance = (None if target_distance is None else
@@ -197,7 +198,8 @@ class BracketReplay(Replay):
         self.event("exit_request",t,reason=reason)
 
     def step(self, q):
-        check(self.last_ts is None or q.ts > self.last_ts,
+        check(self.last_ts is None or q.ts > self.last_ts
+              or (self.allow_ties and q.ts == self.last_ts),
               "Nonchronological bracket quote")
         self.last_ts = q.ts
         if self.expired or self.exit is not None:

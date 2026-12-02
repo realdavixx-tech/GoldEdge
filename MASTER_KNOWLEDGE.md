@@ -7,6 +7,8 @@ The [five-strategy FTMO research shortlist](docs/research/FTMO_FIVE_STRATEGIES.m
 
 The [retail discovery qualifications](docs/research/RETAIL_DISCOVERY_QUALIFICATION.md) found zero gold quote-recovery candidates, narrower usable US100 cash-close coverage, and unresolved gold trend hold and reset coverage. All three stopped before outcome replay.
 
+The separately registered [retail exploratory replays](docs/research/RETAIL_EXPLORATORY_RESULTS.md) found modeled losses under base and stress for US100 closing demand and gold's daily EMA direction. Neither met its threshold for further qualification. Gold quote recovery was discontinued after its zero-candidate audit.
+
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
 - [Frozen research protocol](docs/RESEARCH.md) governs: preregistration, chronological splits, causal features, matched baselines, dependence-aware inference, multiplicity correction, economic hurdles and independent validation.

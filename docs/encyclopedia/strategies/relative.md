@@ -56,6 +56,8 @@
 
 **Carver Study 003.** Relative-value and carry returns can have negative skew: small regular gains may be compensation for rare relation breaks or liquidity/funding shocks. Carver's generalized framework can size a mean-reversion forecast, but his trend-following stop, skew assumptions and return expectations are not a default exit or risk model for a convergence trade. Define the anchor, maximum holding time and break condition separately ([D35](../sources.md#d35), ch. 2, pp. 36–45; ch. 9, pp. 139–147; [Study 003](../study-003.md)).
 
+**Study 012.** A stable spread can narrow solely because its hedge leg moves. Estimate each leg's response after the decision separately, and compare the net standalone target to a costed and concurrently marked pair. Chan Ex. 3.6 illustrates why backtest return weights must be reconciled with hedge sizing. CJP separates distinct entry and exit decisions. [One-leg comparison and executable pair](../study-012-strategy-cards.md#ge-s012-01) · [Separate entry and liquidation](../study-012-strategy-cards.md#ge-s012-04) · [Mixed independent results](../study-012.md#independent-evidence).
+
 <a id="st-024"></a>
 
 ### ST-024 · Value tilt / fundamental relative value

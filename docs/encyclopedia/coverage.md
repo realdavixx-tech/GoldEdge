@@ -28,7 +28,9 @@ Edition 1, 2 December 2026. **Developed** means a bounded module offers operatio
 | Bonds/rates, credit, ETF creation/redemption, corporate event arbitrage, OTC options, alternative data | Outstanding as dedicated specialist modules | MC map provides prerequisite definitions only | Build duration/convexity, key-rate hedging, credit spread/default risk, merger/basis event trees and dated implementation assumptions. |
 | Advanced execution, portfolio construction and derivatives | Outstanding as specialist treatments | EX/RK/DV foundations | Venue-level queue modeling, stochastic control, nonlinear cross-impact, vol surface arbitrage constraints, variance replication and collateral netting. |
 
-## Continuation sequence for authors, not a trading agenda
+## Optional reference work for specific future questions
+
+[Study 012](study-012.md) is the last planned book study, with curriculum completion contingent on its independent review and approval. The areas below remain optional reference work. Discovery starts from the [mechanism index](STRATEGY_MECHANISM_INDEX.md) and [Astra handoff](ASTRA_DISCOVERY_HANDOFF.md).
 
 1. **Catalog editorial pass.** For each existing ID attach deeper original formula or contract documentation where current source is a handbook index. Write small *synthetic* reference examples for seed, missing, zero, tie and timestamp cases. Preserve conflicting vendor conventions explicitly. Deliverable: reviewed formula citations and worked-example table.
 2. **Venue and instrument volumes.** Start with exchange rulebooks, official OTC descriptions and clearing documents. Identify clock, trading unit, admissible orders, exercise/settlement, collateral and data-field availability. Publish one comparison matrix per asset class with dated citations and no market outcomes from the reserved interval.

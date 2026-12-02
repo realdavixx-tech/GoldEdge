@@ -4,6 +4,8 @@ Edition 1 · 2 December 2026. A general reference across instruments, trading st
 
 | I want to understand… | Read |
 |---|---|
+| Which distinct mechanisms, evidence and readiness gates should guide strategy discovery? | [Consolidated mechanism index](STRATEGY_MECHANISM_INDEX.md) · [Astra discovery handoff](ASTRA_DISCOVERY_HANDOFF.md) |
+| How to tell whether a target or only its hedge corrects, and what execution the model assumes | [Study 012](study-012.md) · [Strategy matrix](study-012-strategy-matrix.md) · [Implementation cards](study-012-strategy-cards.md) · [Current data and FTMO fit](study-012-applicability.md) |
 | A named strategy, its normal use, entry/exit, required data, failure modes and falsifiable comparator | [Strategy catalog](strategies/README.md) |
 | The formula, lag, redundancy or meaning of an indicator | [Indicator catalog](indicators/README.md) |
 | Instrument differences, price formation, chart representations and auction terminology | [Market mechanics](mechanics.md) · [MC-017 expected-return decomposition](mechanics.md#mc-017) · [Derivatives](derivatives.md) |

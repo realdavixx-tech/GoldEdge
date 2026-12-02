@@ -1,5 +1,14 @@
 # GoldEdge next-session checkpoint | 2026-12-01
 This replaces the earlier archive-stage handoff; Git history and RESEARCH_JOURNAL.md retain prior states.
+
+## Study 012 · Resumable discovery transition · 2026-12-02
+
+The final planned book study is documented and pending independent review and approval. On approval, record the planned book program complete and use the [Astra discovery handoff](encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) and [consolidated mechanism index](encyclopedia/STRATEGY_MECHANISM_INDEX.md). Other books remain references. Resume source review from the [two edition and chapter audits](encyclopedia/study-012.md#source-verification-and-access) and [GE-S012-01–10](encyclopedia/study-012-strategy-matrix.md). The key unresolved source areas are the damaged parts of the CJP scan and incomplete author execution/model details. Neither blocks use of the verified excerpts or implementation comparisons. Draft work changes documentation only. No strategy is selected.
+
+Read [the newer readiness snapshot](encyclopedia/study-012-applicability.md#readiness-as-of-2-december-2026) before using any clock: London FX inconclusive, 0/7 annual overall gates passed, and US100 technical report inconclusive. The separate technical qualification workstream owns those records and remediation. Gold's earlier bounded QA and US500's sample-only status remain separately scoped. Do not start price replay, alter schedules, assume concurrent-position or passive-fill support, or reopen HYP-002/HYP-004. Prospective discovery is a new separately authorized assignment under the [frozen protocol](RESEARCH.md).
+
+## Earlier checkpoints
+
 - DATA-CONT-002 attempt 44abfe93-04b1-45c2-988c-42307e33be72: 299464400 ticks, 2557 calendar days, 2176 saved, 381 empty accounted for; no pending. Technical QA passed; all four QA report hashes matched per operator. Descriptive use only, trading suitability inconclusive. See docs/QA_QUALIFICATION_REVIEW.md.
 - BEHAV-001 attempt f1a402ad-20b5-4db2-b0f4-e5ce0e2f4717 completed, report hash matched per operator. See RESEARCH_INDEX.md, journal and docs/BEHAV_001.md. No profitable edge.
 - BT-001 A–D implemented; PR35 merged per operator and docs on main. Jan 7–13 2019 flat integration passed: 516659 ticks, 2016 decisions, zero submitted orders, .978943s. Local report local/bt-001/smoke/3868c799-0b8d-4fd2-a2e6-e6913528234c/report.json; reported SHA256 7b6a26e66d51e8badb8cd62dc534b67056cb8af4cabb86d6d21366ef1e6b8211; code hash 2c9f1b1500a82449ff531b9a4888c691cae10572f2294157701f29e5b9d497cd. Independent remote local-file verification unavailable; exact regression count not supplied (111 expected).

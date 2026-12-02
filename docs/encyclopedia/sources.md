@@ -194,3 +194,23 @@ Use the [existing GoldEdge literature index](../../RESEARCH_INDEX.md) for GE-LIT
 <a id="d86"></a>D86 · Evans & Lyons (2005), “Do Currency Markets Absorb News Quickly?” Flow and price responses over days give a horizon comparison to immediate jump studies. [NBER paper](https://www.nber.org/papers/w11041).
 
 The [existing literature index](../../RESEARCH_INDEX.md#lit-002--trading-intelligence-reviewed-29-november-2026) preserves GE-LIT-010/012/014/015. The [Study 011 evidence table](study-011.md#independent-evidence) records access depth, sample and applicability. GE-LIT-014 now also has a [final journal article](https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.13306), with a 1999–2019 baseline and a dealer/client cost comparison.
+
+## Study 012 strategy and execution sources
+
+<a id="d87"></a>D87 · Ernest P. Chan (2021), *Quantitative Trading*, 2nd ed. Wiley Trading. Hardback ISBN 9781119800064 and ePDF 9781119800088. Confirmation and qualified examples in [Study 012](study-012.md#source-verification-and-access). See D34 for his separate 2013 book. [Wiley](https://www.wiley.com/en-us/quantitative-trading-how-to-build-your-own-algorithmic-trading-business-revised-edition-2nd-edition-p-9781119800064).
+
+<a id="d88"></a>D88 · Álvaro Cartea, Sebastian Jaimungal & José Penalva (2015), *Algorithmic and High-Frequency Trading*. Cambridge University Press. Hardcover ISBN 9781107091146. [Cambridge contents](https://assets.cambridge.org/97811070/91146/frontmatter/9781107091146_frontmatter.pdf) · [Scan quality and reviewed sections](study-012.md#source-verification-and-access).
+
+<a id="d89"></a>D89 · Rad, Low & Faff (2016), “The Profitability of Pairs Trading Strategies: Distance, Cointegration and Copula Methods.” Cost comparison and temporal deterioration in U.S. equities. [Author paper](https://randlow.github.io/2016_QF_PairsTrading.pdf). See [LIT-002 S10/11](../research/lit-002/empirical.md#s10--relative-value-convergence) for Gatev et al. and Do–Faff.
+
+<a id="d90"></a>D90 · Avellaneda & Lee (2010), “Statistical Arbitrage in the US Equities Market.” ETF and PCA residuals, modeled costs and time variation. [Author paper](https://math.nyu.edu/~avellane/AvellanedaLeeStatArb20090616.pdf).
+
+<a id="d91"></a>D91 · Leung & Li (2015), “Optimal Mean Reversion Trading with Transaction Costs and Stop-Loss Exit.” OU optimal entry and exit, conditional theory. [Author paper](https://arxiv.org/abs/1411.5062).
+
+<a id="d92"></a>D92 · Khandani & Lo (2011), “What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data.” Unwind and liquidity risk in the 2007 equity sample. [Author paper](https://web.mit.edu/~alo/www/Papers/august07b_2.pdf).
+
+<a id="d93"></a>D93 · Gould & Bonart (2016), “Queue Imbalance as a One-Tick-Ahead Price Predictor in a Limit Order Book.” Ten Nasdaq stocks, next price move. [Author paper](https://arxiv.org/abs/1512.03492). See [LIT-002 S07](../research/lit-002/empirical.md#s07--order-book-imbalance) for Cont et al.
+
+<a id="d94"></a>D94 · Cartea, Donnelly & Jaimungal (2018), “Enhancing Trading Strategies with Order Book Signals.” Book depth and historical passive posting/mark analysis, 2014 Nasdaq split. [Accepted author manuscript](https://kclpure.kcl.ac.uk/ws/files/115267447/Enhancing_Trading_Strategies_CARTEA_Accepted_24_Jan_18_GREEN_AAM.pdf).
+
+<a id="d95"></a>D95 · Heston & Sadka (2008), “Seasonality in the Cross-Section of Stock Returns.” Same-month relative equity returns. [Original paper](https://doi.org/10.1016/j.jfineco.2007.02.003). [Study 012 comparison](study-012.md#independent-evidence).

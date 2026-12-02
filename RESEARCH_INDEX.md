@@ -125,3 +125,7 @@ The [original operator result](docs/research/HYP_004_RESULTS.md) remains availab
 ## Trading knowledge · Study 009
 
 Retrieve [chapter coverage and synthesis](docs/encyclopedia/study-009.md), [FML-001–017](docs/encyclopedia/study-009-methodology-matrix.md), [GoldEdge applicability and Astra guidance](docs/encyclopedia/study-009-applicability.md) and [D61–D69](docs/encyclopedia/sources.md#study-009-financial-machine-learning-sources). [RM-012](docs/encyclopedia/methodology.md#rm-012) covers event timing.
+
+## Trading knowledge · Study 010
+
+[Verified source and evidence synthesis](docs/encyclopedia/study-010.md) · [30 strategy IDs and published results](docs/encyclopedia/study-010-strategy-matrix.md) · [Rule reconstruction and equation discrepancies](docs/encyclopedia/study-010-strategy-cards.md) · [CFD/FTMO and data readiness](docs/encyclopedia/study-010-applicability.md) · [Astra handoff](docs/encyclopedia/study-010-astra-handoff.md). Source [D70](docs/encyclopedia/sources.md#d70) binds the locally checked edition. [EV-023/024](docs/encyclopedia/evidence.md#ev-023) capture the execution and relative-value boundaries. Reference IDs GE-S010-01–30 are literature retrieval IDs. No experimental registration, attempt hash or local directional result applies. Preserve the existing negative records and restricted partitions.

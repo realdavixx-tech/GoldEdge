@@ -10,6 +10,7 @@ Edition 1 · 2 December 2026. A general reference across instruments, trading st
 | Holding horizons, discretionary charting and trade management | [Trading styles](styles.md) |
 | Execution, transaction costs, risk budgets or diversification | [Institutional execution](execution.md) · [Portfolio and risk](risk.md) |
 | Regimes, statistical arbitrage, factors, ML or model evaluation | [Quantitative methods](quant.md) · [Research methodology](methodology.md) |
+| Financial ML labels, event clocks, dependency, validation and incremental net value | [López de Prado Study 009](study-009.md) · [Methodology matrix](study-009-methodology-matrix.md) · [Astra handoff](study-009-applicability.md) |
 | Falsifiable trading claims, sampling uncertainty, multiple testing and data-mining bias | [Aronson Study 004 and chapter progress](study-004.md) · [Quantitative methods](quant.md) · [Methodological gap assessment](study-004-gap-assessment.md) |
 | Parameter optimization, walk-forward tests, performance drift and strategy retirement | [Pardo Study 005 and chapter progress](study-005.md) · [Separate methodological gap assessment](study-005-gap-assessment.md) · [QM-014](quant.md#qm-014) · [RM-011](methodology.md#rm-011) |
 | Systematic strategy families, indicator math, adaptive methods and intraday source limits | [Kaufman Study 006, chapter status and strategy matrix](study-006.md) · [GoldEdge applicability assessment](study-006-applicability.md) · [TSI](indicators/oscillators.md#in-045) · [KAMA/ER](indicators/trend.md#in-004) |

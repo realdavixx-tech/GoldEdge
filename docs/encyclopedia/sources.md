@@ -130,3 +130,25 @@ Search exposure note, 29 November 2026. Date-restricted bibliographic searches a
 <a id="d59"></a>D59 · Clifford S. Asness, Tobias J. Moskowitz and Lasse H. Pedersen, “Value and Momentum Everywhere,” *The Journal of Finance* 68(3), 2013, pp. 929–985, DOI 10.1111/jofi.12021. Reports value and momentum premia across eight markets/asset classes, a common factor structure and negative value–momentum correlation in the studied samples. Cross-asset historical diversification does not guarantee independent intraday CFD paths. [DOI](https://doi.org/10.1111/jofi.12021).
 
 <a id="d60"></a>D60 · Werner F. M. De Bondt and Richard Thaler, “Does the Stock Market Overreact?,” *The Journal of Finance* 40(3), 1985, pp. 793–805, DOI 10.1111/j.1540-6261.1985.tb05004.x. Uses long-horizon portfolio formation and monthly U.S. stock returns to test a specific overreaction/reversal proposition. This supports neither a universal behavioral explanation nor intraday mean reversion. [DOI](https://doi.org/10.1111/j.1540-6261.1985.tb05004.x).
+
+## Study 009 financial machine learning sources
+
+<a id="d61"></a>D61 · Marcos López de Prado, *Advances in Financial Machine Learning*, John Wiley & Sons, 2018, first edition. EPUB ISBN 978-1-119-48210-9, hardcover 978-1-119-48208-6, ePDF 978-1-119-48211-6. Local copyright matter and complete navigation checked against Wiley. The reflowable EPUB has no native print page map. Selected equations and code images were inspected separately from UTF-8 prose. See [source verification and chapter map](study-009.md#source-and-navigation). [Wiley edition record](https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/finance-investments-special-topics-13fiz/advances-in-financial-machine-learning-978-1-119-48208-6) · [Wiley print contents](https://www.wiley.com/en-ca/Advances%2Bin%2BFinancial%2BMachine%2BLearning-p-9781119482086).
+
+<a id="d62"></a>D62 · Varma and Simon (2006), *BMC Bioinformatics* 7:91. Simulated classifier selection shows optimism from choosing parameters and estimating performance with the same CV. Nesting reduces that bias for the evaluated procedure under the simulation. Financial dependence, researcher reuse and costs were outside the study. [Primary paper](https://doi.org/10.1186/1471-2105-7-91).
+
+<a id="d63"></a>D63 · Bergmeir, Hyndman and Koo (2018), *Computational Statistics & Data Analysis* 120, pp. 70–83. Their validity result for standard K-fold concerns purely autoregressive forecasts with uncorrelated model errors. Simulations and an illustration do not establish applicability to overlapping event labels. [Author paper](https://robjhyndman.com/papers/cv-wp.pdf).
+
+<a id="d64"></a>D64 · Hosking (1981), *Biometrika* 68(1), pp. 165–176. Defines the infinite fractional backshift expansion and properties under stationary fractional ARIMA assumptions. A finite feature implementation and its prediction utility require separate evaluation. [Primary paper](https://doi.org/10.1093/biomet/68.1.165).
+
+<a id="d65"></a>D65 · Strobl, Boulesteix, Kneib, Augustin and Zeileis (2008), *BMC Bioinformatics* 9:307. Simulation and application illustrate how correlation and unconditional permutation change random forest importance. The conditional proposal has its own estimation and interpretation assumptions. [Primary paper](https://doi.org/10.1186/1471-2105-9-307).
+
+<a id="d66"></a>D66 · Gu, Kelly and Xiu (2020), *Review of Financial Studies* 33(5), pp. 2223–2273. Models of monthly U.S. equities used 1957–1974 training, 1975–1986 validation and 1987–2016 out-of-sample evaluation. The authors report predictive gains for nonlinear approaches in their setting. Different horizon, predictors, costs and execution constrain transfer. [Primary paper](https://doi.org/10.1093/rfs/hhaa009).
+
+<a id="d67"></a>D67 · Welch and Goyal (2008), *Review of Financial Studies* 21(4), pp. 1455–1508. Conventional aggregate equity premium predictors were generally unstable and performed poorly relative to historical-mean forecasts out of sample. This is adjacent negative evidence on benchmark and temporal instability, not a replication of D66. [Primary paper](https://doi.org/10.1093/rfs/hhm014).
+
+<a id="d68"></a>D68 · Brown, Durbin and Evans (1975), *JRSS Series B* 37(2), pp. 149–163. Recursive-residual CUSUM and CUSUM-of-squares tests assess regression constancy under stated assumptions. They do not turn an alert into a tradable forecast. [Primary paper](https://doi.org/10.1111/j.2517-6161.1975.tb01532.x).
+
+<a id="d69"></a>D69 · Andersen and Bondarenko (2014), *Journal of Financial Markets* 17, pp. 1–46. Their E-mini analysis challenges VPIN's short-run volatility prediction and timing as a Flash Crash warning. Activity accounts for much of the apparent relation in that analysis. This does not evaluate a CFD quote proxy. [Primary paper](https://doi.org/10.1016/j.finmar.2013.05.005).
+
+See [D43](#d43) and [D44](#d44) for the existing original PBO and DSR records.

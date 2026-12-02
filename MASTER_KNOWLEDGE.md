@@ -1,5 +1,5 @@
 # GoldEdge Master Knowledge
-Last review: 2026-12-01. Read this first for relevant research, then retrieve only the supporting entries in [RESEARCH_INDEX.md](RESEARCH_INDEX.md). This is version-controlled external memory, not model retraining or execution authorization.
+Last review: 2026-12-02. Read this first for relevant research, then retrieve only the supporting entries in [RESEARCH_INDEX.md](RESEARCH_INDEX.md). This is version-controlled external memory, not model retraining or execution authorization.
 
 ## Established principles
 - Evidence over reputation. Separate theoretical mechanisms, practitioner opinion, published evidence and local observations. Preserve contradictions, failures and uncertainty.
@@ -18,11 +18,14 @@ Last review: 2026-12-01. Read this first for relevant research, then retrieve on
 | GE-MKT-005 | London/NY overlap has relatively high fresh-quote coverage | E3 provisional schedule and feed-specific |
 | GE-MKT-008 | HYP-002 reversal and continuation rejected; small midpoint effect overwhelmed by modeled costs | E3 negative discovery, not general market impossibility |
 | GE-STAT-001 | Control search bias, temporal dependence and leakage | E1/E2; protocol, not strategy evidence |
+| GE-STAT-002 | Control selection optimism and interpret resampled inference conditionally | E1 methods synthesis/E2 source case only; no GoldEdge edge or protocol change |
 | GE-LIT-001–007 | Initial literature on intraday behavior, momentum, volatility, macro news and negative technical-rule evidence | E2 reported publications; access limitations, transfer untested |
 
 **Education checkpoint.** [Chan Study 002](docs/encyclopedia/study-002.md) verified the owner-provided Wiley 2013 copy and selectively studied all eight high-priority chapters. Mechanisms are E1 under stated assumptions; the book reports historical examples, not current or GoldEdge profitability. No market data or experiments were accessed for the study.
 
 **Education checkpoint.** [Carver Study 003](docs/encyclopedia/study-003.md) verified the local 2015 Harriman House publication and complete contents. Chapters 1–12 and 15 received deep, mechanism-focused study; Chapters 13–14 received the planned selective pass. Appendices B/D supplied targeted formulas; other appendices and back matter are deferred. The risk framework is not a path-dependent funded-account control. PR #77 (Chan Study 002) is merged. No market data or experiments were accessed for this reading.
+
+**Education checkpoint.** [Aronson Study 004](docs/encyclopedia/study-004.md) verified the local Wiley 2007 title/copyright pages, ISBN and complete contents; no numbered edition is stated. High-priority Chapters 1, 3–6 and 8–9 received deep, section-led review, while Chapters 2 and 7 received selective review. A scanned PDF prevented automated extraction/OCR verification; sampled formulas, figures and tables were checked visually. The separate [methodological gap assessment](docs/encyclopedia/study-004-gap-assessment.md) distinguishes already-frozen controls from future proposals and does not change `docs/RESEARCH.md`. Aronson's 6,402-rule case is E2 in its 1980–2005 sample, not a GoldEdge result. No GoldEdge market data, backtest, reserved partition or worker was used or changed; HYP-002 and HYP-004 remain rejected and closed.
 
 Local findings reflect operator-supplied outputs and hash checks, not remote inspection of the local archive or SQLite. See [index](RESEARCH_INDEX.md) for evidence and attempt IDs. No E4/E5 strategy finding, no demonstrated profitable strategy, no FTMO/deployment approval.
 

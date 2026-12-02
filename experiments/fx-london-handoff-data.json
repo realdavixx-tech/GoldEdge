@@ -1,0 +1,27 @@
+{
+  "id": "FX-LONDON-DATA-001",
+  "kind": "discovery-only headless data acquisition and timestamp qualification",
+  "question": "Do Dukascopy EURUSD, GBPUSD and USDJPY bid/ask tick timestamps support the fixed London handoff observation and trading clocks in every discovery year?",
+  "inputs": "Dukascopy hourly BI5 ticks for EURUSD, GBPUSD and USDJPY, 2015-01-01 through 2021-12-31 only; weekdays retained without holiday deletion; London collection window 06:55-09:35 Europe/London.",
+  "method": "Download only legacy direct hourly BI5 intervals intersecting the London collection window. Preserve source bytes and SHA-256, decode big-endian timestamp/ask/bid/ask-volume/bid-volume records, compare EURUSD samples against existing JForex exports, and convert validated in-window quotes to the existing UTC tick Parquet schema. Run timestamp-only boundary freshness, cross-instrument synchronization, missing-gap, entry/exit availability and annual coverage diagnostics. Use Europe/London historical timezone rules. No return, direction, signal, spread ranking or strategy calculation.",
+  "decision_rule": "Retain every weekday in the denominator. A year passes only at 95% or greater joint readiness, requiring all three pairs to have quotes no older than 10 seconds at 07:00 and 08:00 London, cross-instrument quote-time skew no greater than 10 seconds, and first post-08:00 quotes within the fixed 250 ms plus 5 second service window. Among joint-ready days, require at least 99% availability of the EURUSD 09:30 exit quote proxy, matching the existing timing qualification gate. Missing, stale, unsynchronized or incomplete dates fail readiness. Preserve all failures and do not inspect directional outcomes. Data qualification does not establish execution quality, profitability or deployment suitability.",
+  "source": "Dukascopy legacy direct hourly BI5 endpoint, historically served under datafeed.dukascopy.com/datafeed; official export guide https://wiki.dukascopy.com/en/development/data-export/",
+  "authorization": "Operator-confirmed authorization for the intended automated historical acquisition and private local archival, stated 2026-12-01; no independent legal opinion. Do not repeat the permission investigation unless a material restriction or conflicting term is discovered.",
+  "timezone_database": "IANA files from pinned Python tzdata 2026.6, loaded from the package on all platforms.",
+  "partition": "2015-2021 discovery only; 2022-2023 walk-forward, 2024-2026 sealed evaluation, and 2027+ reserve are prohibited.",
+  "collection": {
+    "timezone": "Europe/London",
+    "start_local": "06:55",
+    "end_local_exclusive": "09:35",
+    "observation_start_local": "07:00",
+    "observation_end_local": "08:00",
+    "trading_start_local": "08:00",
+    "trading_end_local": "09:30",
+    "max_quote_age_ms": 10000,
+    "latency_ms": 250,
+    "service_window_ms": 5000,
+    "max_internal_gap_flag_ms": 60000,
+    "weekdays_only": true,
+    "holiday_exclusions": []
+  }
+}

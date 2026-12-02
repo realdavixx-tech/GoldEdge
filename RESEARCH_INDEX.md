@@ -5,6 +5,8 @@ Last review 2026-12-02. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Det
 
 [Five retail FTMO strategy designs](docs/research/FTMO_FIVE_STRATEGIES.md) cover US100 closing demand, gold trend, gold quote recovery, bellwether earnings misses and Treasury auction surprises. The [retail discovery qualification](docs/research/RETAIL_DISCOVERY_QUALIFICATION.md) records the first three pre-replay decisions and attributes the two overlapping designs to PR #94.
 
+[Retail exploratory results](docs/research/RETAIL_EXPLORATORY_RESULTS.md) preserve two negative modeled discovery studies and the US100 benchmark comparisons. Quote recovery is discontinued.
+
 [Chan and Cartea et al.](docs/encyclopedia/study-012.md) add a worked one-leg residual precedent, per-asset error correction and timing/cost checks. Retrieve [GE-S012-01–10](docs/encyclopedia/study-012-strategy-matrix.md), [implementation cards](docs/encyclopedia/study-012-strategy-cards.md), [D87–D95](docs/encyclopedia/sources.md#study-012-strategy-and-execution-sources) and [EV-026/027](docs/encyclopedia/evidence.md#ev-026). [Applicability](docs/encyclopedia/study-012-applicability.md) has the newer FX/US100 technical status and verified CFD terms. [Consolidated mechanisms](docs/encyclopedia/STRATEGY_MECHANISM_INDEX.md) and [Astra handoff](docs/encyclopedia/ASTRA_DISCOVERY_HANDOFF.md) route through all twelve studies, including closed designs and validation rules. Pending independent review and approval, this is the final planned book study.
 
 ## Trading knowledge · Study 008

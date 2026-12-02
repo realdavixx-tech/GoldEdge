@@ -11,6 +11,7 @@ Edition 1 · 2 December 2026. A general reference across instruments, trading st
 | Execution, transaction costs, risk budgets or diversification | [Institutional execution](execution.md) · [Portfolio and risk](risk.md) |
 | Regimes, statistical arbitrage, factors, ML or model evaluation | [Quantitative methods](quant.md) · [Research methodology](methodology.md) |
 | Falsifiable trading claims, sampling uncertainty, multiple testing and data-mining bias | [Aronson Study 004 and chapter progress](study-004.md) · [Quantitative methods](quant.md) · [Methodological gap assessment](study-004-gap-assessment.md) |
+| Parameter optimization, walk-forward tests, performance drift and strategy retirement | [Pardo Study 005 and chapter progress](study-005.md) · [Separate methodological gap assessment](study-005-gap-assessment.md) · [QM-014](quant.md#qm-014) · [RM-011](methodology.md#rm-011) |
 | Professional methods, psychology and differences between education and evidence | [Professional register](professionals.md) · [Behavioral finance](behavior.md) |
 | What already failed, what is contradictory and what remains untested | [Evidence ledger](evidence.md) · [Original LIT-002 negative record](../research/lit-002/negative.md) |
 | How urgency, informed flow and venue design affect execution and price discovery | [Harris Study 001 and chapter checkpoint](study-001.md) · [Trading motives and immediacy](mechanics.md#mc-013) |

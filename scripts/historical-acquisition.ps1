@@ -3,7 +3,9 @@ param(
     [string]$Action = "status",
     [ValidateSet("all", "fx-london", "us100")]
     [string]$Workstream = "all",
-    [switch]$RetryMissing
+    [switch]$RetryMissing,
+    [ValidateSet("paced", "adaptive")]
+    [string]$Mode = "paced"
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,6 +38,9 @@ if ($Action -eq "preflight" -and (Test-Path -LiteralPath $jforexReference)) {
 }
 if ($RetryMissing) {
     $arguments += "--retry-missing"
+}
+if ($Action -in @("start", "resume")) {
+    $arguments += @("--mode", $Mode)
 }
 
 if ($Action -in @("start", "resume")) {

@@ -4,6 +4,7 @@ import json
 import lzma
 from datetime import UTC, datetime, timedelta
 import os
+import socket
 import struct
 import tempfile
 import unittest
@@ -16,7 +17,7 @@ from goldedge.historical_acquisition import (
     fx_units, historical_zone, obtain_interval, interval, plan_for, RunLock,
     qualify_us100, _retry_delay, run_recoverable_workstream, _compact_qa_summary,
     second_tuesday, us100_units, RestrictionError, StopFileEvent,
-    request_acquisition_pause,
+    request_acquisition_pause, acquisition_heartbeat, _SocketDeadline, EndpointError,
 )
 
 
@@ -240,6 +241,8 @@ class HistoricalAcquisitionTests(unittest.TestCase):
                 return result
             def isclosed(self):
                 return self.closed
+            def close(self):
+                self.closed = True
             def getheader(self, _name):
                 return None
 
@@ -247,9 +250,10 @@ class HistoricalAcquisitionTests(unittest.TestCase):
             def __init__(self, *_args, **_kwargs):
                 self.sock = None
                 self.requests = []
+            def connect(self):
+                self.sock = FakeSocket()
             def request(self, method, path, body=None, headers=None):
                 self.requests.append((method, path, body, headers))
-                self.sock = FakeSocket()
             def getresponse(self):
                 return FakeHTTPResponse()
             def close(self):
@@ -283,12 +287,18 @@ class HistoricalAcquisitionTests(unittest.TestCase):
                 return b""
             def isclosed(self):
                 return True
+            def close(self):
+                pass
             def getheader(self, name):
                 return "https://example.net/data" if name == "Location" else None
 
         class FakeConnection:
             sock = None
             def __init__(self, *_args, **_kwargs):
+                pass
+            def connect(self):
+                self.sock = self
+            def settimeout(self, _timeout):
                 pass
             def request(self, *_args, **_kwargs):
                 pass
@@ -301,8 +311,70 @@ class HistoricalAcquisitionTests(unittest.TestCase):
         request = __import__("urllib.request", fromlist=["Request"]).Request(
             "https://www.dukascopy.com/datafeed/EURUSD/2015/01/10/08h_ticks.bi5")
         with patch("goldedge.historical_acquisition.http.client.HTTPSConnection", FakeConnection):
-            with self.assertRaisesRegex(URLError, "left the approved"):
+            with self.assertRaisesRegex(URLError, "Unexpected BI5 redirect"):
                 transport(request, timeout=30)
+
+    def test_deadline_interrupts_socket_read(self):
+        first, second = socket.socketpair()
+        with first, second:
+            # On Winsock a pending select can complete at its bounded idle timeout.
+            first.settimeout(0.2)
+            deadline = _SocketDeadline(first, 0.05)
+            try:
+                try:
+                    self.assertEqual(first.recv(1), b"")
+                except (ConnectionError, TimeoutError):
+                    pass
+                self.assertTrue(deadline.expired.is_set())
+            finally:
+                deadline.close()
+
+    def test_heartbeat_reports_active_requests_before_first_completion(self):
+        controller = AdaptiveRequestController(worker_cap=2)
+        controller.acquire(interval_id="EURUSD|2015-02-10|08")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with acquisition_heartbeat(root, controller, ["fx-london"], "adaptive"):
+                live = json.loads((root / "acquisition-live.json").read_text())
+                self.assertTrue(live["running"])
+                self.assertEqual(live["active_requests"][0]["interval"], "EURUSD|2015-02-10|08")
+                self.assertEqual(live["verified_intervals_per_second"], 0)
+            self.assertFalse(json.loads((root / "acquisition-live.json").read_text())["running"])
+
+    def test_429_cooldown_survives_restart_and_pause(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cooldown = root / "provider-cooldown.json"
+            controller = AdaptiveRequestController(worker_cap=4, cooldown_path=cooldown)
+            started = controller.acquire()
+            controller.complete(started, status=429, outcome="retryable", retry_after=600)
+            fresh = AdaptiveRequestController(worker_cap=4, paced=True, cooldown_path=cooldown)
+            live = fresh.snapshot()
+            self.assertGreater(live["provider_cooldown_seconds_remaining"], 590)
+            self.assertFalse(live["stall_detected"])
+            stop = StopFileEvent(request_acquisition_pause(root))
+            with self.assertRaisesRegex(RuntimeError, "checkpoint was requested"):
+                fresh.acquire(stop)
+
+    def test_insecure_redirect_is_recorded_and_stops_both_workstreams(self):
+        requests = []
+
+        def redirect(request, timeout):
+            requests.append(request.full_url)
+            raise EndpointError(301, "http://datafeed.dukascopy.com")
+
+        controller = AdaptiveRequestController(worker_cap=2)
+        row = interval("EURUSD", "2015-02-10", 8)
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(RestrictionError, "Unexpected BI5 redirect"):
+                obtain_interval(row, Path(folder), opener=redirect, controller=controller)
+        self.assertEqual(len(requests), 1)
+        self.assertTrue(requests[0].startswith("https://datafeed.dukascopy.com/"))
+        live = controller.snapshot()
+        self.assertEqual(live["status_counts"], {"301": 1})
+        self.assertEqual(live["retries"], 0)
+        self.assertIn("http://datafeed.dukascopy.com", live["last_failure"]["detail"])
+        self.assertTrue(controller.restricted)
 
     def test_automatic_resume_uses_bounded_backoff_and_stops_after_recovery(self):
         calls, delays = [], []

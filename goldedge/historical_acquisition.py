@@ -7,6 +7,7 @@ import csv
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from datetime import UTC, date, datetime, time as dtime, timedelta
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
@@ -52,6 +53,11 @@ PARSER_VERSION = 1
 AUTO_RESUME_ROUNDS = 5
 AUTO_RESUME_BACKOFF_BASE_SECONDS = 60
 AUTO_RESUME_BACKOFF_MAX_SECONDS = 300
+BI5_ENDPOINT = "https://datafeed.dukascopy.com/datafeed"
+REQUEST_DEADLINE_SECONDS = 30
+READ_IDLE_SECONDS = 3
+HEARTBEAT_SECONDS = 2
+RATE_WINDOW_SECONDS = 60
 UNRESOLVED_SOURCE_STATES = ("not_found_unverified", "empty_response_unverified", "invalid_payload")
 UTC_START = DISCOVERY_START
 UTC_END = DISCOVERY_END
@@ -78,6 +84,14 @@ class RestrictionError(RuntimeError):
 
 class WorkstreamStopped(RuntimeError):
     """A shared stop signal requested a safe acquisition checkpoint."""
+
+
+class EndpointError(URLError):
+    """The provider redirected outside the approved HTTPS endpoint."""
+
+    def __init__(self, status, target):
+        super().__init__(f"Unexpected BI5 redirect (HTTP {status}) to {target}")
+        self.status = status
 
 
 class StopFileEvent:
@@ -128,36 +142,68 @@ def acquisition_worker_capacity() -> int:
     return max(1, min(cpu_capacity, memory_capacity))
 
 
+class _SocketDeadline:
+    """Interrupt socket reads even if bytes keep arriving within the idle timeout."""
+
+    def __init__(self, sock, seconds):
+        self.expired = threading.Event()
+        self.timer = threading.Timer(seconds, self._interrupt, args=(sock,))
+        self.timer.daemon = True
+        self.timer.start()
+
+    def _interrupt(self, sock):
+        self.expired.set()
+        try:
+            sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+    def close(self):
+        self.timer.cancel()
+        self.timer.join()
+
+
 class _PooledResponse:
-    def __init__(self, response, owner, connection):
+    def __init__(self, response, owner, connection, deadline):
         self._response = response
         self._owner = owner
         self._connection = connection
+        self._deadline = deadline
         self.status = response.status
         self.headers = response.headers
 
     def read(self, size=-1):
-        return self._response.read(size)
+        try:
+            data = self._response.read(size)
+        except (OSError, http.client.HTTPException) as exc:
+            if self._deadline.expired.is_set():
+                raise TimeoutError("BI5 response exceeded its request deadline") from exc
+            raise
+        if self._deadline.expired.is_set():
+            raise TimeoutError("BI5 response exceeded its request deadline")
+        return data
 
     def __enter__(self):
         return self
 
-    def __exit__(self, *_exc):
-        if not self._response.isclosed():
+    def __exit__(self, exc_type, *_exc):
+        self._deadline.close()
+        if exc_type is not None or not self._response.isclosed() or not self._owner.reuse:
             self._owner._discard(self._connection)
+        self._response.close()
         return False
 
 
 class PersistentHTTPTransport:
     """Thread-local HTTPS keep-alive connections for the direct BI5 endpoint."""
     ALLOWED_DOMAIN = "dukascopy.com"
-    REDIRECT_STATUSES = (301, 302, 303, 307, 308)
-
-    def __init__(self):
+    def __init__(self, *, reuse=True):
+        self.reuse = reuse
         self._local = threading.local()
+        self._ssl_context = ssl.create_default_context()
         self._stats_lock = threading.Lock()
         self._stats = {"connections_created": 0, "connections_reused": 0,
-                       "connections_discarded": 0, "same_domain_redirects": 0}
+                       "connections_discarded": 0, "redirects_rejected": 0}
 
     def _discard(self, connection=None):
         current = getattr(self._local, "connection", None)
@@ -181,7 +227,7 @@ class PersistentHTTPTransport:
         if connection is None or getattr(self._local, "origin", None) != origin:
             self._discard()
             connection = http.client.HTTPSConnection(
-                origin[0], origin[1], timeout=timeout, context=ssl.create_default_context())
+                origin[0], origin[1], timeout=timeout, context=self._ssl_context)
             self._local.connection = connection
             self._local.origin = origin
             with self._stats_lock:
@@ -192,48 +238,52 @@ class PersistentHTTPTransport:
                 self._stats["connections_reused"] += 1
         return connection
 
-    def __call__(self, request, timeout=30):
+    def __call__(self, request, timeout=REQUEST_DEADLINE_SECONDS):
+        started = time.monotonic()
         url = request.full_url
-        for redirect_count in range(6):
-            parsed = urlsplit(url)
-            connection = self._connection(parsed, timeout)
-            path = urlunsplit(("", "", parsed.path or "/", parsed.query, ""))
-            headers = dict(request.header_items())
-            if not any(key.lower() == "user-agent" for key in headers):
-                headers["User-Agent"] = "GoldEdge historical BI5 collector"
-            headers["Connection"] = "keep-alive"
-            try:
-                connection.request(request.get_method(), path, body=request.data, headers=headers)
-                response = connection.getresponse()
-            except (OSError, socket.error, TimeoutError, ValueError, http.client.HTTPException):
-                self._discard(connection)
-                raise
-            if response.status in self.REDIRECT_STATUSES:
+        parsed = urlsplit(url)
+        connection = self._connection(parsed, min(10, timeout))
+        path = urlunsplit(("", "", parsed.path or "/", parsed.query, ""))
+        headers = dict(request.header_items())
+        headers["Connection"] = "keep-alive" if self.reuse else "close"
+        deadline = None
+        response = None
+        try:
+            if connection.sock is None:
+                connection.connect()
+            remaining = timeout - (time.monotonic() - started)
+            if remaining <= 0:
+                raise TimeoutError("BI5 connection exceeded its request deadline")
+            # Winsock shutdown may leave a pending select asleep until the idle timeout.
+            connection.sock.settimeout(min(READ_IDLE_SECONDS, remaining))
+            deadline = _SocketDeadline(connection.sock, remaining)
+            connection.request(request.get_method(), path, body=request.data, headers=headers)
+            response = connection.getresponse()
+            if deadline.expired.is_set():
+                raise TimeoutError("BI5 headers exceeded their request deadline")
+            if 300 <= response.status < 400:
                 location = response.getheader("Location")
-                response.read()
-                if not response.isclosed():
-                    self._discard(connection)
-                if not location or redirect_count == 5:
-                    self._discard(connection)
-                    raise URLError("Dukascopy returned an unusable redirect")
-                url = urljoin(url, location)
-                target = urlsplit(url)
-                if (target.scheme != "https" or not target.hostname
-                        or not (target.hostname == self.ALLOWED_DOMAIN
-                                or target.hostname.endswith("." + self.ALLOWED_DOMAIN))):
-                    self._discard(connection)
-                    raise URLError("Dukascopy redirect left the approved HTTPS provider domain")
+                try:
+                    target = urlsplit(urljoin(url, location)) if location else None
+                    origin = f"{target.scheme}://{target.hostname}" if target else "(missing Location)"
+                except ValueError:
+                    origin = "(invalid Location)"
                 with self._stats_lock:
-                    self._stats["same_domain_redirects"] += 1
-                continue
-            if response.status >= 400:
-                error_body = response.read(64 * 1024)
-                if not response.isclosed():
-                    self._discard(connection)
+                    self._stats["redirects_rejected"] += 1
+                raise EndpointError(response.status, origin)
+            if response.status != 200:
                 raise HTTPError(url, response.status, response.reason, response.headers,
-                                io.BytesIO(error_body))
-            return _PooledResponse(response, self, connection)
-        raise URLError("Dukascopy redirect limit exceeded")
+                                io.BytesIO())
+            return _PooledResponse(response, self, connection, deadline)
+        except BaseException as exc:
+            if deadline:
+                deadline.close()
+            if response is not None:
+                response.close()
+            self._discard(connection)
+            if deadline and deadline.expired.is_set() and not isinstance(exc, TimeoutError):
+                raise TimeoutError("BI5 request exceeded its request deadline") from exc
+            raise
 
     def snapshot(self):
         with self._stats_lock:
@@ -242,15 +292,33 @@ class PersistentHTTPTransport:
 
 class AdaptiveRequestController:
     """AIMD concurrency controller with no fixed request-rate ceiling."""
-    def __init__(self, worker_cap: int | None = None, *, healthy_window: int = 12):
+    def __init__(self, worker_cap: int | None = None, *, healthy_window: int = 12,
+                 paced=False, cooldown_path: Path | None = None):
         self.worker_cap = max(1, int(worker_cap or acquisition_worker_capacity()))
         self.healthy_window = max(1, int(healthy_window))
-        self.concurrency = 1
+        self.concurrency = min(2, self.worker_cap) if paced else 1
         self.in_flight = 0
         self._condition = threading.Condition()
         self._healthy = 0
         self._failure_streak = 0
         self._cooldown_until = 0.0
+        self._provider_until = 0.0
+        self._cooldown_reason = None
+        self._cooldown_path = cooldown_path
+        self._paced = paced
+        self._next_start = 0.0
+        self._started = time.monotonic()
+        self._last_verified = None
+        self._last_failure = None
+        self._active = {}
+        self._recent_starts = deque()
+        self._recent_verified = deque()
+        if cooldown_path and cooldown_path.is_file():
+            saved = read_json(cooldown_path)
+            remaining = (datetime.fromisoformat(saved["until_utc"]) - datetime.now(UTC)).total_seconds()
+            if remaining > 0:
+                self._provider_until = self._cooldown_until = self._started + remaining
+                self._cooldown_reason = saved["reason"]
         self._restricted = False
         self._metrics = {
             "requests_started": 0, "responses": 0, "verified_intervals": 0,
@@ -265,7 +333,7 @@ class AdaptiveRequestController:
         with self._condition:
             return self._restricted
 
-    def acquire(self, stop_event=None) -> float:
+    def acquire(self, stop_event=None, *, interval_id=None, retry=False) -> float:
         queued_at = time.monotonic()
         with self._condition:
             while True:
@@ -274,10 +342,16 @@ class AdaptiveRequestController:
                 if stop_event is not None and stop_event.is_set():
                     raise WorkstreamStopped("A safe acquisition checkpoint was requested")
                 now = time.monotonic()
-                cooldown = max(0.0, self._cooldown_until - now)
+                cooldown = max(0.0, max(self._cooldown_until, self._next_start) - now)
                 if self.in_flight < self.concurrency and cooldown <= 0:
+                    if self._paced or self.concurrency == 1:
+                        self._next_start = now + 2.0
                     self.in_flight += 1
+                    self._active[threading.get_ident()] = (interval_id, now, retry)
+                    self._recent_starts.append(now)
                     self._metrics["requests_started"] += 1
+                    if retry:
+                        self._metrics["retries"] += 1
                     self._metrics["network_wait_seconds"] += max(0.0, now - queued_at)
                     self._metrics["peak_concurrency"] = max(
                         self._metrics["peak_concurrency"], self.in_flight)
@@ -285,22 +359,30 @@ class AdaptiveRequestController:
                 self._condition.wait(timeout=min(0.5, cooldown) if cooldown else 0.5)
 
     def complete(self, started: float, *, status=None, outcome="verified",
-                  verified_bytes=0, verified_ticks=0, retry_after=None, latency_ms=None):
+                  verified_bytes=0, verified_ticks=0, retry_after=None, latency_ms=None, detail=None):
         now = time.monotonic()
         latency_ms = max(0.0, (now - started) * 1000.0 if latency_ms is None else latency_ms)
         with self._condition:
             self.in_flight = max(0, self.in_flight - 1)
+            active = self._active.pop(threading.get_ident(), None)
             self._metrics["responses"] += 1
             self._metrics["latency_ms"].append(latency_ms)
             self._metrics["latency_ms_total"] += latency_ms
             self._metrics["status_counts"][str(status if status is not None else "network_error")] += 1
+            if outcome not in ("verified", "no_data"):
+                self._last_failure = {"at_utc": datetime.now(UTC).isoformat(),
+                                      "interval": active[0] if active else None,
+                                      "http_status": status, "detail": detail}
             if outcome in ("verified", "no_data"):
-                self._healthy += 1
-                self._failure_streak = 0
-                if self._healthy >= self.healthy_window:
-                    self.concurrency = min(self.worker_cap, self.concurrency + 1)
-                    self._healthy = 0
                 if outcome == "verified":
+                    if now >= self._cooldown_until and started >= self._cooldown_until:
+                        self._healthy += 1
+                        self._failure_streak = 0
+                        if self._healthy >= self.healthy_window and not self._paced:
+                            self.concurrency = min(self.worker_cap, self.concurrency + 1)
+                            self._healthy = 0
+                    self._last_verified = now
+                    self._recent_verified.append(now)
                     self._metrics["verified_intervals"] += 1
                     self._metrics["verified_bytes"] += int(verified_bytes)
                     self._metrics["verified_ticks"] += int(verified_ticks)
@@ -313,8 +395,17 @@ class AdaptiveRequestController:
                 self._metrics["retryable_errors"] += 1
                 self.concurrency = max(1, self.concurrency // 2)
                 delay = (max(0.0, float(retry_after)) if retry_after is not None
+                         else min(300.0, 60.0 * 2 ** min(3, self._failure_streak - 1)) if status == 429
                          else min(30.0, float(2 ** min(5, self._failure_streak - 1))))
                 self._cooldown_until = max(self._cooldown_until, now + delay)
+                if retry_after is not None or status == 429:
+                    if now + delay > self._provider_until:
+                        self._provider_until = now + delay
+                        self._cooldown_reason = f"HTTP {status}"
+                        if self._cooldown_path:
+                            write_json_atomic(self._cooldown_path, {
+                                "until_utc": (datetime.now(UTC) + timedelta(seconds=delay)).isoformat(),
+                                "reason": self._cooldown_reason})
             else:
                 self._healthy = 0
                 self._metrics["other_errors"] += 1
@@ -322,12 +413,16 @@ class AdaptiveRequestController:
         return {"latency_ms": latency_ms,
                 "retry_delay_seconds": delay if outcome == "retryable" else 0.0}
 
-    def note_retry(self):
-        with self._condition:
-            self._metrics["retries"] += 1
-
     def snapshot(self):
         with self._condition:
+            now = time.monotonic()
+            for samples in (self._recent_starts, self._recent_verified):
+                while samples and now - samples[0] > RATE_WINDOW_SECONDS:
+                    samples.popleft()
+            rate_duration = max(1.0, min(RATE_WINDOW_SECONDS, now - self._started))
+            active = [{"interval": interval_id, "elapsed_s": round(now - start, 3),
+                       "retry": retry} for interval_id, start, retry in self._active.values()]
+            cooldown = max(0.0, self._cooldown_until - now)
             latencies = sorted(self._metrics["latency_ms"])
             def percentile(p):
                 if not latencies:
@@ -343,6 +438,19 @@ class AdaptiveRequestController:
                            "current_concurrency": self.concurrency,
                            "concurrency_cap_local_hardware": self.worker_cap,
                            "in_flight": self.in_flight,
+                           "active_requests": active,
+                           "last_failure": self._last_failure,
+                           "rate_window_seconds": round(rate_duration, 3),
+                           "requests_per_second": len(self._recent_starts) / rate_duration,
+                           "verified_intervals_per_second": len(self._recent_verified) / rate_duration,
+                           "seconds_since_last_success": (now - self._last_verified
+                                                          if self._last_verified is not None else None),
+                           "cooldown_seconds_remaining": cooldown,
+                           "provider_cooldown_seconds_remaining": max(0.0, self._provider_until - now),
+                           "provider_cooldown_reason": self._cooldown_reason if now < self._provider_until else None,
+                           "stall_detected": any(a["elapsed_s"] > REQUEST_DEADLINE_SECONDS for a in active)
+                                             or (not cooldown and not self._restricted
+                                                 and now - (self._last_verified or self._started) >= 120),
                            "provider_restricted": self._restricted})
             return result
 
@@ -476,7 +584,7 @@ def interval(symbol: str, day: str, hour: int) -> dict:
     feed = MARKETS[symbol]["feed"]
     return {"id": f"{feed}|{day}|{hour:02}", "symbol": symbol,
             "feed": feed, "date": day, "hour_utc": hour,
-            "url": (f"https://www.dukascopy.com/datafeed/{feed}/{parsed.year}/"
+            "url": (f"{BI5_ENDPOINT}/{feed}/{parsed.year}/"
                     f"{parsed.month - 1:02}/{parsed.day:02}/{hour:02}h_ticks.bi5")}
 
 
@@ -593,7 +701,8 @@ def _retry_after_seconds(headers) -> float | None:
     if not value:
         return None
     try:
-        return max(0.0, float(value))
+            seconds = float(value)
+            return max(0.0, seconds) if math.isfinite(seconds) else None
     except (TypeError, ValueError):
         try:
             until = parsedate_to_datetime(value)
@@ -628,24 +737,27 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
         if stop_event is not None and stop_event.is_set():
             raise WorkstreamStopped("A safe acquisition checkpoint was requested")
         request = Request(row["url"], headers={"User-Agent": "GoldEdge historical BI5 collector"})
-        started = controller.acquire(stop_event) if controller else time.monotonic()
+        started = (controller.acquire(stop_event, interval_id=row["id"], retry=attempt > 0)
+                   if controller else time.monotonic())
         telemetry["attempt_count"] += 1
+        if attempt:
+            telemetry["retry_count"] += 1
         attempt_status = None
         lease_active = controller is not None
 
         def finish_request(*, status=None, outcome="error", verified_bytes=0,
-                           verified_ticks=0, retry_after=None, latency_ms=None):
+                           verified_ticks=0, retry_after=None, latency_ms=None, detail=None):
             nonlocal lease_active
             if not lease_active:
                 return None
             lease_active = False
             return controller.complete(started, status=status, outcome=outcome,
                 verified_bytes=verified_bytes, verified_ticks=verified_ticks,
-                retry_after=retry_after, latency_ms=latency_ms)
+                retry_after=retry_after, latency_ms=latency_ms, detail=detail)
 
         try:
             selected_opener = transport if transport is not None else opener
-            with selected_opener(request, timeout=30) as response:
+            with selected_opener(request, timeout=REQUEST_DEADLINE_SECONDS) as response:
                 data = response.read(MAX_COMPRESSED_BYTES + 1)
                 response_latency_ms = (time.monotonic() - started) * 1000.0
                 headers = response.headers
@@ -719,6 +831,10 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
                     verified_bytes=len(data) if meta["status"] == "downloaded" else 0,
                     verified_ticks=meta.get("ticks", 0), latency_ms=response_latency_ms)
                 return data, {**meta, "origin": "download"}
+        except EndpointError as exc:
+            telemetry["http_statuses"].append(exc.status)
+            finish_request(status=exc.status, outcome="restricted", detail=str(exc))
+            raise RestrictionError(str(exc)) from exc
         except HTTPError as exc:
             telemetry["http_statuses"].append(exc.code)
             retry_after_seconds = _retry_after_seconds(exc.headers)
@@ -735,12 +851,12 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
                 write_json_atomic(meta_path, meta)
                 return b"", meta
             if exc.code in (401, 403):
-                result = finish_request(status=exc.code, outcome="restricted")
+                result = finish_request(status=exc.code, outcome="restricted", detail=exc.reason)
                 if result:
                     telemetry["request_latency_ms"].append(round(result["latency_ms"], 3))
                 raise RestrictionError(f"Provider access returned HTTP {exc.code}; stopped without bypass") from exc
             if exc.code not in (408, 425, 429, 500, 502, 503, 504):
-                result = finish_request(status=exc.code, outcome="error")
+                result = finish_request(status=exc.code, outcome="error", detail=exc.reason)
                 if result:
                     telemetry["request_latency_ms"].append(round(result["latency_ms"], 3))
                 raise AcquisitionPaused(f"Provider returned non-retryable HTTP {exc.code}") from exc
@@ -748,7 +864,7 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
             last_error = f"HTTP {exc.code}" + (f"; Retry-After={retry_after}" if retry_after else "")
             if controller:
                 result = finish_request(status=exc.code, outcome="retryable",
-                                        retry_after=retry_after_seconds)
+                                        retry_after=retry_after_seconds, detail=last_error)
                 telemetry["request_latency_ms"].append(round(result["latency_ms"], 3))
                 delay = result["retry_delay_seconds"]
             else:
@@ -759,7 +875,7 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
                 telemetry["http_statuses"].append(None)
             last_error = type(exc).__name__ + ": " + str(exc)
             if controller:
-                result = finish_request(outcome="retryable")
+                result = finish_request(status=attempt_status, outcome="retryable", detail=last_error)
                 telemetry["request_latency_ms"].append(round(result["latency_ms"], 3))
                 delay = result["retry_delay_seconds"]
             else:
@@ -769,31 +885,10 @@ def obtain_interval(row: dict, data_dir: Path, *, opener=urlopen,
                 result = finish_request(status=attempt_status, outcome="error")
                 telemetry["request_latency_ms"].append(round(result["latency_ms"], 3))
         if attempt + 1 < attempts:
-            telemetry["retry_count"] += 1
             telemetry["retry_delays_seconds"].append(float(delay))
-            if controller:
-                controller.note_retry()
-                # The shared controller already applies the global cool-down and
-                # reduced concurrency, including the complete provider Retry-After.
-            else:
+            if not controller:
                 sleeper(delay)
     raise AcquisitionPaused(f"Bounded retries exhausted for {row['url']}: {last_error}")
-
-
-class RequestLimiter:
-    """One shared start-rate limit for concurrently running workstreams."""
-    def __init__(self, interval_seconds: float = 1.0):
-        self.interval_seconds = interval_seconds
-        self._lock = threading.Lock()
-        self._next = 0.0
-
-    def wait(self):
-        with self._lock:
-            now = time.monotonic()
-            delay = max(0.0, self._next - now)
-            if delay:
-                time.sleep(delay)
-            self._next = time.monotonic() + self.interval_seconds
 
 
 def preflight_samples(workstream: str) -> list[dict]:
@@ -848,13 +943,13 @@ def compare_jforex(rows: list[tuple], reference: Path, divisor: int) -> dict:
 
 
 def preflight(workstream: str, data_root: Path, jforex_reference: Path | None,
-              *, limiter: RequestLimiter | None = None, request_interval: float = 2.0) -> dict:
+              *, controller: AdaptiveRequestController | None = None) -> dict:
     require_registered(workstream)
     data_dir = data_root / workstream
     samples = preflight_samples(workstream)
     report = {"workstream": workstream, "plan": plan_for(workstream)["id"],
               "plan_sha256": plan_hash(workstream), "started_utc": datetime.now(UTC).isoformat(),
-              "source_endpoint": "https://www.dukascopy.com/datafeed/{feed}/{year}/{month-1}/{day}/{hour}h_ticks.bi5",
+              "source_endpoint": BI5_ENDPOINT + "/{feed}/{year}/{month-1}/{day}/{hour}h_ticks.bi5",
               "billing_note": "Legacy direct BI5 endpoint only; AWS Requester Pays S3 bucket was not accessed.",
               "format_verification": {
                   "compression": "raw LZMA stream",
@@ -866,21 +961,15 @@ def preflight(workstream: str, data_root: Path, jforex_reference: Path | None,
                   "parquet_schema": "timestamp_utc: Datetime(ms, UTC), bid/ask/bid_volume/ask_volume: Float64; Zstandard level 3"},
               "authorization": "operator-confirmed for intended use on 2026-12-01",
               "samples": [], "status": "in_progress"}
-    previous_request = 0.0
+    controller = controller or AdaptiveRequestController(worker_cap=1, paced=True,
+        cooldown_path=data_root / "provider-cooldown.json")
+    transport = PersistentHTTPTransport(reuse=False)
     for row in samples:
-        cached = load_cached(data_dir, row)
-        needs_request = cached is None
-        if needs_request:
-            if limiter:
-                limiter.wait()
-            else:
-                delay = request_interval - (time.monotonic() - previous_request) if previous_request else 0
-                if delay > 0:
-                    time.sleep(delay)
-            previous_request = time.monotonic()
         try:
-            data, meta = obtain_interval(row, data_dir)
+            data, meta = obtain_interval(row, data_dir, controller=controller, transport=transport,
+                                         stop_event=StopFileEvent(data_root / ".acquisition-pause.request"))
             result = {k: row[k] for k in ("symbol", "feed", "date", "hour_utc", "url")}
+            result["url"] = meta.get("url", row["url"])
             result.update({k: meta.get(k) for k in ("status", "http_status", "bytes", "sha256", "ticks", "first_utc", "last_utc", "origin")})
             if meta.get("status") in ("downloaded", "recovered"):
                 ticks = decode_bi5(data, row["symbol"], row["date"], row["hour_utc"])
@@ -1060,7 +1149,7 @@ def _start_attempt(workstream: str, data_dir: Path, action: str) -> tuple[str, P
         "operator_confirmed_authorization": True,
         "authorization_date": "2026-12-01",
         "plan_sha256": plan_hash(workstream), "parent_attempt": parent,
-        "request_interval_seconds": 2, "shared_request_start_interval_seconds": 2,
+        "request_endpoint": BI5_ENDPOINT,
         "max_parallel_workstreams": 2})
     run_dir = data_dir / "runs" / attempt
     run_dir.mkdir(parents=True)
@@ -1524,7 +1613,7 @@ def run_workstream(workstream: str, data_root: Path, action: str,
     controller = controller or AdaptiveRequestController(worker_cap=worker_count or 1)
     worker_count = max(1, min(int(worker_count or controller.worker_cap), controller.worker_cap))
     available_memory_start = _available_memory_bytes()
-    transport = PersistentHTTPTransport()
+    transport = PersistentHTTPTransport(reuse=not controller._paced)
     request_attempts = retry_count = 0
     http_status_counts = Counter()
     latency_samples = []
@@ -1587,7 +1676,7 @@ def run_workstream(workstream: str, data_root: Path, action: str,
                     pending[pool.submit(obtain, row)] = row
                 if not pending:
                     break
-                done, _ = wait(pending, return_when=FIRST_COMPLETED)
+                done, _ = wait(pending, timeout=0.5, return_when=FIRST_COMPLETED)
                 for future in done:
                     row = pending.pop(future)
                     result, telemetry, error = future.result()
@@ -1624,6 +1713,8 @@ def run_workstream(workstream: str, data_root: Path, action: str,
                         else:
                             raise error
                     finally:
+                        if error is not None and telemetry["attempt_count"]:
+                            states[row["id"]]["transport"] = telemetry
                         persist_event(events_written + 1, row)
         if stop_event is not None and stop_event.is_set():
             pause_requested = True
@@ -1774,7 +1865,8 @@ def run_recoverable_workstream(workstream: str, data_root: Path, action: str,
     if max_resumes < 0 or backoff_base_seconds < 0 or backoff_max_seconds < 0:
         raise ValueError("resume and backoff limits must be nonnegative")
     runner = runner or run_workstream
-    sleeper = sleeper or time.sleep
+    test_sleeper = sleeper
+    stop_event = stop_event or StopFileEvent(data_root / ".acquisition-pause.request")
     current_action = action
     resumes_used = 0
     history = []
@@ -1787,6 +1879,12 @@ def run_recoverable_workstream(workstream: str, data_root: Path, action: str,
             "attempt", "parent_attempt", "status", "verified_hour_files",
             "expected_hour_files", "downloaded_bytes_this_attempt",
             "downloaded_ticks_this_attempt", "manifest_sha256", "network_paused")})
+        if stop_event.is_set() or report.get("pause_requested"):
+            stop_reason = "pause_requested"
+            break
+        if controller and controller.restricted:
+            stop_reason = "provider_or_endpoint_restriction"
+            break
         retry_after = _transient_retry_after(report) if report.get("network_paused") else None
         if retry_after is None:
             stop_reason = "completed" if report.get("status") == "completed" else "no_retryable_network_failure"
@@ -1795,7 +1893,17 @@ def run_recoverable_workstream(workstream: str, data_root: Path, action: str,
             stop_reason = "automatic_resume_limit_reached"
             break
         backoff = min(backoff_base_seconds * (2 ** resumes_used), backoff_max_seconds)
-        sleeper(max(backoff, retry_after))
+        # The shared controller already retains the absolute provider deadline.
+        delay = backoff if controller else max(backoff, retry_after)
+        if test_sleeper:
+            test_sleeper(delay)
+        else:
+            until = time.monotonic() + delay
+            while time.monotonic() < until and not stop_event.is_set():
+                time.sleep(min(0.5, max(0, until - time.monotonic())))
+            if stop_event.is_set():
+                stop_reason = "pause_requested"
+                break
         resumes_used += 1
         current_action = "resume"
     report["automatic_recovery"] = {"status": stop_reason,
@@ -1805,17 +1913,76 @@ def run_recoverable_workstream(workstream: str, data_root: Path, action: str,
     return report
 
 
+@contextmanager
+def acquisition_heartbeat(data_root, controller, keys, mode):
+    path = data_root / "acquisition-live.json"
+    done = threading.Event()
+
+    def publish(running):
+        snapshot = controller.snapshot()
+        write_json_atomic(path, {
+            "heartbeat_utc": datetime.now(UTC).isoformat(), "pid": os.getpid(),
+            "running": running, "workstreams": keys, "mode": mode, **snapshot})
+
+    def monitor():
+        while not done.wait(HEARTBEAT_SECONDS):
+            try:
+                publish(True)
+            except OSError as exc:
+                print(f"Acquisition heartbeat write failed: {exc}", flush=True)
+
+    publish(True)
+    thread = threading.Thread(target=monitor, name="acquisition-heartbeat", daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        done.set()
+        thread.join()
+        publish(False)
+
+
 def inspect_status(workstream: str, data_root: Path) -> dict:
     data_dir = data_root / workstream
     state_path = _run_state(data_dir)
     state = read_json(state_path) if state_path.is_file() else {"status": "not_started"}
     rows = intervals_for(workstream)
-    counts = Counter(_interval_status(data_dir, row).get("status", "pending") for row in rows)
+    source = [_interval_status(data_dir, row) for row in rows]
+    counts = Counter(item.get("status", "pending") for item in source)
+    live_path = data_root / "acquisition-live.json"
+    live = read_json(live_path) if live_path.is_file() else None
+    if live:
+        live["heartbeat_age_s"] = (datetime.now(UTC) - datetime.fromisoformat(live["heartbeat_utc"])).total_seconds()
+        live["heartbeat_stale"] = live["running"] and live["heartbeat_age_s"] > 3 * HEARTBEAT_SECONDS
     return {"workstream": workstream, "state": state,
             "pause_requested": (data_root / ".acquisition-pause.request").is_file(),
             "expected_hour_files": len(rows),
-            "interval_status_counts": dict(counts), "verified_bytes": sum(
-                (_interval_status(data_dir, row).get("bytes") or 0) for row in rows)}
+            "interval_status_counts": dict(counts), "verified_bytes": sum(item.get("bytes") or 0 for item in source),
+            "live_acquisition": live if live and workstream in live["workstreams"] else None}
+
+
+def run_all_selected(args, keys):
+    for key in keys:
+        require_registered(key)
+    with RunLock(args.data_root / "acquisition-process.lock"):
+        # A previous collector may predate the shared process lock.
+        for key in PLAN_FILES:
+            lock_path = args.data_root / key / "acquisition.lock"
+            if lock_path.is_file() and _process_alive(int(read_json(lock_path)["pid"])):
+                raise RuntimeError(f"{key} acquisition already running")
+        (args.data_root / ".acquisition-pause.request").unlink(missing_ok=True)
+        paced = args.mode == "paced"
+        worker_cap = min(2, len(keys)) if paced else acquisition_worker_capacity()
+        controller = AdaptiveRequestController(worker_cap=worker_cap, paced=paced,
+            cooldown_path=args.data_root / "provider-cooldown.json")
+        worker_counts = [worker_cap] if len(keys) == 1 else [
+            max(1, worker_cap // 2), max(1, worker_cap - worker_cap // 2)]
+        with acquisition_heartbeat(args.data_root, controller, keys, args.mode):
+            with ThreadPoolExecutor(max_workers=len(keys)) as pool:
+                futures = {key: pool.submit(run_recoverable_workstream, key, args.data_root,
+                    args.action, retry_missing=args.retry_missing, controller=controller, worker_count=count)
+                    for key, count in zip(keys, worker_counts)}
+                return {key: future.result() for key, future in futures.items()}
 
 
 def _format_result(result: dict) -> str:
@@ -1843,6 +2010,7 @@ def main(argv=None):
     parser.add_argument("--jforex-reference", type=Path)
     parser.add_argument("--confirm-authorized", action="store_true")
     parser.add_argument("--retry-missing", action="store_true")
+    parser.add_argument("--mode", choices=("paced", "adaptive"), default="paced")
     args = parser.parse_args(argv)
     keys = list(PLAN_FILES) if args.workstream == "all" else [args.workstream]
     if args.action == "pause":
@@ -1856,36 +2024,14 @@ def main(argv=None):
         return
     if args.action in ("preflight", "start", "resume") and not args.confirm_authorized:
         parser.error("Use the operator-confirmed historical-data authorization for network access")
-    if args.action == "preflight" and args.workstream == "all":
-        limiter = RequestLimiter(2.0)
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            futures = {k: pool.submit(preflight, k, args.data_root, args.jforex_reference, limiter=limiter)
-                       for k in keys}
-            result = {k: futures[k].result() for k in keys}
+    if args.action == "preflight":
+        with RunLock(args.data_root / "acquisition-process.lock"):
+            controller = AdaptiveRequestController(worker_cap=1, paced=True,
+                cooldown_path=args.data_root / "provider-cooldown.json")
+            result = {key: preflight(key, args.data_root, args.jforex_reference, controller=controller)
+                      for key in keys}
     elif args.action == "start" or args.action == "resume":
-        pause_path = args.data_root / ".acquisition-pause.request"
-        if pause_path.exists():
-            pause_path.unlink()
-        for key in keys:
-            require_registered(key)
-        worker_cap = acquisition_worker_capacity()
-        controller = AdaptiveRequestController(worker_cap=worker_cap)
-        if len(keys) > 1:
-            workers_by_key = {keys[0]: max(1, worker_cap // 2),
-                              keys[1]: max(1, worker_cap - worker_cap // 2)}
-        else:
-            workers_by_key = {keys[0]: worker_cap}
-        if len(keys) == 1:
-            result = {keys[0]: run_recoverable_workstream(
-                keys[0], args.data_root, args.action, retry_missing=args.retry_missing,
-                controller=controller, worker_count=workers_by_key[keys[0]])}
-        else:
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                futures = {k: pool.submit(run_recoverable_workstream, k, args.data_root, args.action,
-                                          retry_missing=args.retry_missing, controller=controller,
-                                          worker_count=workers_by_key[k])
-                           for k in keys}
-                result = {k: futures[k].result() for k in keys}
+        result = run_all_selected(args, keys)
     elif args.action == "estimate":
         result = {k: estimate_storage(k, args.data_root) for k in keys}
     elif args.action == "status":
@@ -1893,11 +2039,6 @@ def main(argv=None):
     elif args.action == "qualify":
         result = {k: (qualify_fx(args.data_root / k) if k == "fx-london"
                       else qualify_us100(args.data_root / k)) for k in keys}
-    else:
-        with ThreadPoolExecutor(max_workers=min(2, len(keys))) as pool:
-            futures = {k: pool.submit(preflight, k, args.data_root, args.jforex_reference)
-                       for k in keys}
-            result = {k: futures[k].result() for k in keys}
     if args.action == "preflight":
         result = {k: _preflight_summary(v) for k, v in result.items()}
     print(_format_result(result))

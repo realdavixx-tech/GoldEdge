@@ -2,21 +2,23 @@
 
 No network, reserved partitions or broker connection. Explicit authorization
 is required. Cached bar files and completed trial results are hash checked.
-One controller, sequential trials; no claim of parallel speedup.
+One controller, independent archive-year and full-trial workers.
 """
 import argparse
 import csv
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import time
 
 from . import ledger
 from .continuous_full import digest
 from .historical_acquisition import RunLock, write_json_atomic
-from .ohlc_archive import build
-from .ohlc_signals import MANIFEST, load_trials, trial_digest, evaluate_trial
-from .ohlc_simulator import simulate
+from .ohlc_signals import MANIFEST, load_trials, trial_digest
+from .data_qa import SOURCE_ID
+from .ohlc_parallel import (YEARS, archive_job, combine_chunks, worker_results,
+                            trial_job)
 
 BLOCKED={"OHLC30-03":"daily gold holding-period calendar/coverage unresolved",
          "OHLC30-06":"daily gold holding-period calendar/coverage unresolved",
@@ -55,13 +57,13 @@ def csv_write(path,rows):
             w.writerows(rows)
 
 
-def run(local,output):
+def run(local,output,workers=16,archive_workers=8,polars_threads=2):
     output.mkdir(parents=True,exist_ok=True)
     with RunLock(output/"run.lock"):
-        run_locked(local,output)
+        run_locked(local,output,workers,archive_workers,polars_threads)
 
 
-def run_locked(local,output):
+def run_locked(local,output,workers=16,archive_workers=8,polars_threads=2):
     started=time.monotonic()
     trials=load_trials()
     binding={"manifest_sha256":digest(MANIFEST),"code_sha256":ledger.code_hash(),
@@ -91,31 +93,57 @@ def run_locked(local,output):
         attempt=ledger.start(PLAN["id"],binding,db)
 
     # Freeze all usable bar inputs before examining candidate returns.
+    archive_started=time.monotonic()
     caches={}
     errors={}
+    pending_archives=[]
+    chunks={}
+    frames_by_symbol={}
+    chunk_dir=output/"archive-chunks"
+    chunk_dir.mkdir(exist_ok=True)
     for symbol in ("XAUUSD","US100","EURUSD"):
         frames=sorted({s["timeframe"] for key,s in trials.items()
                        if key not in BLOCKED and s["instrument"]==symbol})
+        frames_by_symbol[symbol]=frames
         path=output/(symbol+"-bars.json")
         check=output/(symbol+"-bars-binding.json")
-        try:
-            if check.exists():
-                b=json.loads(check.read_text(encoding="utf-8"))
-                if digest(path)!=b["bars_sha256"]:
-                    raise ValueError("Cached bar hash differs")
-                if b["run_binding"]!=binding:
-                    raise ValueError("Cached bar run identity differs")
-            else:
-                print("Building",symbol,frames,flush=True)
-                bars,provenance=build(local,symbol,frames)
-                write_json_atomic(path,bars)
-                b={"run_binding":binding,"bars_sha256":digest(path),**provenance}
-                write_json_atomic(check,b)
+        if check.exists():
+            b=json.loads(check.read_text(encoding="utf-8"))
+            if b["run_binding"]!=binding or digest(path)!=b["bars_sha256"]:
+                raise ValueError(f"Combined bar cache integrity mismatch: {symbol}")
             caches[symbol]=(path,b)
-            print("Verified bars",symbol,flush=True)
-        except Exception as exc:
-            errors[symbol]=str(exc)
-            print("Source blocked",symbol,exc,flush=True)
+            print("Reused verified bars",symbol,flush=True)
+            continue
+        key="us100" if symbol=="US100" else "fx-london"
+        source=(local/"data-cont-002"/"results"/SOURCE_ID/"manifest.json"
+                if symbol=="XAUUSD" else
+                local/"historical-acquisition"/"qa"/
+                "desktop-qualification-20261202T211757Z"/(key+"-inventory.json"))
+        if not source.is_file():
+            errors[symbol]="Required original archive manifest/inventory unavailable: "+str(source)
+            print("Source blocked",symbol,errors[symbol],flush=True)
+            continue
+        chunks[symbol]={}
+        pending_archives.extend((local,symbol,frames,year,chunk_dir,binding) for year in YEARS)
+    # Parallelism across independent years cannot affect indicator warm-up:
+    # merge full calendar-ordered grids before evaluating any trial.
+    # Fail closed on source integrity exceptions, not as ordinary coverage gaps.
+    print("Archive jobs",len(pending_archives),"workers",archive_workers,flush=True)
+    for symbol,year,path,b,cached,elapsed in worker_results(
+            archive_job,pending_archives,archive_workers,polars_threads):
+        chunks[symbol][year]=(path,b)
+        print("Archive",symbol,year,"cached" if cached else "built",
+              f"{elapsed:.2f}s",flush=True)
+    for symbol,items in chunks.items():
+        path=output/(symbol+"-bars.json")
+        check=output/(symbol+"-bars-binding.json")
+        bars,provenance=combine_chunks(symbol,frames_by_symbol[symbol],items)
+        write_json_atomic(path,bars)
+        b={"run_binding":binding,"bars_sha256":digest(path),**provenance}
+        write_json_atomic(check,b)
+        caches[symbol]=(path,b)
+        print("Verified bars",symbol,flush=True)
+    archive_elapsed=time.monotonic()-archive_started
     input_identity={s:b for s,(_,b) in caches.items()}
     inputs=output/"inputs.json"
     snapshot={"sources":input_identity,"errors":errors}
@@ -125,9 +153,9 @@ def run_locked(local,output):
     else:
         write_json_atomic(inputs,snapshot)
 
-    results=[]
-    loaded_symbol=None
-    grids=None
+    replay_started=time.monotonic()
+    results_by_id={}
+    pending_trials=[]
     for key,spec in trials.items():
         path=output/(key+".json")
         meta={"id":key,"instrument":spec["instrument"],"timeframe":spec["timeframe"],
@@ -144,34 +172,30 @@ def run_locked(local,output):
             result={**meta,"status":"coverage_blocked",
                     "reason":BLOCKED.get(key,errors.get(spec["instrument"]))}
         else:
-            symbol=spec["instrument"]
-            try:
-                if loaded_symbol!=symbol:
-                    grids=json.loads(caches[symbol][0].read_text(encoding="utf-8"))
-                    loaded_symbol=symbol
-                bars=grids[spec["timeframe"]]
-                if not any(row["O"] is not None for row in bars):
-                    result={**meta,"status":"coverage_blocked","reason":"No ready bars"}
-                else:
-                    decisions=evaluate_trial(spec,bars)
-                    metrics,artifacts={},{}
-                    for scenario in ("base","stress"):
-                        metrics[scenario],trades,curve=simulate(spec,bars,scenario,decisions)
-                        for label,rows in (("trades",trades),("equity",curve)):
-                            name=f"{key}-{scenario}-{label}.csv"
-                            csv_write(output/name,rows)
-                            artifacts[name]=digest(output/name)
-                    result={**meta,"status":"completed","metrics":metrics,"artifacts":artifacts,
-                            "coverage":dict(Counter(row["coverage"] for row in bars)),
-                            "news":"unverified"}
-            except Exception as exc:
-                result={**meta,"status":"error","reason":str(exc)}
+            cache,cache_binding=caches[spec["instrument"]]
+            pending_trials.append((key,spec,cache,cache_binding["bars_sha256"],output,meta))
+            continue
         if not path.exists():
             write_json_atomic(path,result)
-        results.append(result)
+        results_by_id[key]=result
+        print(key,result["status"],"reused or blocked",flush=True)
+
+    # Independent trial paths use separate processes. All years and both
+    # cost scenarios of one trial stay together. The parent commits each
+    # completed result immediately; no concurrent writes to the registry.
+    pending_trials.sort(key=lambda job:(job[1]["instrument"],job[1]["timeframe"],job[0]))
+    print("Trial jobs",len(pending_trials),"workers",workers,flush=True)
+    for key,result,elapsed in worker_results(trial_job,pending_trials,workers,1):
+        for name,hsh in result.get("artifacts",{}).items():
+            if digest(output/name)!=hsh:
+                raise ValueError("Worker artifact differs: "+name)
+        write_json_atomic(output/(key+".json"),result)
+        results_by_id[key]=result
         print(key,result["status"],
               result.get("metrics",{}).get("stress",{}).get("net_usd",result.get("reason","")),
-              flush=True)
+              f"{elapsed:.2f}s",flush=True)
+    results=[results_by_id[key] for key in trials]
+    replay_elapsed=time.monotonic()-replay_started
     finalists=sorted((x for x in results if candidate(x)),
                      key=lambda x:(-x["metrics"]["stress"]["expectancy_r"],
                                    -x["metrics"]["stress"]["net_usd"],x["id"]))[:5]
@@ -201,6 +225,9 @@ def run_locked(local,output):
             "status_counts":dict(Counter(x["status"] for x in results)),
             "shortlist":[x["id"] for x in finalists],"results":results,
             "elapsed_seconds":time.monotonic()-started,
+            "performance":{"logical_cpus":os.cpu_count(),"archive_workers":archive_workers,
+                           "trial_workers":workers,"archive_native_threads_per_worker":polars_threads,
+                           "archive_seconds":archive_elapsed,"replay_seconds":replay_elapsed},
             "limitations":"Exploratory OHLC modeled fills, not executable tick-level results. Provisional gold/FX calendars, unverified news, sampled equity, no FTMO account/path claims. Missing exposure can invalidate apparent performance."}
     write_json_atomic(output/"report.json",report)
     ledger.finish(attempt,"completed",{"report_sha256":digest(output/"report.json")},db)
@@ -213,8 +240,15 @@ def main():
     parser.add_argument("--local",type=Path,required=True,help="Primary checkout's local directory")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--confirm-authorized",action="store_true",required=True)
+    parser.add_argument("--workers",type=int,default=min(16,os.cpu_count() or 1))
+    parser.add_argument("--archive-workers",type=int,default=min(8,os.cpu_count() or 1))
+    parser.add_argument("--polars-threads",type=int,default=2)
     args=parser.parse_args()
-    run(args.local.resolve(),args.output.resolve())
+    if not 1<=args.workers<=32 or not 1<=args.archive_workers<=32 or not 1<=args.polars_threads<=8:
+        parser.error("Workers must be 1..32 and native threads 1..8")
+    if args.archive_workers*args.polars_threads>max(1,os.cpu_count() or 1):
+        parser.error("Archive worker/native-thread product exceeds logical CPU count")
+    run(args.local.resolve(),args.output.resolve(),args.workers,args.archive_workers,args.polars_threads)
 
 
 if __name__=="__main__":

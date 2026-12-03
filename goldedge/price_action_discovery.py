@@ -377,13 +377,19 @@ def _batch_replay(root, output, entries, workers=16):
     matrix = variants()
     by_variant = {v.name: [] for v in matrix}
     day_hashes = []
+    parity = {v.name: Counter() for v in matrix}
     tasks = ((root, day, by_day.get(day)) for day in weekdays())
     for day, records in ordered_day_results(tasks, workers):
         check([r["variant"] for r in records] == [v.name for v in matrix]
               and all(r["date"] == day.isoformat() for r in records),
               "Worker evidence identity mismatch")
         for record in records:
-            by_variant[record["variant"]].append(record)
+            name = record["variant"]
+            by_variant[name].append(record)
+            parity[name]["raw_events"] += record["session"]["raw_events"]
+            parity[name]["chart_events"] += record["session"]["chart_events"]
+            parity[name]["context_ready_events"] += record["context_ready_events"]
+            parity[name]["missing_days"] += int(record["status"] == "missing")
         digest = write_new(output/f"{day.isoformat()}.json", records)
         day_hashes.append((day.isoformat(), digest))
         if len(day_hashes) % 100 == 0 or len(day_hashes) == 1827:
@@ -397,8 +403,23 @@ def _batch_replay(root, output, entries, workers=16):
             for k in ("gate_log", "gap_log", "ignored_entries",
                       "entry_invalidations", "emergency_events"):
                 r.pop(k, None)
+    # Reconcile the actual replay clocks against the separately
+    # measured pre-outcome Step 54 diagnostic, not strategy results.
+    for v in matrix:
+        expected_chart, expected_ready = (
+            (24830151, 7943752) if v.chart_policy == "price_changes"
+            else (29447816, 9995693) if v.config.max_gap_ms == 120000
+            else (29447816, 9990476)
+        )
+        check(parity[v.name] == {
+            "raw_events": EXPECTED_TICKS,
+            "chart_events": expected_chart,
+            "context_ready_events": expected_ready,
+            "missing_days": 11,
+        }, "Replay/QA clock mismatch: "+v.name)
     summary = {
         "input_sha256": INVENTORY_SHA256, "qa_sha256": QA_SHA256,
+        "clock_parity": {k: dict(v) for k, v in parity.items()},
         "day_files": day_hashes,
         "workers": workers,
         "matrix": [asdict(v) for v in matrix],

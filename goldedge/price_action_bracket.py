@@ -21,7 +21,7 @@ from .price_action_discovery_data import (
     verify_inventory, weekdays,
 )
 from .price_action_frequency import scan_day
-from .price_action_range_frequency import scan, combine, summarize, ALL
+from .price_action_range_frequency import scan, combine, ALL
 from .price_action_session import SessionClock
 
 PLAN_ID = "BOOK-010-BRACKET-001"
@@ -126,7 +126,7 @@ def trade(day,i,d,c):
             return {"status":"censored_entry","decision_index":i},end
         if end==len(ts) and ts[end-1]<deadline:
             return {"status":"censored_entry","decision_index":i},end
-        return {"status":"expired","decision_index":i},i
+        return {"status":"expired","decision_index":i},max(i,day.at(deadline)-1)
     if ts[j]>deadline:
         return {"status":"expired","decision_index":i},day.at(deadline)-1
     entry=day.market(j,d,c)
@@ -334,7 +334,8 @@ def run():
                 print(f"Audited {i}/1827 days",flush=True)
         check({f:audit_counts[f] for f in ALL}==LABELS,"Signal audit count mismatch")
         audit_sha=write_new(out/"signal_audit.json",dict(audit_counts))
-        print("Signal audit passed. Replaying 21 fixed comparisons",flush=True)
+        print("Signal audit passed:",dict(audit_counts),flush=True)
+        print("Replaying 21 fixed comparisons",flush=True)
         matrix={f+"-"+c.name:[] for f in ALL for c in COSTS}
         day_hashes=[]
         raw=0

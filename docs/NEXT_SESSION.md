@@ -1,12 +1,10 @@
 # GoldEdge — next actions
 
-Current phase: **frequency-first BOOK-010 exploration**. Stage 0 reconciliation is closed. BOOK-010-EURUSD-EXP-001 completed: DD one trade, FB zero, both insufficient evidence. The operator verified every daily artifact. Preserve the private registry and original experiment; do not rerun or overwrite V1. See [frequency screen and evidence](research/BOOK-010_FREQUENCY_V2.md).
+Current phase: **frequency-first BOOK-010 exploration**. BOOK-010-EURUSD-EXP-001 remains inconclusive (DD one trade, FB zero). BOOK-010-FREQ-002 completed with 2,069 raw labels and 1,398 clustered opportunities on 1,739 context-ready days (0.804/day); no P&L. Preserve both prior experiments and their private evidence. See [FREQ-002](research/BOOK-010_FREQUENCY_V2.md) and [FREQ-003](research/BOOK-010_RANGE_FREQUENCY.md).
 
-1. Review and integrate the small frequency-screen PR after green CI and user merge approval. No additional execution-engine development or new data acquisition before the signal count.
-2. Run BOOK-010-FREQ-002 once from clean synchronized main, with the exact existing 2015–2021 EURUSD manifest, via `python -m goldedge.price_action_frequency --run`. No P&L or fills. Retain the output and registry record. No competing registry writers.
-3. Review DD, FB and SB opportunity rates, annual results and deduplicated portfolio frequency. User target: at least one valid trade per trading day on average, preferably 1–3. The five-minute clustered signal rate is a proxy only, not realized trading frequency. Report inactive days and both ready-day and calendar-day denominators.
-4. If frequency is insufficient, deprioritize these interpretations and screen the remaining source-inspired range/block-break families with minimal causal implementations. If frequency is sufficient, separately freeze and authorize a costed exploratory backtest using existing execution infrastructure. Do not select or loosen parameters based on profitability, and do not claim an edge from signal counts.
+1. Review and integrate the four-range-family frequency screen after green CI and user-approved merge.
+2. Run BOOK-010-FREQ-003 once from clean synchronized main: `python -m goldedge.price_action_range_frequency --run`. Exact existing EURUSD manifest, separate registration, prior artifact SHA256 verified; no P&L. No competing registry writers.
+3. Review BB, RB, IRB and ARB counts and their incremental contribution to the seven-family chronological union. User objective: at least one valid portfolio trade per trading day on average, preferably 1–3. Clustered signals are not fills. Report actual active-day share and annual frequency, not just aggregate.
+4. If the combined frequency is viable, design a separate frozen costed exploratory execution study using existing infrastructure; first audit signal geometry and causal identity. If insufficient, move to the next book strategy families or separately propose broader data/session scope. No further threshold loosening for these definitions.
 
-No Codex, autonomous controller, reserved dataset access, order, funded account or further acquisition authorized. Confirmatory research retains the original [frozen protocol](RESEARCH.md). No trading strategy validated.
-
-Use [PROJECT_STATUS.md](../PROJECT_STATUS.md) and [PROJECT_MASTER.md](../PROJECT_MASTER.md) for the roadmap. Preserve all prior evidence and failed experiments.
+No Codex, autonomous controller, reserved dataset access, order, funded account or new acquisition authorized. Original [research protocol](RESEARCH.md) remains binding; no confirmed trading edge. Preserve negative results.

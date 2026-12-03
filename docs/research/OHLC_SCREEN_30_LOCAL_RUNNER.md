@@ -9,13 +9,7 @@ This is a new bounded exploratory implementation of PR99, not a change to the or
 - Opening/closing sampled equity is a proxy, not the full adverse intrabar path. Matched long uses candidate entry/exit modeled clocks/marks. Interior trigger marks are inferred from the modeled bracket, not observed tick fills. Missing held bars, overnight carry and unresolved terminal exposure remain explicit. No financing is inferred for accidental carry; such paths are not shortlist eligible.
 - Descriptive shortlist criteria are frozen in the runner before access to returns. Every configuration remains accounted for. The shortlist may be empty. No formal validation or broker/account claim.
 
-Run with acquisition workers stopped. A separate worktree avoids overwriting any unfinished local Codex changes. Example from PowerShell:
-
-    git -C C:\GoldEdge fetch origin
-    git -C C:\GoldEdge worktree add --detach C:\GoldEdge-ohlc-manual origin/research/ohlc-screen-30-local-runner
-    Set-Location C:\GoldEdge-ohlc-manual
-    & C:\GoldEdge\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_ohlc*.py' -v
-    & C:\GoldEdge\.venv\Scripts\python.exe -u -m goldedge.ohlc_screen --local C:\GoldEdge\local --output C:\GoldEdge\local\ohlc-screen-30-manual-001 --confirm-authorized
+Historical run instructions are superseded by GoldEdge 2.0. The completed exploratory attempt must not be rerun just for cleanup. The exact original commands are preserved in [the pre-reset runbook](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/docs/research/OHLC_SCREEN_30_LOCAL_RUNNER.md). For any separately authorized new run, use the existing single checkout at `C:\GoldEdge` and existing `.venv`; do not create a sibling checkout. Verify frozen inputs, registry routing and test isolation first.
 
 Run the full regression suite too before market replay. If an interrupted run is resumed with the exact same code and source/cache identity, completed trial artifacts are verified and reused. An input freeze mismatch, code change or integrity error requires review rather than silently mixing attempts. The runner now uses 21 independent instrument/year archive jobs (all timeframes per read), followed by up to 25 independent full-trial jobs. Yearly bar chunks and per-trial artifacts are hash checked and cached. The parent merges calendar order before calculating indicators and owns registry commits. No account path is partitioned; no GPU or approximate arithmetic is used. Integrity failures stop the invocation for review. Worker crashes may leave unfinished artifacts; ensure prior workers have stopped before resuming the same frozen attempt. No measured speed improvement yet. No historical run or local Windows validation performed by the chat author.
 

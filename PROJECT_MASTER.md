@@ -1,34 +1,31 @@
-# Project GoldEdge
+# GoldEdge 2.0 — Project mandate and roadmap
 
-**Mandate.** Independently discover robust, sustainable automated trading edges suitable for FTMO. The eligible unit can be a single instrument/strategy or a portfolio. The project name is historical. The first candidate universe is XAUUSD, EURUSD, US500 and US100.
+**Objective.** Discover robust, sustainable automated trading edges, first demonstrating economic viability under realistic execution and then assessing FTMO suitability. A single instrument/strategy or a portfolio may qualify. No instrument, strategy, profitable edge, challenge purchase or trading deployment is approved.
 
-**Current decision.** XAUUSD is the V1 primary research instrument based on data suitability (GOLD-001); no trading edge established. Discovery archive complete, DATA-QA-001 technical integrity passed, limited descriptive use only, BEHAV-001 completed; BT-001 A–D implemented and flat integration passed per operator. Trading suitability remains inconclusive. See **docs/PHASE_0_RESULTS.md** for actual measurements and the decision, and **docs/MARKET_SELECTION.md** for methodology. Phase 1 provides the offline research environment. No capital is committed.
+## Operating principles
 
-| Phase | Evidence needed to progress |
+- Scientific evidence, simplicity and reproducibility before infrastructure.
+- One active checkout at `C:\GoldEdge`, one Python environment and one authoritative private research registry, `local/registry.sqlite3`.
+- XAUUSD, EURUSD, US500 and US100 remain initial candidates; other instruments only where data rights, coverage and economics justify them. The earlier gold-first choice was a data-suitability decision, not a trading edge.
+- Existing frozen experiments, failed results and restrictions survive the reset. [Research protocol](docs/RESEARCH.md) remains binding: 2015–2021 discovery, 2022–2023 chronological walk-forward, 2024–2026 sealed final evaluation, 2027 onward reserve/prospective. The final holdout is not to be recycled.
+- No new engines, dashboards, controllers or tooling without a demonstrated research requirement. No routine autonomous agents.
+
+## Ordered roadmap
+
+| Stage | Required output or gate |
 |---|---|
-| 0. Market selection research | Verify feeds, compare costs against volatility on common dates, audit quote freshness and broker terms. Freeze the selection procedure before validation |
-| 1. Infrastructure | Runnable environment, durable registry, repeatable synthetic checks, source register and frozen data boundaries |
-| 2. Data qualification | Primary research feed, UTC clocks and venue mappings reconciled; representative coverage and gap audits; immutable dataset manifest; account-specific cost specification or explicit scenario bounds |
-| 3. Discovery | Logged descriptive work on 2015–2021 only; one mechanism with a falsifiable prediction, baseline, economic hurdle and specified risk budget |
-| 4. Validation | Frozen expanding walk-forward pipeline and one untouched 2024–2026 evaluation; reproducible net performance and uncertainty after selection adjustment |
-| 5. Risk and forward demo | Pathwise breach analysis, two-phase targets and constraints, adverse fills and measured forward execution with an untouched demo test |
-| 6. Automation decision | Reconcile demo orders and risk events against the simulator; specify failure handling, exposure limits and independent stop control before considering any capital |
+| 0 — Reset | Reconcile unique local reports, registries, commits and data paths. Retire obsolete components after dependency and provenance review. Verify isolated regression tests and live registry routing. Close with a single working checkout and current instructions. |
+| 1 — Data and costs | Inventory available discovery data and qualify relevant clocks, sessions and quote paths. Reconcile broker terms and conservative execution-cost assumptions; specify uncertainty. No indiscriminate data acquisition. |
+| 2 — Behavior | Observe conditional returns, volatility, momentum, reversal, breakouts and session effects with causal clocks and complete trial accounting. Focus on mechanisms with plausible economics and eligible data. |
+| 3 — Edge discovery | Prespecify predictions, baselines, costs, selection budget, power and decision rules. Quantify effect size, uncertainty, multiple testing and stability. No optimization of unsupported mechanisms. |
+| 4 — Candidate construction | Convert credible observations into simple executable rules. Reuse existing OHLC screening for eligible exploratory questions and tick-level replay when intrabar or execution details matter. |
+| 5 — Validation | Freeze candidate and pipeline before chronological walk-forward and one approved final evaluation. Stress costs, tail risk, risk sizing and FTMO path constraints; reject fragile candidates. |
+| 6 — Demo and automation | Only after credible validation, reconcile forward demo performance, independent risk controls, execution and failure handling. Capital or trading requires separate authorization. |
 
-## Decisions in force
+Only Stage 0 is active. Each later stage requires a specific, justified assignment. A reset is not permission to change frozen research protocols, remove negative evidence, or reopen failed holdouts.
 
-- Preserve the project's previously proposed partition years. Use 2015–2021 for discovery, four successive half-year walk-forward tests across 2022–2023, and keep 2024–2026 sealed. Await the end of 2026 before final evaluation. Historical coverage remains to be checked.
-- Use USD 2-Step Standard for the initial FTMO profile. USD 100,000 is a convenient unit-test scale. Actual challenge size and acceptable breach probability remain undecided.
-- Use the Windows i9 CPU, 32 GB RAM, streamed daily CSVs, SQLite and Python 3.13. No GPU setup is necessary for this phase. Start with the standard library and a pinned Prague zone file. Add version-locked Polars/Parquet and notebooks if the historical pipeline warrants them. Keep durable processing code outside notebooks.
-- Use a local Git history for research code. The ZIP includes its portable archive as **source-history.bundle**. An optional **git clone source-history.bundle GoldEdge-source** in a separate directory restores the release history. Git is optional to run the release.
-- Dukascopy is the candidate historical source. FTMO Free Trial is the intended execution calibration source. Real development-period bid/ask data has been used for all four instruments. Provider-specific formats, coverage, licensing for any expanded use, and broker terms must be verified at acquisition.
-- For routine setup and QA, Sol / Medium is sufficient. Revisit Astra / High at hypothesis preregistration, statistical design review and interpretation of out-of-sample results.
+## Retention and authority
 
-## Continue here
+Keep original market data, unique research evidence, frozen plans, books and methodology. Retire controllers, superseded implementations, redundant documentation and stale instructions where safe. Historical source revisions remain retrievable by commit; don't duplicate them in active working copies. Keep raw data and private credentials out of Git.
 
-Start with the Windows steps in **README.md**. **docs/NEXT_SESSION.md** is the current handoff; **docs/DATA_AND_EXECUTION.md** covers broker specifications and costs. **docs/RESEARCH.md** governs statistical decisions. **RESEARCH_JOURNAL.md** gives a readable handoff; **experiments/registry.sqlite3** is the authoritative run history. Keep both successful and rejected ideas. A negative result can save a paid evaluation fee.
-
-## Strategic roadmap amendment — 2026-11-29
-See docs/STRATEGIC_ROADMAP.md for the V1–V4 scope and research principles; docs/NEXT_SESSION.md for the completed archive checkpoint. The frozen statistical protocol in docs/RESEARCH.md remains in force. See current checkpoint for remaining historical runner gates.
-
-## GoldEdge Knowledge
-Read [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md) and [RESEARCH_INDEX.md](RESEARCH_INDEX.md) at relevant research sessions. External version-controlled evidence memory; no AI trading authority. [Policy](docs/KNOWLEDGE_POLICY.md).
+[PROJECT_STATUS.md](PROJECT_STATUS.md) records current state; [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) lists next actions; [AGENTS.md](AGENTS.md) defines operations. For evidence, consult [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md), [RESEARCH_INDEX.md](RESEARCH_INDEX.md), and the underlying reports. The pre-reset mandate and decisions are preserved [here](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/PROJECT_MASTER.md).

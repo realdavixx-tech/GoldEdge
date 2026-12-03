@@ -1,4 +1,7 @@
 # Performance Engine V2 | stage A | 2026-11-29
+
+> Historical engineering record, not an active roadmap. GoldEdge 2.0 retires the standalone batch, process-parallel, profiling, grid and native-price benchmark entry points. Their exact original code and dedicated tests remain available at [the pre-reset commit](https://github.com/realdavixx-tech/GoldEdge/tree/fe06136092943d50398c48cf6e96aac956e2acc4). The commands below document past engineering, not current runnable instructions. Retained shared arithmetic, synthetic parity helpers and regression checks are not retired by this change.
+
 HYP-002 reference run in progress on operator PC. Do not merge/pull this branch or modify any local goldedge files before that attempt finishes: ledger.code_hash() traverses goldedge, including new files, and the reference code hash must remain stable. No new registry attempt, historical replay, or inspection of directional outcomes by this optimization.
 
 ## Implemented experimental core

@@ -68,6 +68,8 @@ def summarize(rows):
 
 
 def run(archive_root, output):
+    if (output / "registry.sqlite3").exists():
+        raise ValueError("Historical output registry: preserve this run; do not rerun")
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     plan_id = plan["id"]
     source = archive_root / "data-cont-002" / "results" / SOURCE_ID
@@ -83,9 +85,10 @@ def run(archive_root, output):
     require(tuple(source_days) == tuple(map(str, DAYS)), "Unexpected archive dates")
 
     output.mkdir(parents=True, exist_ok=True)
-    registry = output / "registry.sqlite3"
+    registry = ledger.DB
     fingerprint = {"plan_sha256": digest(PLAN), "code_sha256": ledger.code_hash(),
-                   "manifest_sha256": MANIFEST_SHA, "timing_sha256": TIMING_SHA}
+                   "manifest_sha256": MANIFEST_SHA, "timing_sha256": TIMING_SHA,
+                   "output": str(output.resolve())}
     started = time.monotonic()
     with sqlite3.connect(output / "checkpoint.sqlite3") as checkpoint:
         checkpoint.executescript("""
@@ -114,7 +117,7 @@ def run(archive_root, output):
                         "Existing attempt does not match checkpoint")
                 attempt = attempts[0]["attempt"]
             else:
-                attempt = ledger.start(plan_id, fingerprint, registry)
+                attempt = ledger.start(plan_id, fingerprint, registry, once=True)
             checkpoint.execute("INSERT INTO binding VALUES (?, ?)", (attempt, identity))
         checkpoint.commit()
 

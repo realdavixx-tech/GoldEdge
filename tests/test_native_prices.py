@@ -2,7 +2,6 @@ import math
 import random
 import unittest
 from goldedge.native_prices import prepare_prices, reference_prices
-from goldedge.benchmark_native_prices import run
 
 
 class NativePriceTests(unittest.TestCase):
@@ -35,5 +34,3 @@ class NativePriceTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(prepare_prices([],[]),( [],0))
 
-    def test_benchmark(self):
-        self.assertEqual(run(2,20,"diverse",1)["status"],"synthetic_price_exact_match")

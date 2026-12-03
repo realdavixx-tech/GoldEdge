@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
+from tempfile import TemporaryDirectory
 
 from . import ledger
 from .audit import archive, inspect
@@ -23,16 +24,16 @@ def show(obj):
     print(json.dumps(obj, indent=2, sort_keys=True))
 
 
-def tracked(plan, inputs, work):
-    ledger.register(plan)
-    attempt = ledger.start(plan["id"], inputs)
+def tracked(plan, inputs, work, db=ledger.DB):
+    ledger.register(plan, db)
+    attempt = ledger.start(plan["id"], inputs, db)
     evidence = {}
     try:
         status = work(evidence) or "completed"
     except Exception as exc:
-        ledger.finish(attempt, "error", {**evidence, "error": str(exc)})
+        ledger.finish(attempt, "error", {**evidence, "error": str(exc)}, db)
         raise
-    ledger.finish(attempt, status, evidence)
+    ledger.finish(attempt, status, evidence, db)
     show({"attempt": attempt, "status":status, **{k:v for k,v in evidence.items() if k != "hours"}})
 
 
@@ -43,12 +44,20 @@ def audit(args):
     plan = read_json(ROOT / "experiments" / (plan_name + ".json"))
     if args.day.isoformat() != plan["day"]:
         raise ValueError("day differs from preregistered engineering pilot")
-    def work(evidence):
-        key, copy = archive(args.csv, ROOT / "local" / "raw")
+    def work(evidence, raw):
+        key, copy = archive(args.csv, raw)
         evidence.update({"sha256": key, "bytes": copy.stat().st_size})
         evidence["quality"] = inspect(copy, args.day, args.instrument)
-    tracked(plan, {"filename": args.csv.name, "declared_source": args.source,
-                   "symbol": args.instrument or "synthetic fixture", "utc_day": str(args.day)}, work)
+    inputs = {"filename": args.csv.name, "declared_source": args.source,
+              "symbol": args.instrument or "synthetic fixture", "utc_day": str(args.day)}
+    if args.source == "synthetic":
+        workspace = ROOT / "local" / "workspace"
+        workspace.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=workspace) as folder:
+            temp = Path(folder)
+            tracked(plan, inputs, lambda e: work(e, temp / "raw"), temp / "registry.sqlite3")
+    else:
+        tracked(plan, inputs, lambda e: work(e, ROOT / "local" / "raw"))
 
 
 def smoke():
@@ -56,7 +65,11 @@ def smoke():
     def work(evidence):
         days = [Day(*pair) for pair in plan["close_trough_cents"]]
         evidence["synthetic_only"] = breach_simulation(days, **plan["simulation"])
-    tracked(plan, {"data": "inline synthetic paths in registered plan"}, work)
+    workspace = ROOT / "local" / "workspace"
+    workspace.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=workspace) as folder:
+        tracked(plan, {"data": "inline synthetic paths in registered plan"}, work,
+                Path(folder) / "registry.sqlite3")
 
 
 def main():

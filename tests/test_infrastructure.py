@@ -128,3 +128,20 @@ class RiskAndJournal(unittest.TestCase):
             retry = ledger.start("test",{},db)
             ledger.finish(retry,"error",{"error":"missing data"},db)
             self.assertEqual([r["status"] for r in ledger.history(db)], ["rejected","error"])
+
+    def test_tracked_snapshot_cannot_be_opened_as_live_registry(self):
+        with self.assertRaises(ValueError):
+            ledger.connection(ledger.HISTORICAL_DB)
+
+    def test_one_attempt_guard_is_atomic_and_preserves_history(self):
+        with TemporaryDirectory() as folder:
+            db = Path(folder) / "registry.sqlite3"
+            plan = dict.fromkeys(("id","kind","question","inputs","method","decision_rule"), "once")
+            ledger.register(plan, db)
+            attempt = ledger.start("once", {}, db, once=True)
+            with self.assertRaises(ValueError):
+                ledger.start("once", {}, db, once=True)
+            ledger.finish(attempt, "rejected", {}, db)
+            with self.assertRaises(ValueError):
+                ledger.start("once", {}, db, once=True)
+            self.assertEqual(len(list(ledger.history(db))), 1)

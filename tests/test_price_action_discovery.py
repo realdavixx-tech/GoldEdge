@@ -18,6 +18,7 @@ from goldedge.price_action_discovery_data import (
 )
 from goldedge.price_action_discovery import (
     variants, day_record, summarize, write_new, run_discovery,
+    ordered_day_results, encode,
 )
 from goldedge.price_action_session import SessionClock
 from test_price_action_engine import Feed
@@ -194,6 +195,44 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(result["full_path_complete"])
         self.assertFalse(result["promotion_allowed"])
 
+    def test_primary_60s_trading_and_cost_parity(self):
+        # Uniformly compress the qualified 120s fixture AND its
+        # session clock. All raw gaps become shorter than 60s;
+        # the 90-minute context still fits and geometry is unchanged.
+        old = clock()
+        def compress(t):
+            return t*99//100
+        session = SessionClock(*(compress(t) for t in (
+            old.start_ms, old.entry_start_ms, old.entry_end_ms,
+            old.exit_ms, old.end_ms
+        )))
+        for direction in (1, -1):
+            with self.subTest(direction=direction):
+                quotes = tuple(Quote(compress(q.ts), q.bid, q.ask)
+                               for q in synthetic_day(direction=direction))
+                self.assertLessEqual(max(b.ts-a.ts for a, b in
+                                         zip(quotes, quotes[1:])), 60000)
+                v = replace(primary(), config=config(max_gap_ms=60000))
+                result = day_record(DAY, v, quotes, session)
+                self.assertEqual(result["status"], "observed_complete")
+                self.assertEqual(result["closed_trades"], 1)
+                self.assertEqual(result["net_usd"], Decimal("-7"))
+
+    def test_ordered_worker_evidence_parity(self):
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            payload, entry = fixture()
+            path = root/day_path(entry.day)
+            path.parent.mkdir(parents=True)
+            path.write_bytes(payload)
+            tasks = [(root, DAY, entry),
+                     (root, date(2015, 1, 5), None)]
+            serial = list(ordered_day_results(tasks, 1))
+            parallel = list(ordered_day_results(tasks, 2))
+            self.assertEqual([x[0] for x in serial], [x[0] for x in parallel])
+            self.assertEqual([encode(x[1]) for x in serial],
+                             [encode(x[1]) for x in parallel])
+
     def test_no_overwriting_evidence(self):
         with TemporaryDirectory() as d:
             p = Path(d)/"day.json"
@@ -211,6 +250,10 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(checked_path(root, Path("test.json")), p)
             with self.assertRaises(FileNotFoundError):
                 checked_path(root, Path("missing.json"))
+            with self.assertRaises(ValueError):
+                checked_path(root, p)
+            with self.assertRaises(ValueError):
+                checked_path(root, Path("..")/"test.json")
 
 
 if __name__ == "__main__":

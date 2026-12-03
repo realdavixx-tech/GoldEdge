@@ -1,13 +1,12 @@
 # GoldEdge — next actions
 
-Current phase: **Stage 1 — BOOK-010 EURUSD data/cost qualification and synthetic replay preparation**. Upon approved integration of this checkpoint, Stage 0 reset and reconciliation is closed. Preserve its archived evidence and all negative results; do not rerun past experiments.
+Current phase: **BOOK-010 EURUSD exploratory discovery preparation**. Stage 0 reconciliation is closed by the merged PR #103; PR #104 integrated the immutable discovery loader and replay accounting. Historical outcomes remain unreleased until the exact operator-approved invocation.
 
-1. Review the [Gate 1 qualification evidence](research/BOOK-010_GATE1.md). Verify synthetic session replay tests and CI before integrating; retain the immutable Gate 0 baseline.
-2. Build the restricted discovery loader against the exact verified EURUSD file manifest. Test synthetic inputs only until release. Implement durable per-day/transaction records, including raw/chart clock parity, gap/terminal exposure, all weekdays and intraday marked equity. No invented terminal fills.
-3. Confirm account-specific commission, document cost uncertainty, and freeze the session/cost/risk assumptions and exploratory comparison budget. Define exposure-matched and flat benchmarks and explicit decision rules under [RESEARCH.md](RESEARCH.md). Do not adjust thresholds after outcomes.
-4. Obtain explicit historical execution release with exact code/input/plan hashes and registry routing; run only 2015–2021 discovery. Keep 2021 coverage weakness visible. No sealed/walk-forward/reserve access.
-5. Review the first DD and FB evidence before expanding the other five families or acquiring additional data.
+1. Review and integrate the [discovery release proposal](research/BOOK-010_DISCOVERY_RELEASE.md) after green CI and explicit merge approval. The existing synthetic benchmark is sufficient; do not repeat data QA or add unrelated infrastructure.
+2. Synchronize clean main in the one checkout. Verify no protected process or registry writer is active. Display the exact plan with `python -m goldedge.price_action_release --show-plan`. Approve the exact commit, plan hash, provisional costs and scope before running the one-shot release. Do not start automatically on merge.
+3. Execute only the 14 prespecified exploratory comparisons on the fixed 2015–2021 EURUSD inventory. Retain all outcomes, missing/incomplete days and artifacts; do not repeat an attempt after a failure without reconciliation and a new approved plan. The runner compares raw/chart/context counts with earlier outcome-free QA diagnostics and records completed/error evidence in the central private registry.
+4. Review the summary and descriptive triage. No parameter tuning, reserved partition, new acquisition, funded-account or trading release. Confirmatory inference requires a new frozen study and the original [research protocol](RESEARCH.md).
 
-No Codex, autonomous controller, market outcome calculation, order or further acquisition is authorized by this checkpoint. Do not treat a synthetic regression as empirical evidence.
+No Codex, autonomous controller, order or further acquisition is authorized. No promotion or FTMO readiness claim. Source fidelity, independent review and account-specific execution costs remain outstanding.
 
-Use [PROJECT_STATUS.md](../PROJECT_STATUS.md) and [PROJECT_MASTER.md](../PROJECT_MASTER.md) for current scope. Historical handoffs remain retrievable by commit; superseded instructions are not active assignments.
+Use [PROJECT_STATUS.md](../PROJECT_STATUS.md) and [PROJECT_MASTER.md](../PROJECT_MASTER.md) for the roadmap. Preserve all prior evidence and failed experiments; do not restart completed research.

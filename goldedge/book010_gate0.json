@@ -1,0 +1,187 @@
+{
+  "book_id": "BOOK-010",
+  "revision": "0.5",
+  "status": "SYNTHETIC_ENGINEERING_READY_HISTORICAL_RELEASE_BLOCKED",
+  "historical_execution_allowed": false,
+  "reserved_validation_allowed": false,
+  "live_execution_allowed": false,
+  "classification": "Author parameters identified separately; all remaining numeric choices are SI unless marked RE.",
+  "author_reference": {
+    "instrument": "EURUSD",
+    "event_count": 70,
+    "ema_period": 20,
+    "entry_break_pips": 1,
+    "tip_break_pips": 1,
+    "target_from_fill_pips": 10,
+    "emergency_from_fill_pips": 10,
+    "chart_grid_pips": 1
+  },
+  "chart_proxy": {
+    "classification": "SI",
+    "event_policy": "valid_sequenced_quote_updates",
+    "signal_reference": "midpoint",
+    "rounding": "whole_pip_half_up",
+    "warmup_bars": 100,
+    "context_minutes": 90,
+    "pip": 0.0001,
+    "pipette": 1e-05,
+    "ema_seed": "mean_first_20_closed_bars"
+  },
+  "features": {
+    "trend_window_bars": 20,
+    "ema_slope_lookback": 10,
+    "ema_slope_min_pips": 2,
+    "trend_direction_fraction_min": 0.6,
+    "trend_efficiency_min": 0.55,
+    "impulse_min_pips": 12,
+    "strong_direction_fraction_min": 0.75,
+    "strong_efficiency_min": 0.7,
+    "pullback_depth_core": [
+      0.4,
+      0.6
+    ],
+    "pullback_depth_warning": 0.7,
+    "pullback_adverse_fraction_min": 0.6,
+    "pullback_efficiency_min": 0.45,
+    "ema_tolerance_pips": 2,
+    "pivot_left_right_bars": 2,
+    "pivot_prominence_synthetic_pips": 2,
+    "candidate_expiry_bars": 12
+  },
+  "dd": {
+    "group_min": 2,
+    "group_max": 6,
+    "small_range_pips": 3,
+    "body_fraction_max": 0.25,
+    "compression_ratio_max": 0.8,
+    "dispersion_core_pips": 1,
+    "dispersion_strong_variant_pips": 2
+  },
+  "fb": {
+    "signal_max_pips": 7,
+    "spike_range_ratio_min": 1.5,
+    "spike_duration_ratio_max": 0.75,
+    "spike_close_location_min": 0.75,
+    "spike_close_location_fraction_min": 0.6,
+    "strict_first_attempt": true
+  },
+  "sb": {
+    "attempt_gap_bars": [
+      1,
+      12
+    ],
+    "compact_tag_bars": [
+      1,
+      4
+    ],
+    "near_test_pips": 2,
+    "shallow_test_max_pips": 4,
+    "shallow_return_ratio_min": 0.6
+  },
+  "block": {
+    "bars": [
+      4,
+      12
+    ],
+    "height_max_pips": 7,
+    "contact_reset_pips": 2,
+    "break_side_touch_episodes_min": 2
+  },
+  "range": {
+    "duration_minutes": [
+      15,
+      120
+    ],
+    "min_width_pips": 12,
+    "touch_episodes_each_side_min": 2,
+    "touch_reset_pips": 3,
+    "level_tolerance_pips": 1,
+    "adjusted_line_inset_pips": [
+      1,
+      2
+    ],
+    "adjusted_line_min_bar_contacts": 3,
+    "revision_min_excursions": 2
+  },
+  "squeeze": {
+    "window_bars": 5,
+    "near_bars_min": 4,
+    "near_distance_pips": 4,
+    "touches_min": 2,
+    "nondecreasing_low_comparisons_min": 3,
+    "compression_ratio_max": 0.8,
+    "prior_median_window": 10,
+    "ema_required": false
+  },
+  "irb": {
+    "bounce_width_min_pips": 20,
+    "bounce_location_max": 0.25,
+    "mid_location": [
+      0.25,
+      0.75
+    ]
+  },
+  "arb": {
+    "outward_excursion_min_pips": 5,
+    "retest_tolerance_pips": 2,
+    "expiry_bars": 30,
+    "reentry_cutoff_comparator_pips": 3
+  },
+  "management": {
+    "main": "BV010-X02",
+    "patient_families": [
+      "BV010-S05",
+      "BV010-S07"
+    ],
+    "controls": [
+      "BV010-X00",
+      "BV010-X01"
+    ],
+    "extra_insurance_core_pips": 1,
+    "extra_insurance_alternative_pips": 2,
+    "allow_pyramiding": false,
+    "allow_target_reset": false,
+    "allow_stop_widening": false
+  },
+  "execution": {
+    "spread_gate_pips": 1,
+    "commission_model": null,
+    "latency_model": null,
+    "slippage_model": null,
+    "limit_fill_model": null,
+    "synthetic_trade_through_pipettes": 1,
+    "all_in_gate": null,
+    "session_policy": null,
+    "news_policy": null,
+    "gap_policy": null
+  },
+  "research_extensions": {
+    "calendar_exclusion_comparator_minutes_either_side": 5,
+    "funded_risk_fraction_scenarios": [
+      0.001,
+      0.0025,
+      0.005
+    ]
+  },
+  "blockers": [
+    "continuous source crosscheck chapters 7-15",
+    "meaningful pivot and obstacle policy review",
+    "chart-feed qualification",
+    "EURUSD data QA and discovery partition verification",
+    "execution cost latency fill calibration",
+    "calendar session gap policies",
+    "synthetic acceptance tests execution",
+    "review and manifest freeze before historical release"
+  ],
+  "gate0_synthetic": {
+    "source_sha256": "c1cf9f42103a826705ee515d8f3ed8d4753c5e2e50b559b69e0dfd3e9d044e7a",
+    "implementation_revision": "0.1",
+    "pre_impulse_reference_bars": 10,
+    "max_gap_ms": 120000,
+    "entry_cancellation_policy": "observe_only",
+    "gap_position_policy": "censor",
+    "entry_fill_policy": "later_event",
+    "dd_signals_per_impulse": 1,
+    "classification": "SI_SYNTHETIC_ONLY"
+  }
+}

@@ -3,6 +3,8 @@ Last review 2026-12-02. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Det
 
 ## Discovery transition · Study 012
 
+[OHLC Screen 30](docs/research/OHLC_SCREEN_30.md) links the fixed 30-trial machine-readable budget, rules, execution assumptions and status accounting. All entries are unrun E0 proposals for 2015–2021 exploratory screening.
+
 [Five retail FTMO strategy designs](docs/research/FTMO_FIVE_STRATEGIES.md) cover US100 closing demand, gold trend, gold quote recovery, bellwether earnings misses and Treasury auction surprises. The [retail discovery qualification](docs/research/RETAIL_DISCOVERY_QUALIFICATION.md) records the first three pre-replay decisions and attributes the two overlapping designs to PR #94.
 
 [Retail exploratory results](docs/research/RETAIL_EXPLORATORY_RESULTS.md) preserve two negative modeled discovery studies and the US100 benchmark comparisons. Quote recovery is discontinued.

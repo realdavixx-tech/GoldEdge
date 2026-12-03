@@ -2,7 +2,7 @@
 
 [Machine-readable budget](../../experiments/ohlc-screen-30.json) · [Executable Python signal reference](../../goldedge/ohlc_signals.py)
 
-**30 unrun discovery configurations.** Twelve XAUUSD, fourteen US100 and four EURUSD. The budget counts each specified instrument, timeframe, direction policy and parameter vector once. Both directions are rules within a row. Base and stress are mandatory cost scenarios on the same row. The 11 templates share economic exposures and should not be treated as independent discoveries. No Cartesian expansion, direction selection, parameter refit or filter search belongs to this budget.
+**Original frozen design: 30 discovery configurations.** See the completed exploratory outcome at the end of this document. The design below is preserved as the original specification. Twelve XAUUSD, fourteen US100 and four EURUSD. The budget counts each specified instrument, timeframe, direction policy and parameter vector once. Both directions are rules within a row. Base and stress are mandatory cost scenarios on the same row. The 11 templates share economic exposures and should not be treated as independent discoveries. No Cartesian expansion, direction selection, parameter refit or filter search belongs to this budget.
 
 | Trials | Signal | Main failure case |
 |---|---|---|
@@ -56,3 +56,21 @@ The arrays are prefix expressions. The `features` array lists ordered name-expre
 The checked-in ledger is the manifest's 30 IDs with initial status `unrun`. For an authorized run store one record per declared ID, including no-signal, blocked and failed runs, with the identities and result fields in `future_log`. Bind the resolved SHA-256, full manifest, code, inputs, calendar and coverage before performance access. Publish aggregate decisions and provenance and keep private bar inputs and trade ledgers local. Report both cost scenarios and unresolved exposures. Keep flat and same-clock matched-risk long as controls. For the latter use candidate entry times, candidate lot counts and candidate realized exit times with its own quote sides. This paired diagnostic conditions on candidate holding time. Neither control can become a candidate from this budget.
 
 Raw screening is limited to 2015–2021. Rank only as exploratory evidence and retain the complete trial log including overlapping prior designs. The [frozen protocol](../RESEARCH.md) governs any later preregistered comparison and multiplicity, chronological walk-forward, lockbox and prospective testing. The design has no market run, experiment registration, outcome or account authorization.
+
+
+## Completed exploratory screen — 2026-12-03
+
+Operator-reported outcome of `OHLC-SCREEN-30-INTRADAY-001`, on 2015–2021 discovery data, retained in `local/ohlc-screen-30-manual-001/`. The operator's read-only script verified the report's completed result and SHA-256 against the central registry and verified the leaderboard hash against the report; exact attempt ID and hashes were not included in the pasted output and must be transcribed separately. No independent remote access to the private artifacts is claimed.
+
+| Status | Count |
+|---|---:|
+| Completed | 25 |
+| Coverage-blocked | 5 |
+| Shortlisted | 0 |
+| Positive base modeled net (of completed) | 5 |
+| Positive stress modeled net (of completed) | 1 |
+| Flat in both | 1 |
+
+Only OHLC30-27 (US100 M30 high-volatility momentum) had positive stress net (+78.50 USD; base +199.76 USD), but it did not satisfy the full preregistered advancement gate. OHLC30-26 (XAUUSD M30 high volatility) was flat in both scenarios; zero net is not evidence of an edge. All other completed rows had negative stress net. Coverage blocked OHLC30-03, 06 and 28 (daily gold holding-period calendar/coverage), and 24 and 25 (historical index cash adjustments). Blocked rows are not losses or proof of failure.
+
+**Decision:** no promotion to tick replay, parameter optimization or holdout evaluation from this frozen family. Preserve all 30 outcomes, including the original detailed report and leaderboard, and do not repeat the batch for a better result. These are exploratory modeled OHLC fills with provisional calendars, unverified news, sampled equity, and cost/coverage limitations; they do not establish executable returns or FTMO readiness. The complete rules and existing local artifacts remain authoritative. No broader strategy-family rejection is inferred.

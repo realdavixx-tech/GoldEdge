@@ -60,7 +60,18 @@ Raw screening is limited to 2015–2021. Rank only as exploratory evidence and r
 
 ## Completed exploratory screen — 2026-12-03
 
-Operator-reported outcome of `OHLC-SCREEN-30-INTRADAY-001`, on 2015–2021 discovery data, retained in `local/ohlc-screen-30-manual-001/`. The operator's read-only script verified the report's completed result and SHA-256 against the central registry and verified the leaderboard hash against the report; exact attempt ID and hashes were not included in the pasted output and must be transcribed separately. No independent remote access to the private artifacts is claimed.
+Operator-reported outcome of `OHLC-SCREEN-30-INTRADAY-001`, on 2015–2021 discovery data, retained in `local/ohlc-screen-30-manual-001/`. The operator's read-only script verified the report's completed result and SHA-256 against the central registry and verified the leaderboard hash against the report; the operator subsequently supplied the exact attempt ID and hashes below. No independent remote access to the private artifacts is claimed.
+
+| Provenance field | Recorded identity |
+|---|---|
+| Attempt | `a08b4d0b-3af5-47a0-96c5-6ad0f7070607` |
+| Report SHA-256 | `0264a9d1b80d58a2699736e0c33ea56d190bec4f4eb0799a8338c31d054c84f5` |
+| Leaderboard SHA-256 | `27b4b89efe273d2336dcef1a23ac69d10f02ac0e35d48f32c4d5c0d8bb075832` |
+| Input SHA-256 (as recorded in report) | `b7f2756d5800e611fc48108cfc3b8491e84bb7713c8972454dcfa72a29e6dec5` |
+| Code SHA-256 (as recorded in binding) | `1f36c41a86415d619a571373639b0500da240d2935308404513393d0200a33b4` |
+| Manifest SHA-256 (as recorded in binding) | `2578129f56fb39b12cf9f1aec2ad108e2b94ba915e61ec29420e8f90d9175cc5` |
+
+The input, code and manifest identities are transcribed from the report, not independently recomputed during this reset.
 
 | Status | Count |
 |---|---:|

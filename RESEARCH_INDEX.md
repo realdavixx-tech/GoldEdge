@@ -3,7 +3,7 @@ Last review 2026-12-03. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Det
 
 ## Discovery transition · Study 012
 
-[OHLC Screen 30](docs/research/OHLC_SCREEN_30.md) preserves the frozen 30-trial budget and rules. [Completed exploratory outcome](docs/research/OHLC_SCREEN_30.md#completed-exploratory-screen--2026-12-03): 25 completed, five coverage-blocked, zero shortlisted; operator-reported hash verification; modeled OHLC only. Closed to rerun for selection. Exact artifact identifiers to be transcribed from the private verified report.
+[OHLC Screen 30](docs/research/OHLC_SCREEN_30.md) preserves the frozen 30-trial budget and rules. [Completed exploratory outcome](docs/research/OHLC_SCREEN_30.md#completed-exploratory-screen--2026-12-03): 25 completed, five coverage-blocked, zero shortlisted; operator-reported hash verification; modeled OHLC only. Closed to rerun for selection. Attempt `a08b4d0b-3af5-47a0-96c5-6ad0f7070607`; exact provenance fingerprints are recorded in the linked outcome.
 
 [Five retail FTMO strategy designs](docs/research/FTMO_FIVE_STRATEGIES.md) cover US100 closing demand, gold trend, gold quote recovery, bellwether earnings misses and Treasury auction surprises. The [retail discovery qualification](docs/research/RETAIL_DISCOVERY_QUALIFICATION.md) records the first three pre-replay decisions and attributes the two overlapping designs to PR #94.
 

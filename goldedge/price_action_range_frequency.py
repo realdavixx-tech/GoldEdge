@@ -115,7 +115,7 @@ class Breakout:
     boundary:int
     born:int
     extreme:int
-    excursion:bool=False
+    excursion_bar:int|None=None
     retest:bool=False
 
 
@@ -201,6 +201,9 @@ class RangeScanner:
                 if all(oriented(b,d)[1]<=edge and oriented(b,d)[2]>=opp
                        for b in bars[-6:]):
                     j=crossing(prices,d,edge+1,opp)
+                    if mask.any():
+                        self.counts["range_bar_evaluations"]+=1
+                        self.counts["RB_armed_bar_evaluations"]+=int(squeeze(bars,d,edge))
                     if j is not None:
                         if squeeze(bars,d,edge):
                             self.emit("RB",d,j,ts,spread,mask,edge)
@@ -209,7 +212,8 @@ class RangeScanner:
                         old=self.breakouts.get(d)
                         if old is None or old.boundary!=edge:
                             self.breakouts[d]=Breakout(d,edge,i,int(prices[j])*d)
-                            self._advance(self.breakouts[d],prices[j+1:])
+                            if not self._advance(self.breakouts[d],prices[j+1:],i):
+                                del self.breakouts[d]
         for family,d,trigger,opp,edge in candidates:
             self.counts[family+"_armed_bar_evaluations"]+=int(mask.any())
             j=crossing(prices,d,trigger,opp)
@@ -228,7 +232,10 @@ class RangeScanner:
             if lo<state.boundary-2:
                 del self.breakouts[d]
                 continue
-            if state.excursion and lo<=state.boundary+2 and cl>=state.boundary-2:
+            # The entire retest bar must follow the bar in which the
+            # excursion was observed. Do not infer the order of its extremes.
+            if (state.excursion_bar is not None and state.excursion_bar<i-1
+                    and lo<=state.boundary+2 and cl>=state.boundary-2):
                 state.retest=True
             if state.retest and b.high-b.low<=7 and lo<=state.boundary+2:
                 self.counts["ARB_armed_bar_evaluations"]+=int(mask.any())
@@ -237,17 +244,18 @@ class RangeScanner:
                     self.emit("ARB",d,j,ts,spread,mask,state.boundary)
                     del self.breakouts[d]
                     continue
-            if not self._advance(state,prices):
+            if not self._advance(state,prices,i):
                 del self.breakouts[d]
 
     @staticmethod
-    def _advance(state,prices):
+    def _advance(state,prices,bar_index):
         for p in prices:
             q=int(p)*state.direction
             if q<state.boundary-2:
                 return False
             state.extreme=max(state.extreme,q)
-            state.excursion |= state.extreme-state.boundary>=5
+            if state.excursion_bar is None and state.extreme-state.boundary>=5:
+                state.excursion_bar=bar_index
         return True
 
 

@@ -230,6 +230,11 @@ class Scanner:
             if candidate is None:
                 continue
             state, trigger, dd_trigger, dd, fb, sb, depth = candidate
+            if mask.any():
+                self.counts["swing_bar_evaluations"] += 1
+                self.counts["depth_band_evaluations"] += int(0.30 <= depth <= 0.70)
+                for family, armed in (("DD",dd),("FB",fb),("SB",sb)):
+                    self.counts[family+"_armed_bar_evaluations"] += int(armed)
             valid_low = max(state.anchor, int(np.ceil(state.peak-0.70*(state.peak-state.anchor)))-1)
             first_hit = first_cross(prices, d, trigger, state.peak, state.anchor)
             hits = []
@@ -301,11 +306,18 @@ def summarize_days(days):
     family = Counter(e["family"] for r in days for e in r["signals"])
     core = Counter(e["family"] for r in days for e in r["signals"]
                    if e["author_core_depth"])
+    diagnostics = Counter()
+    for r in days:
+        diagnostics.update(r["counts"])
     opportunities = sum(r["portfolio_opportunities"] for r in days)
     active = sum(r["portfolio_opportunities"]>0 for r in days)
     return {"calendar_days":n,"context_ready_days":ready,
             "missing_days":sum(r["raw_events"]==0 for r in days),
             "labels":{f:family[f] for f in FAMILIES},
+            "labels_per_ready_day":{f:family[f]/ready if ready else None for f in FAMILIES},
+            "family_active_days":{f:sum(any(e["family"]==f for e in r["signals"])
+                                        for r in days) for f in FAMILIES},
+            "diagnostics":dict(diagnostics),
             "core_depth_labels":{f:core[f] for f in FAMILIES},
             "portfolio_opportunities":opportunities,
             "opportunities_per_ready_day":opportunities/ready if ready else None,
@@ -341,6 +353,8 @@ def run():
     check(sha256(old.read_bytes()).hexdigest()=="d4295db75e4357bf222d33e93f6ee46fd31f6201c791a52d276e29aeed261326",
           "Prior summary fingerprint mismatch")
     spec=plan()
+    check((root/"local").resolve()==root/"local"
+          and old.resolve(strict=True)==old,"Redirected evidence path")
     lock=root/"local"/"book010-discovery.lock"
     with lock.open("x") as f:
         f.write(PLAN_ID)
@@ -364,6 +378,8 @@ def run():
                           for y in range(2015,2022)},
                 "daily":rows,"scope":"signal counts only; no fills, outcomes or P&L"}
         digest=write_new(out/"frequency.json",report)
+        check(sha256((out/"frequency.json").read_bytes()).hexdigest()==digest,
+              "Report hash mismatch")
         ledger.finish(attempt,"completed",{"artifact":str((out/"frequency.json").relative_to(root)),
             "sha256":digest,"aggregate":report["aggregate"]},db=db)
     except BaseException as exc:

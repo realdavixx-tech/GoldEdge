@@ -1,12 +1,12 @@
 # GoldEdge — next actions
 
-Current phase: **BOOK-010 EURUSD exploratory discovery preparation**. Stage 0 reconciliation is closed by the merged PR #103; PR #104 integrated the immutable discovery loader and replay accounting. Historical outcomes remain unreleased until the exact operator-approved invocation.
+Current phase: **frequency-first BOOK-010 exploration**. Stage 0 reconciliation is closed. BOOK-010-EURUSD-EXP-001 completed: DD one trade, FB zero, both insufficient evidence. The operator verified every daily artifact. Preserve the private registry and original experiment; do not rerun or overwrite V1. See [frequency screen and evidence](research/BOOK-010_FREQUENCY_V2.md).
 
-1. Review and integrate the [discovery release proposal](research/BOOK-010_DISCOVERY_RELEASE.md) after green CI and explicit merge approval. The existing synthetic benchmark is sufficient; do not repeat data QA or add unrelated infrastructure.
-2. Synchronize clean main in the one checkout. Verify no protected process or registry writer is active. Display the exact plan with `python -m goldedge.price_action_release --show-plan`. Approve the exact commit, plan hash, provisional costs and scope before running the one-shot release. Do not start automatically on merge.
-3. Execute only the 14 prespecified exploratory comparisons on the fixed 2015–2021 EURUSD inventory. Retain all outcomes, missing/incomplete days and artifacts; do not repeat an attempt after a failure without reconciliation and a new approved plan. The runner compares raw/chart/context counts with earlier outcome-free QA diagnostics and records completed/error evidence in the central private registry.
-4. Review the summary and descriptive triage. No parameter tuning, reserved partition, new acquisition, funded-account or trading release. Confirmatory inference requires a new frozen study and the original [research protocol](RESEARCH.md).
+1. Review and integrate the small frequency-screen PR after green CI and user merge approval. No additional execution-engine development or new data acquisition before the signal count.
+2. Run BOOK-010-FREQ-002 once from clean synchronized main, with the exact existing 2015–2021 EURUSD manifest, via `python -m goldedge.price_action_frequency --run`. No P&L or fills. Retain the output and registry record. No competing registry writers.
+3. Review DD, FB and SB opportunity rates, annual results and deduplicated portfolio frequency. User target: at least one valid trade per trading day on average, preferably 1–3. The five-minute clustered signal rate is a proxy only, not realized trading frequency. Report inactive days and both ready-day and calendar-day denominators.
+4. If frequency is insufficient, deprioritize these interpretations and screen the remaining source-inspired range/block-break families with minimal causal implementations. If frequency is sufficient, separately freeze and authorize a costed exploratory backtest using existing execution infrastructure. Do not select or loosen parameters based on profitability, and do not claim an edge from signal counts.
 
-No Codex, autonomous controller, order or further acquisition is authorized. No promotion or FTMO readiness claim. Source fidelity, independent review and account-specific execution costs remain outstanding.
+No Codex, autonomous controller, reserved dataset access, order, funded account or further acquisition authorized. Confirmatory research retains the original [frozen protocol](RESEARCH.md). No trading strategy validated.
 
-Use [PROJECT_STATUS.md](../PROJECT_STATUS.md) and [PROJECT_MASTER.md](../PROJECT_MASTER.md) for the roadmap. Preserve all prior evidence and failed experiments; do not restart completed research.
+Use [PROJECT_STATUS.md](../PROJECT_STATUS.md) and [PROJECT_MASTER.md](../PROJECT_MASTER.md) for the roadmap. Preserve all prior evidence and failed experiments.

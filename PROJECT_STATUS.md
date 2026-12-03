@@ -1,6 +1,6 @@
 # GoldEdge status — 2026-12-03
 
-**Current milestone: GoldEdge 2.0 reset.** No strategy is validated or approved. Acquisition, replay, autonomous controllers and new development are paused pending reconciliation.
+**Current milestone: Stage 1 — BOOK-010 EURUSD qualification and replay preparation.** Stage 0 closure is recorded by approved integration of this checkpoint. No strategy is validated or approved. Historical outcomes, new acquisition, autonomous controllers and live orders remain blocked. See [BOOK-010 Gate 1 evidence](docs/research/BOOK-010_GATE1.md) for merged Gate 0, current dataset fingerprints and operator-reported diagnostics.
 
 ## Operator-reported and verified through local script output
 
@@ -26,6 +26,6 @@ Discovery is restricted to the frozen period; walk-forward, final lockbox and re
 
 GitHub Actions passed for reset commit `537a5f3179724821d0c302fa49b8f9e5a327cef6` (run 47025102941). Subsequent verification bookkeeping is documentation-only; final head CI and explicit merge approval remain the integration gates.
 
-## Remaining reset gates
+## Historical reset handoff and current next actions
 
 See [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) for the action list and [PROJECT_MASTER.md](PROJECT_MASTER.md) for the roadmap. The complete historical status, including measured acquisition checkpoints and prior engineering verification, is [preserved at the pre-reset commit](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/PROJECT_STATUS.md). Its old next actions are superseded, not its evidence.

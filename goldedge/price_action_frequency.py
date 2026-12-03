@@ -7,7 +7,6 @@ quote group is examined in order. All numerical rules are fixed SIs.
 from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -135,6 +134,20 @@ class Scanner:
         bars = self.bars
         i = len(bars)-1
         a = self.anchor[d]
+        # A pivot confirmed during a pullback must not overwrite the
+        # active impulse. Keep its identity until a new extreme,
+        # anchor violation or age expiry; otherwise SB loses its
+        # first-break history precisely when the retest confirms.
+        previous = self.swing[d]
+        if previous is not None:
+            current_high = oriented(bars[i], d)[1]
+            current_low = oriented(bars[i], d)[2]
+            if (i-previous.anchor_index <= RULES["max_swing_bars"]
+                    and current_high <= previous.peak
+                    and current_low > previous.anchor):
+                a = previous.anchor_index
+            else:
+                self.swing[d] = None
         if a is None or i-a > RULES["max_swing_bars"] or i-a < 3:
             return None
         origin = oriented(bars[a], d)[2]

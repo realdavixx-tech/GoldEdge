@@ -222,6 +222,14 @@ class StructuralExit:
                 and pivot.price > 1,
                 "Invalid pivot price"
             )
+            check(
+                pivot.occurrence_bar_start_seq is None
+                or (
+                    type(pivot.occurrence_bar_start_seq) is int
+                    and 0 <= pivot.occurrence_bar_start_seq <= pivot.occurrence_seq
+                ),
+                "Invalid pivot occurrence interval"
+            )
 
         self.last_seq = seq
         self.last_ms = quote.ts
@@ -298,6 +306,12 @@ class StructuralExit:
             or pivot.occurrence_ms < self.fill_ms
         ):
             reason = "pre_entry_pivot"
+
+        elif (
+            pivot.occurrence_bar_start_seq is not None
+            and pivot.occurrence_bar_start_seq <= self.fill_seq
+        ):
+            reason = "entry_straddling_pivot"
 
         elif d*(new-old) <= 0:
             reason = "not_tighter"

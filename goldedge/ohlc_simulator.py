@@ -148,10 +148,10 @@ def simulate(spec,bars,scenario,decisions=None):
             if position is not None and exit_due:
                 settle(mid,"timed_or_signal",i)
         if pending is not None and not occupied and position is None and not last and not session_filled:
-            side,lots,D=pending
+            side,lots,D,raw_D=pending
             px=fill(mid,side)
             target_r=spec["target_r"]
-            target=None if target_r is None else px+side*grid(dec(target_r)*D,tick,1)
+            target=None if target_r is None else px+side*grid(dec(target_r)*raw_D,tick,1)
             position=dict(side=side,lots=lots,distance=D,price=px,mid=mid,day=day,
                           i=i,stop=px-side*D,target=target,missing=False,overnight=False)
             session_filled=True
@@ -180,7 +180,7 @@ def simulate(spec,bars,scenario,decisions=None):
                     if sizing is None:
                         counts[reason]+=1
                     else:
-                        pending=(side,*sizing)
+                        pending=(side,*sizing,dec(signal["stop_distance"]))
                 else:
                     counts["clock_veto"]+=1
     counts["unresolved_trades"]=int(position is not None)

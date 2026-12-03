@@ -22,7 +22,7 @@
 | 5 — Validation | Freeze candidate and pipeline before chronological walk-forward and one approved final evaluation. Stress costs, tail risk, risk sizing and FTMO path constraints; reject fragile candidates. |
 | 6 — Demo and automation | Only after credible validation, reconcile forward demo performance, independent risk controls, execution and failure handling. Capital or trading requires separate authorization. |
 
-Only Stage 0 is active. Each later stage requires a specific, justified assignment. A reset is not permission to change frozen research protocols, remove negative evidence, or reopen failed holdouts.
+Stage 0 reconciliation is closed upon approved integration of this checkpoint. The only active assignment is Stage 1 BOOK-010 EURUSD data/cost qualification and synthetic replay preparation; no historical outcome run is released. See [Gate 1 evidence](docs/research/BOOK-010_GATE1.md). Each later stage requires a specific, justified assignment. A reset is not permission to change frozen research protocols, remove negative evidence, or reopen failed holdouts.
 
 ## Retention and authority
 

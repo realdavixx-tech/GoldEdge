@@ -50,7 +50,7 @@ Canonical metadata, source URLs, authors, publication dates, sample details wher
 - **GE-EXEC-001** engineering evidence, not financial E4/E5: [BT-001](docs/BT_001.md), quote-side replay, latency, observed equity and gaps. No broker calibration. Stage D and E2 flat-only passes; 1,801,550 ticks across 28 days, zero orders; operator output, not trading evidence.
 - Risk and FTMO assumptions: [data and execution](docs/DATA_AND_EXECUTION.md), [roadmap](docs/STRATEGIC_ROADMAP.md), [protocol](docs/RESEARCH.md). Verify current rules before deployment.
 - Negative/inconclusive: initial common-market screen and MARKET-003 inconclusive; see [Phase 0](docs/PHASE_0_RESULTS.md). HYP-002 rejected, see GE-MKT-008. Preserve future failures in registry and journal.
-- Canonical registry: experiments/registry.sqlite3; plans experiments/*.json; [journal](RESEARCH_JOURNAL.md); [checkpoint](docs/NEXT_SESSION.md). Local database not independently inspected remotely.
+- Authoritative operator registry: local/registry.sqlite3 (private, merged during reset); experiments/registry.sqlite3 is a historical tracked snapshot; plans experiments/*.json; [journal](RESEARCH_JOURNAL.md); [checkpoint](docs/NEXT_SESSION.md). Local database not independently inspected remotely.
 
 ## Supplemental mechanism literature | 2026-11-29
 - GE-LIT-008 E2: Nagel (2012), Evaporating Liquidity, RFS 25(7), 2005–2039, https://academic.oup.com/rfs/article-abstract/25/7/2005/1602153; working paper https://doi.org/10.3386/w17653. Equity reversal/liquidity provision, abstract-level. No five-minute gold applicability established; cost/sample specifics not reviewed. Relevance: HYP-001 proposal.

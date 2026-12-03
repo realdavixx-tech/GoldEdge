@@ -1,5 +1,5 @@
 # GoldEdge session handoff — 30 November 2026
-Read MASTER_KNOWLEDGE.md, RESEARCH_INDEX.md and docs/NEXT_SESSION.md first, then this branch handoff. Read the final integration checkpoint below before following older PC tasks. No emails required for development. No new market price access, live orders, paid challenge, strategy rerun, registry modification or lockbox opening this session.
+Historical handoff only — superseded by GoldEdge 2.0. Follow the [current roadmap](../../PROJECT_MASTER.md) and [current handoff](../NEXT_SESSION.md), not the old tasks below. Read the final integration checkpoint below before following older PC tasks. No emails required for development. No new market price access, live orders, paid challenge, strategy rerun, registry modification or lockbox opening this session.
  
 ## Delivered on PR72
 - COST_001.md: dated FTMO policies, frozen cost assumption audit, prospective protocol proposal. No registration/calibration.
@@ -35,12 +35,12 @@ PR #72 carried the research reconciliation, followed by PR #73 with the Controll
 
 ### Controller V1 and sequential review
 
-The operator's Windows PowerShell qualification passed for deterministic execution, repeat-skip behavior and one read-only AI invocation. The [V1 qualification record](../GOLDEDGE_AUTOMATION_V1.md) preserves the exact usage, elapsed time and final hash. Actual model and reasoning effort remain unverified from JSONL.
+The operator's Windows PowerShell qualification passed for deterministic execution, repeat-skip behavior and one read-only AI invocation. The [V1 qualification record](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/docs/GOLDEDGE_AUTOMATION_V1.md) preserves the exact usage, elapsed time and final hash. Actual model and reasoning effort remain unverified from JSONL.
 
 Prepared PR #72 against the fetched main at `b1059ea` and stacked PR #73 on PR #72’s resolution `6315ccf`. Windows local regressions passed with 250 tests on #72 and 266 on the stack. Windows and Ubuntu checks passed on the reviewed heads. Main includes #72 at `8347681`, #73 at `2b42e5b` and #74 at `a97f9c0`.
 
-For the next session, use the integrated main baseline. Keep COST-001 prospective and resolve data rights and draft coverage differences before protocol freeze. Leave the verified HYP-004 rejection and original incident closed to rerun. Prioritize V2 isolation and qualification design, remote management review and usage monitoring only in a separately assigned session. See the [automation roadmap](../NEXT_SESSION.md#goldedge-automation-roadmap--next-session).
+For the next session, use the integrated main baseline. Keep COST-001 prospective and resolve data rights and draft coverage differences before protocol freeze. Leave the verified HYP-004 rejection and original incident closed to rerun. Prioritize V2 isolation and qualification design, remote management review and usage monitoring only in a separately assigned session. See the [automation roadmap](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/docs/NEXT_SESSION.md#goldedge-automation-roadmap--next-session).
 
 ## 1 December follow-up
 
-[Controller V2.1](../GOLDEDGE_AUTOMATION_V21.md) adds offline synthetic qualification, exact path checks and simulated approvals. OS isolation qualification and live write execution remain pending.
+[Controller V2.1](https://github.com/realdavixx-tech/GoldEdge/blob/fe06136092943d50398c48cf6e96aac956e2acc4/docs/GOLDEDGE_AUTOMATION_V21.md) adds offline synthetic qualification, exact path checks and simulated approvals. OS isolation qualification and live write execution remain pending.

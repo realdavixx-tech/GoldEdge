@@ -2,10 +2,17 @@
 
 These instructions apply to engineering and research work throughout this repository. Follow the current user request and preserve project safety boundaries.
 
-## Autonomous operation
+## GoldEdge 2.0 operating policy
+- The current mandate and ordered roadmap are in [PROJECT_MASTER.md](PROJECT_MASTER.md). [PROJECT_STATUS.md](PROJECT_STATUS.md) is the state snapshot and [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) is the short actionable handoff. Historical milestones are evidence, not current instructions.
+- Cleanup and reconciliation are the only active workstreams until the reset gate is closed. Suspend autonomous controllers and routine model-orchestrated research. Do not launch historical acquisitions, strategy screens, optimizations or new engineering unless separately authorized.
+- Existing research and frozen protocols remain valid within their original evidence scope. Do not restart rejected studies or consume holdouts. No instrument is selected as a primary trading market merely because its data are available.
+- The authoritative operator registry is `local/registry.sqlite3`. On authorized research invocations explicitly set `GOLDEDGE_REGISTRY_DB` to that file. Do not use the Git-tracked snapshot as a live database. Explicit per-run registries must be reviewed before future use. Synthetic tests must use an isolated disposable registry; never run smoke or tests against the live database. Do not publish the private central registry.
+- Remove redundant working copies and superseded implementation only after checking imports, CLI entry points, documentation references, test coverage, experiment provenance and recoverability. Use Git history for retired committed material. Never delete original market data, unique results or recovery artifacts merely because they are old.
+
+## Authorized manual operation
 - Complete authorized assignments independently. Do not ask approval for routine inspection, implementation, synthetic verification, documentation, or other reversible steps within scope.
 - Inspect the branch, working tree, relevant handoff, and active process state before changing shared project files. Preserve all pre-existing user changes. Never automatically stash, reset, clean, overwrite, or stage unrelated files.
-- Prefer an isolated Git worktree and a dedicated `codex/` task branch for new development, especially when the primary checkout is dirty or a research run may be active.
+- Use the single checkout at `C:\GoldEdge` and its existing `.venv`. Prefer a scoped task branch in that checkout when clean and idle. Do not create sibling project folders, duplicate environments, release clones or new worktrees as a routine workflow. If a separate worktree is genuinely necessary, obtain explicit approval and place it under ignored `local/workspace/`, then remove it when finished.
 - Write and debug relevant synthetic tests during engineering assignments, then run regression tests before declaring engineering work complete. Never use synthetic tests as market evidence.
 - Scoped commits, pushes to dedicated task branches, and draft pull requests are allowed when they serve the authorized assignment. Stage and commit only task files. Require explicit user approval before merging into `main`.
 - Require explicit user approval before changing a frozen research protocol, accessing a reserved dataset, submitting a trading order, or spending money. Routine project work within an authorized assignment does not need repeated approval.
@@ -19,7 +26,7 @@ These instructions apply to engineering and research work throughout this reposi
 
 ## Permanent knowledge and retrieval
 - GitHub is the shared permanent knowledge system for ChatGPT research, Codex engineering, and independent research agents. Preserve material decisions, experiment outcomes, limitations, provenance, and session handoffs in canonical project documentation.
-- For research, start with `MASTER_KNOWLEDGE.md`, route through `RESEARCH_INDEX.md`, then read the relevant canonical evidence and current `docs/NEXT_SESSION.md` checkpoint. Consult `PROJECT_MASTER.md`, `PROJECT_STATUS.md`, and `RESEARCH_JOURNAL.md` when scope or project state requires them.
+- For project direction start with `PROJECT_MASTER.md`, `PROJECT_STATUS.md` and `docs/NEXT_SESSION.md`. For research evidence use `MASTER_KNOWLEDGE.md`, `RESEARCH_INDEX.md` and the linked canonical records. Consult `RESEARCH_JOURNAL.md` for historical decisions, not current assignments.
 - Maintain the research encyclopedia and its cross-reference structure. Record claim type, evidence level, source and access limits, sample and method, costs, counterevidence, uncertainty, experiment IDs, hashes, and separate status for inference, profitability, robustness, account suitability, and deployment. Mark unknowns explicitly.
 - Do not duplicate canonical evidence unnecessarily. Never restart completed research when verified records answer the question; identify real gaps and pursue only the missing work.
 

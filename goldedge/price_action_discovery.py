@@ -5,6 +5,7 @@ No CLI, live trading, validation access or registry mutation in this revision.
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from itertools import islice
 from dataclasses import asdict, dataclass
 from datetime import date
@@ -289,7 +290,10 @@ def ordered_day_results(tasks, workers):
     if workers == 1:
         yield from map(_day_task, tasks)
         return
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    # Polars may already have initialized native threads in the parent.
+    # Forking that state can deadlock on Linux; match Windows spawn.
+    with ProcessPoolExecutor(max_workers=workers,
+                             mp_context=get_context("spawn")) as pool:
         it = iter(tasks)
         while True:
             batch = tuple(islice(it, 2*workers))

@@ -59,17 +59,10 @@ def synthetic_day(close=True, target=False, direction=1):
     f = Feed(direction=direction)
     c = Collector()
     f.engine = c
-    # Feed.prepare adds 60,000 ms on top of the last quote's
-    # 10 ms advance. Keep the actual raw gap at 60,000 ms so
-    # the proposed 60-second reset policy preserves warmup.
-    for _ in range(100):
-        f.bar([11000, 11001, 11000])
-        f.ts += 59990
-    for i in range(20):
-        p = 11000+3*i
-        f.bar([p, p+3], advance=2)
-    f.correction()
-    f.doji()
+    # Reuse the already qualified Gate 0/1 trading fixture and
+    # its 120-second gap policy. These tests isolate accounting;
+    # exact 60-second gap boundaries have separate clock tests.
+    f.arm()
     f.event(11039)
     f.event(11040)
     if target:
@@ -82,7 +75,7 @@ def synthetic_day(close=True, target=False, direction=1):
 
 def primary(direction_family="DD"):
     v = next(v for v in variants() if v.name == direction_family+"-primary")
-    return replace(v, config=config(max_gap_ms=60000))
+    return replace(v, config=config(max_gap_ms=120000))
 
 
 class DiscoveryTests(unittest.TestCase):

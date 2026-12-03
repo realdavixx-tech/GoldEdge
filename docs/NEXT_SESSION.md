@@ -2,9 +2,9 @@
 
 Current phase: **Stage 0 — reset and reconciliation**. Do not resume the old next-session sequence.
 
-1. The OHLC outcome summary and provenance identifiers are recorded. Review the archived uncommitted report and remaining local literature/acquisition edits for unique evidence, and preserve recovery material. Do not rerun the completed batch.
+1. The OHLC outcome summary and provenance identifiers are recorded. The separate archived batch report and literature edit have been recovered into the knowledge base. Verify archived-batch hashes against the private output and central registry, and confirm the old adapter commit and acquisition utilities remain recoverable. Do not adopt unqualified utilities merely to recover them. Do not rerun the completed batch.
 2. Central registry routing and smoke isolation passed local regression; preserve per-run checkpoint databases and historical evidence. Do not rerun historical experiments merely to verify migration.
-3. The scoped controller and standalone benchmark retirements passed regression; 98 merged remote branches were deleted and local benchmark cleanup completed. Retire the obsolete unmerged automation-only branch after confirming recoverability. Preserve PR #94's distinct research proposals and their later counterevidence; no automatic implementation. Defer additional engine simplification until justified by a concrete research need.
+3. The scoped controller and standalone benchmark retirements passed regression; 98 merged remote branches were deleted and local benchmark cleanup completed. The obsolete automation-only branch was retired after backup. Preserve PR #94's distinct research proposals and their later counterevidence; no automatic implementation. Defer additional engine simplification until justified by a concrete research need.
 4. After the remaining evidence audit, verify final PR revision and CI, then obtain explicit merge approval. No historical market rerun is necessary for cleanup.
 5. Review and close the reset gate. Then select one evidence-first research question under [PROJECT_MASTER.md](../PROJECT_MASTER.md) and [RESEARCH.md](RESEARCH.md).
 

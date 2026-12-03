@@ -12,6 +12,8 @@ from .execution import Quote, check
 from .price_action import PIP, signal_pips
 from .price_action_management import (
     StructuralExit,
+    ExitObservation,
+    TipUpdate,
     PIPETTE,
     OVERLAYS,
 )
@@ -117,6 +119,11 @@ class TradeResult:
     emergency_seen: bool
     entry_invalidation: ExecutionMark | None = None
     emergency_trigger: ExecutionMark | None = None
+    initial_tip_trigger: int | None = None
+    final_tip_trigger: int | None = None
+    tip_updates: tuple[TipUpdate, ...] = ()
+    exit_observation: ExitObservation | None = None
+    competing_market_exit: str | None = None
 
 
 @dataclass(frozen=True)
@@ -129,6 +136,11 @@ class GapCensoredPosition:
     gap_to_ms: int
     pending_exit_reason: str | None
     emergency_seen: bool
+    initial_tip_trigger: int | None = None
+    final_tip_trigger: int | None = None
+    tip_updates: tuple[TipUpdate, ...] = ()
+    exit_observation: ExitObservation | None = None
+    emergency_trigger: ExecutionMark | None = None
 
 
 class SyntheticExecution:
@@ -375,7 +387,8 @@ class SyntheticExecution:
         )
 
     def close_position(
-        self, quote, seq, exit_price, reason
+        self, quote, seq, exit_price, reason,
+        competing_market_exit=None
     ):
         m = self.position
 
@@ -414,7 +427,12 @@ class SyntheticExecution:
                 self.emergency_events.get(
                     self.position_intent.decision_seq
                 )
-            )
+            ),
+            initial_tip_trigger=m.initial_tip_trigger,
+            final_tip_trigger=m.tip_trigger,
+            tip_updates=tuple(m.tip_updates),
+            exit_observation=m.exit_observation,
+            competing_market_exit=competing_market_exit
         )
 
         self.trades.append(result)
@@ -472,19 +490,6 @@ class SyntheticExecution:
         if d*(executable-m.emergency) <= 0:
             self.record_emergency(quote, seq)
 
-        if (
-            not self.emergency_seen
-            and d*(
-                executable-m.target_threshold
-            ) >= 0
-        ):
-            self.close_position(
-                quote, seq, m.target,
-                "target_during_pending_exit"
-            )
-
-            return
-
         eligible = []
 
         if observation.reason != "emergency_stop":
@@ -520,6 +525,20 @@ class SyntheticExecution:
                 eligible.append((
                     ready, 0, "emergency_stop"
                 ))
+
+        # Preserve the frozen synthetic target-first policy, but
+        # expose when a market exit could also execute on this event.
+        if (
+            not self.emergency_seen
+            and d*(executable-m.target_threshold) >= 0
+        ):
+            competing = min(eligible)[2] if eligible else None
+            self.close_position(
+                quote, seq, m.target,
+                "target_during_pending_exit",
+                competing_market_exit=competing
+            )
+            return
 
         if eligible:
             _, _, reason = min(eligible)
@@ -561,7 +580,14 @@ class SyntheticExecution:
                         if m.exit_observation is not None
                         else None
                     ),
-                    emergency_seen=self.emergency_seen
+                    emergency_seen=self.emergency_seen,
+                    initial_tip_trigger=m.initial_tip_trigger,
+                    final_tip_trigger=m.tip_trigger,
+                    tip_updates=tuple(m.tip_updates),
+                    exit_observation=m.exit_observation,
+                    emergency_trigger=self.emergency_events.get(
+                        self.position_intent.decision_seq
+                    )
                 )
             )
 

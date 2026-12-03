@@ -441,6 +441,10 @@ class SyntheticExecution:
         self.position_intent = None
         self.emergency_seen = False
 
+    def scheduled_exit(self, quote, seq):
+        """Optional eligible clock-driven market exit; base has none."""
+        return None
+
     def process_position(self, quote, seq):
         m = self.position
 
@@ -452,6 +456,8 @@ class SyntheticExecution:
         executable = Decimal(str(
             quote.bid if d == 1 else quote.ask
         ))
+
+        scheduled = self.scheduled_exit(quote, seq)
 
         if m.status == "open":
             pivot = self.known_pivot()
@@ -466,6 +472,11 @@ class SyntheticExecution:
             )
 
             if observation is None:
+                if scheduled is not None:
+                    self.close_position(
+                        quote, seq, self.market_price(quote, -d),
+                        scheduled[2]
+                    )
                 return
 
             if observation.reason == "target_observed":
@@ -473,11 +484,23 @@ class SyntheticExecution:
                 # No favorable gap-price improvement.
                 self.close_position(
                     quote, seq, m.target,
-                    "target"
+                    "target",
+                    competing_market_exit=(
+                        scheduled[2] if scheduled is not None else None
+                    )
                 )
+                return
 
-            elif observation.reason == "emergency_stop":
+            if observation.reason == "emergency_stop":
                 self.record_emergency(quote, seq)
+
+            # A previously scheduled order can execute on this quote.
+            # Newly observed technical/emergency orders cannot.
+            if scheduled is not None:
+                self.close_position(
+                    quote, seq, self.market_price(quote, -d),
+                    scheduled[2]
+                )
 
             return
 
@@ -490,7 +513,7 @@ class SyntheticExecution:
         if d*(executable-m.emergency) <= 0:
             self.record_emergency(quote, seq)
 
-        eligible = []
+        eligible = [] if scheduled is None else [scheduled]
 
         if observation.reason != "emergency_stop":
             ready = (
@@ -595,7 +618,8 @@ class SyntheticExecution:
             self.position_intent = None
             self.emergency_seen = False
 
-    def step(self, quote, seq):
+    def step(self, quote, seq, *, chart_event=True):
+        check(type(chart_event) is bool, "Invalid chart event flag")
         check(isinstance(quote, Quote),
               "Invalid quote")
 
@@ -627,7 +651,7 @@ class SyntheticExecution:
         elif self.pending_entry is not None:
             self.process_entry(quote, seq)
 
-        event = self.signals.step(quote, seq)
+        event = self.signals.step(quote, seq, chart_event=chart_event)
 
         intent = self.select_intent(event)
 

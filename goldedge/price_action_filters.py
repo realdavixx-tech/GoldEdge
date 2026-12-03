@@ -14,6 +14,7 @@ from .price_action_context import CONTEXT_MS
 from .price_action_engine import (
     SignalEngine,
     GateRequest,
+    SignalEvent,
 )
 
 
@@ -289,7 +290,8 @@ class FilteredSignalEngine:
             > self.max_gap_ms
         )
 
-    def step(self, quote, seq):
+    def step(self, quote, seq, *, chart_event=True):
+        check(type(chart_event) is bool, "Invalid chart event flag")
         check(isinstance(quote, Quote),
               "Invalid quote")
 
@@ -309,6 +311,8 @@ class FilteredSignalEngine:
         )
 
         if self.gap_before(quote):
+            # The first raw quote after a reset seeds the new chart.
+            chart_event = True
             self.gap_log.append((
                 self.current_seq,
                 self.current_quote.ts,
@@ -330,6 +334,12 @@ class FilteredSignalEngine:
 
         if self.coverage_start_ms is None:
             self.coverage_start_ms = quote.ts
+            chart_event = True
+
+        # All raw events update the execution/gap clock, but only
+        # selected chart events update the bar and signal clock.
+        if not chart_event:
+            return SignalEvent()
 
         # The existing engine evaluates signals
         # before this event's bar is published

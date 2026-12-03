@@ -4,6 +4,8 @@ Pure synthetic day replay and reporting can be exercised in tests.
 No CLI, live trading, validation access or registry mutation in this revision.
 """
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from itertools import islice
 from dataclasses import asdict, dataclass
 from datetime import date
 from decimal import Decimal
@@ -18,7 +20,8 @@ from .price_action_baseline import AUTHOR, CHART
 from .price_action_execution import ExecutionConfig
 from .price_action_session import SessionClock, SessionReplay
 from .price_action_discovery_data import (
-    INVENTORY_SHA256, QA_SHA256, weekdays, verify_inventory, load_day,
+    INVENTORY_SHA256, QA_SHA256, MISSING_DATES, EXPECTED_TICKS,
+    weekdays, verify_inventory, load_day, inventory_hash,
 )
 
 HISTORICAL_RELEASED = False
@@ -269,7 +272,33 @@ def run_discovery(root, run_name):
     raise RuntimeError("Registry-bound frozen release not implemented")
 
 
-def _batch_replay(root, output, entries):
+def _evaluate_quotes(day, quotes):
+    return [day_record(day, v, quotes) for v in variants()]
+
+
+def _day_task(task):
+    root, day, entry = task
+    quotes = load_day(root, entry) if entry is not None else ()
+    return day, _evaluate_quotes(day, quotes)
+
+
+def ordered_day_results(tasks, workers):
+    """Bound in-flight evidence; only the parent writes ordered files."""
+    check(type(workers) is int and 1 <= workers <= 16,
+          "Unqualified worker count")
+    if workers == 1:
+        yield from map(_day_task, tasks)
+        return
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        it = iter(tasks)
+        while True:
+            batch = tuple(islice(it, 2*workers))
+            if not batch:
+                break
+            yield from pool.map(_day_task, batch, chunksize=1)
+
+
+def _batch_replay(root, output, entries, workers=16):
     """Internal orchestration for a future approved release.
 
     Caller must verify inventory, reserve a unique run directory, register
@@ -277,19 +306,24 @@ def _batch_replay(root, output, entries):
     """
     by_day = {e.day: e for e in entries}
     check(len(by_day) == len(entries), "Duplicate manifest day")
+    check(set(by_day) == set(weekdays())-MISSING_DATES
+          and sum(e.ticks for e in entries) == EXPECTED_TICKS
+          and inventory_hash(sorted(entries, key=lambda e: e.day)) == INVENTORY_SHA256,
+          "Incorrect frozen input inventory")
     matrix = variants()
     by_variant = {v.name: [] for v in matrix}
     day_hashes = []
-    for day in weekdays():
-        entry = by_day.get(day)
-        quotes = load_day(root, entry) if entry is not None else ()
-        records = []
-        for v in matrix:
-            record = day_record(day, v, quotes)
-            records.append(record)
-            by_variant[v.name].append(record)
+    tasks = ((root, day, by_day.get(day)) for day in weekdays())
+    for day, records in ordered_day_results(tasks, workers):
+        check([r["variant"] for r in records] == [v.name for v in matrix]
+              and all(r["date"] == day.isoformat() for r in records),
+              "Worker evidence identity mismatch")
+        for record in records:
+            by_variant[record["variant"]].append(record)
         digest = write_new(output/f"{day.isoformat()}.json", records)
         day_hashes.append((day.isoformat(), digest))
+        if len(day_hashes) % 100 == 0 or len(day_hashes) == 1827:
+            print(f"Completed {len(day_hashes)}/1827 days", flush=True)
         # Keep a lean summary ledger rather than retaining all audit objects.
         for v in matrix:
             r = by_variant[v.name][-1]
@@ -302,6 +336,7 @@ def _batch_replay(root, output, entries):
     summary = {
         "input_sha256": INVENTORY_SHA256, "qa_sha256": QA_SHA256,
         "day_files": day_hashes,
+        "workers": workers,
         "matrix": [asdict(v) for v in matrix],
         "results": {k: summarize(v) for k, v in by_variant.items()},
         "annual": {k: {str(y): summarize([r for r in v

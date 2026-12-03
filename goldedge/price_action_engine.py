@@ -3,9 +3,9 @@
 Automatically connects impulse, pullback, DD and FB
 components. No historical loaders, orders or registry.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from .price_action_baseline import AUTHOR, DD
+from .price_action_baseline import AUTHOR, DD, FEATURES
 from .execution import Quote, check
 from .price_action import signal_pips
 
@@ -182,6 +182,7 @@ class SignalEngine:
         # cannot inform its own signal.
         previous_snapshot = self.context.snapshot
         previous_impulse = self.context.active_impulse
+        previous_partial = self.context.builder.partial
 
         snapshot = self.context.step(quote, seq)
         impulse = self.context.active_impulse
@@ -204,6 +205,16 @@ class SignalEngine:
             previous_snapshot is not None
             and previous_impulse == impulse
         )
+
+        # A previous completed snapshot cannot erase an adverse
+        # excursion already observed in the still-forming bar.
+        # Only the pre-event partial is used for crossing decisions.
+        intrabar_depth_ok = True
+        if prior_valid and previous_partial is not None:
+            d = impulse.direction
+            extreme = previous_partial.low if d == 1 else previous_partial.high
+            depth = d * (impulse.end-extreme) / (d * (impulse.end-impulse.start))
+            intrabar_depth_ok = depth <= FEATURES["pullback_depth_core"][1]
 
         price = signal_pips(quote)
 
@@ -240,6 +251,11 @@ class SignalEngine:
                 ctx = previous_snapshot.fb_context(
                     path, stop
                 )
+                if not intrabar_depth_ok:
+                    ctx = replace(
+                        ctx, straight_substantial_pullback=False,
+                        ema_lag=False
+                    )
 
             fb_result = self.fb.step(
                 quote, seq, ctx
@@ -268,6 +284,7 @@ class SignalEngine:
             valid = (
                 prior_valid
                 and previous_snapshot.core_pullback
+                and intrabar_depth_ok
                 and previous_snapshot.ema_near
             )
 

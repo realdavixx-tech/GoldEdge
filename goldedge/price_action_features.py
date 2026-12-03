@@ -20,6 +20,8 @@ class Pivot:
     occurrence_seq: int
     confirmed_ms: int
     confirmed_seq: int
+    # Bar-end occurrence is a proxy; keep the earliest possible clock.
+    occurrence_bar_start_seq: int | None = None
 
 
 @dataclass(frozen=True)
@@ -145,7 +147,8 @@ class PriceActionFeatures:
                 "high", center.high,
                 center.end_ms, center.end_seq,
                 confirmation.end_ms,
-                confirmation.end_seq
+                confirmation.end_seq,
+                center.start_seq
             ))
 
         if low:
@@ -153,7 +156,8 @@ class PriceActionFeatures:
                 "low", center.low,
                 center.end_ms, center.end_seq,
                 confirmation.end_ms,
-                confirmation.end_seq
+                confirmation.end_seq,
+                center.start_seq
             ))
 
         return tuple(result)

@@ -42,13 +42,15 @@ def bars_for_window(day, start, end, frame_minutes, stamps, mid, closures=()):
     step = frame_minutes*60000
     count = (end-start)//step
     result = []
+    # One vectorized boundary search per timeframe, preserving half-open order.
+    edges=np.searchsorted(stamps,start+np.arange(count+1,dtype=np.int64)*step)
     for i in range(count):
         a,b = start+i*step,start+(i+1)*step
         closed = any(x<=a and b<=y for x,y in closures)
         if closed:
             continue
         overlap = any(x<b and y>a for x,y in closures)
-        lo,hi = np.searchsorted(stamps,(a,b))
+        lo,hi = edges[i:i+2]
         t,p = stamps[lo:hi],mid[lo:hi]
         row = dict(day=str(day),open_ms=a,close_ms=b,session_bar=i+1,
                    session_last=False,O=None,H=None,L=None,C=None,ticks=int(len(t)),
@@ -107,7 +109,7 @@ class Archive:
             path=self.source/str(day.year)/str(day)/"ticks.parquet"
             blob=path.read_bytes()
             frame=decode_day(day,row,blob)
-            self.source_hash.update(str(day).encode()+b"\0"+sha256(blob).digest())
+            self.source_hash.update(str(day).encode()+b"\0"+bytes.fromhex(row["files"]["ticks.parquet"]))
             t,b,a=frame["ts"].to_numpy(),frame["bid"].to_numpy(),frame["ask"].to_numpy()
             valid=(t>=start)&(t<end)&(a>b)
             return t[valid],(b[valid]+a[valid])/2
@@ -130,12 +132,16 @@ class Archive:
         return (np.concatenate(times),np.concatenate(prices)) if times else EMPTY
 
 
-def build(local,symbol,timeframes):
+def build(local,symbol,timeframes,year=None):
     """Build all required intraday grids in one chronological pass per symbol."""
     archive=Archive(local,symbol)
     zone,hour,minute,length=WINDOWS[symbol]
     grids={tf:[] for tf in timeframes}
+    if year is not None and year not in range(2015,2022):
+        raise ValueError("Archive chunk outside discovery")
     for day in DAYS:
+        if year is not None and day.year!=year:
+            continue
         if day.weekday()>=5 or symbol=="US100" and index_session(day)!="full":
             continue
         start=clock_ms(day,zone,hour,minute)

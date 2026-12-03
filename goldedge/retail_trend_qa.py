@@ -83,6 +83,8 @@ def gap_counts(coverage):
 
 
 def run(archive_root, output):
+    if (output / "registry.sqlite3").exists():
+        raise ValueError("Historical output registry: preserve this run; do not rerun")
     source = archive_root / "data-cont-002" / "results" / SOURCE_ID
     manifest_path = source / "manifest.json"
     coverage_path = archive_root / "data-qa-001" / "results" / COVERAGE_ID / "report.json"
@@ -98,9 +100,9 @@ def run(archive_root, output):
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     fingerprint = {"plan_sha256": digest(PLAN), "code_sha256": ledger.code_hash(),
                    "manifest_sha256": MANIFEST_SHA, "coverage_sha256": COVERAGE_SHA}
-    registry = output / "registry.sqlite3"
+    registry = ledger.DB
     ledger.register(plan, registry)
-    attempt = ledger.start(plan["id"], fingerprint, registry)
+    attempt = ledger.start(plan["id"], fingerprint, registry, once=True)
     started = time.monotonic()
     annual = {year: Counter() for year in range(2015, 2022)}
     by_day = output / "days.csv"

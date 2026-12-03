@@ -28,4 +28,6 @@ jobs:
       - name: Verify Polars runtime
         run: python -c "import polars; print(polars.__version__)"
       - name: Run unit tests
+        env:
+          GOLDEDGE_REGISTRY_DB: ${{ runner.temp }}/goldedge-test-registry.sqlite3
         run: python -m unittest discover -s tests -v

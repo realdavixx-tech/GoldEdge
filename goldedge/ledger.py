@@ -11,7 +11,9 @@ import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = Path(os.environ.get("GOLDEDGE_REGISTRY_DB") or ROOT / "experiments" / "registry.sqlite3")
+DEFAULT_DB = ROOT / "local" / "registry.sqlite3"
+HISTORICAL_DB = ROOT / "experiments" / "registry.sqlite3"
+DB = Path(os.environ.get("GOLDEDGE_REGISTRY_DB") or DEFAULT_DB).resolve()
 
 
 def now():
@@ -28,6 +30,11 @@ def code_hash():
 
 
 def connection(db):
+    db = Path(db).resolve()
+    if db == HISTORICAL_DB.resolve():
+        raise ValueError("The tracked registry is historical; use the central registry")
+    if db == DEFAULT_DB.resolve() and not db.is_file():
+        raise FileNotFoundError("Central registry missing; reconcile or restore it before research")
     con = sqlite3.connect(db, timeout=15)
     con.execute("PRAGMA foreign_keys=ON")
     con.executescript("""
@@ -57,10 +64,14 @@ def register(plan, db=DB):
             raise ValueError("plan ID already reserved for different content; assign a new ID")
 
 
-def start(plan_id, metadata, db=DB):
+def start(plan_id, metadata, db=DB, *, once=False):
     attempt = str(uuid4())
     details = {**metadata, "python": sys.version, "platform": platform.platform(), "code_sha256": code_hash()}
     with closing(connection(db)) as con, con:
+        if once:
+            con.execute("BEGIN IMMEDIATE")
+            if con.execute("SELECT 1 FROM attempts WHERE plan=? LIMIT 1", (plan_id,)).fetchone():
+                raise ValueError("Frozen experiment already attempted; do not rerun")
         con.execute("INSERT INTO attempts VALUES (?, ?, ?, ?)",
                     (attempt, plan_id, now(), json.dumps(details, sort_keys=True)))
     return attempt

@@ -98,6 +98,8 @@ def inspect_days(load_hour):
 
 
 def run(archive_root, output):
+    if (output / "registry.sqlite3").exists():
+        raise ValueError("Historical output registry: preserve this run; do not rerun")
     inventory = (archive_root / "qa" / "desktop-qualification-20261202T211757Z"
                  / "us100-inventory.json")
     require(digest(inventory) == INVENTORY_SHA, "Original archive inventory changed")
@@ -122,12 +124,12 @@ def run(archive_root, output):
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     fingerprint = {"plan_sha256": digest(PLAN), "code_sha256": ledger.code_hash(),
                    "inventory_sha256": INVENTORY_SHA}
-    registry = output / "registry.sqlite3"
+    registry = ledger.DB
     # An exclusive attempt claim prevents concurrent reports in the same directory.
     with (output / "attempt.lock").open("x", encoding="utf-8") as lock:
         lock.write(str(os.getpid()))
     ledger.register(plan, registry)
-    attempt = ledger.start(plan["id"], fingerprint, registry)
+    attempt = ledger.start(plan["id"], fingerprint, registry, once=True)
     started = time.monotonic()
     annual = {year: Counter() for year in range(2015, 2022)}
     for row in inspect_days(load_hour):

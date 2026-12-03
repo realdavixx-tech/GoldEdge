@@ -7,12 +7,12 @@
 - The original remote baseline is preserved at commit `fe06136092943d50398c48cf6e96aac956e2acc4` and the recovery branch `archive/pre-v2-reset-2026-12-03`.
 - All GoldEdge-related C: root directories have been consolidated under `C:\GoldEdge`; 15 registered worktrees have been reduced to one. Local main was fast-forwarded to the remote baseline; 23 merged local branches were removed.
 - The central private registry `local/registry.sqlite3` contains 31 plans, 71 attempts and 71 results, after comparing 12 distinct database snapshots. Ten result conflicts were resolved in favor of complete acquisition evidence: eight parsed-equivalent JSON records and two with extra missing-interval details. Original databases and recovery artifacts were retained. Operator-reported SHA-256 at merge: `4af60feb9801cf4afecf4edbe62af63f143d6ac8af0be35b6c3b3f5c931135f3`.
-- Existing code supports `GOLDEDGE_REGISTRY_DB`, but legacy runners with explicitly selected registries and safe test isolation still require review.
+- The reset branch changes the ledger default and five explicit per-output registry writers to the central registry, guards the historical tracked snapshot, and isolates smoke/audit and CI/setup tests. These changes require regression and routing verification before merge.
 - Local OHLC worktree changes and other unpublished files were backed up before removal. Their evidence has not yet been integrated into the canonical GitHub reports. The reported exploratory screen had 25 completed configurations, five coverage-blocked and an empty shortlist; exact report provenance remains to be verified.
 
 ## Reset engineering checkpoint
 
-Operator-reported isolated Windows regression on reset commit `17d5fba`: 317 tests in 18.744 seconds, OK, exit 0; returned to main and verified central registry unchanged. This validates only that revision. The subsequent retirement of standalone performance prototypes and their dedicated benchmark tests requires a new regression run; shared execution and frozen historical evidence are retained.
+Operator-reported isolated Windows regression on reset commit `17d5fba`: 317 tests in 18.744 seconds, OK, exit 0; returned to main and verified central registry unchanged. This validates only that revision. Operator-reported isolated Windows regression on commit `57fc217`: 304 tests in 16.919 seconds, OK, exit 0; returned to main and verified central registry unchanged. Both tests precede the central routing changes; those changes remain unverified.
 
 ## Research boundaries
 

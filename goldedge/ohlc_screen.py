@@ -58,6 +58,8 @@ def csv_write(path,rows):
 
 
 def run(local,output,workers=16,archive_workers=8,polars_threads=2):
+    if (output / "registry.sqlite3").exists():
+        raise ValueError("Historical output registry: preserve this run; do not rerun")
     output.mkdir(parents=True,exist_ok=True)
     with RunLock(output/"run.lock"):
         run_locked(local,output,workers,archive_workers,polars_threads)
@@ -67,21 +69,21 @@ def run_locked(local,output,workers=16,archive_workers=8,polars_threads=2):
     started=time.monotonic()
     trials=load_trials()
     binding={"manifest_sha256":digest(MANIFEST),"code_sha256":ledger.code_hash(),
-             "local":str(local),"plan":PLAN}
+             "local":str(local),"output":str(output.resolve()),"plan":PLAN}
     identity=output/"binding.json"
     if identity.exists():
         if json.loads(identity.read_text(encoding="utf-8"))!=binding:
             raise ValueError("Frozen run identity differs. Do not mix attempts.")
     else:
         write_json_atomic(identity,binding)
-    db=output/"registry.sqlite3"
+    db=ledger.DB
     ledger.register(PLAN,db)
-    histories=[h for h in ledger.history(db) if h["attempt"]]
+    histories=[h for h in ledger.history(db) if h["attempt"] and h["plan"]==PLAN["id"]]
     if len(histories)>1:
         raise ValueError("Unexpected multiple batch attempts")
     if histories:
         h=histories[0]
-        if h["metadata"].get("manifest_sha256")!=binding["manifest_sha256"] or h["metadata"]["code_sha256"]!=binding["code_sha256"]:
+        if not all(h["metadata"].get(key)==value for key,value in binding.items()):
             raise ValueError("Registry identity mismatch")
         if h["status"]!="unfinished":
             if h["status"]=="completed" and digest(output/"report.json")==h["evidence"]["report_sha256"]:
@@ -90,7 +92,7 @@ def run_locked(local,output,workers=16,archive_workers=8,polars_threads=2):
             raise ValueError("Batch attempt is closed or report differs")
         attempt=h["attempt"]
     else:
-        attempt=ledger.start(PLAN["id"],binding,db)
+        attempt=ledger.start(PLAN["id"],binding,db,once=True)
 
     # Freeze all usable bar inputs before examining candidate returns.
     archive_started=time.monotonic()

@@ -23,7 +23,7 @@ Use the existing Windows checkout at `C:\GoldEdge` and the existing Python 3.13 
 
 ## Registry and safe checks
 
-The live registry for this installation is `C:\GoldEdge\local\registry.sqlite3`. The tracked `experiments/registry.sqlite3` is a historical snapshot, not an operational database. The live registry is private and ignored by Git. Some legacy runners explicitly choose separate databases; do not run them until routing has been reconciled.
+The live registry for this installation is `C:\GoldEdge\local\registry.sqlite3`. The tracked `experiments/registry.sqlite3` is a historical snapshot, not an operational database. The live registry is private and ignored by Git. The default ledger and retained OHLC/retail entry points now route to the central registry; the tracked snapshot cannot be opened through the ledger. The existing central database must be restored or reconciled before research. Historical completed output directories and one-off plans are not to be rerun.
 
 Inspect the working copy from ordinary PowerShell:
 
@@ -34,7 +34,7 @@ git --no-pager worktree list
 .\.venv\Scripts\python.exe -B --version
 ~~~
 
-For an authorized live research operation only, configure its session with `$env:GOLDEDGE_REGISTRY_DB = 'C:\GoldEdge\local\registry.sqlite3'`. Do not set it globally. Synthetic tests and smoke commands require an explicitly isolated disposable database. Do not run `setup.cmd` against the live registry; its historical smoke workflow is pending review. Use existing dependency pins in `requirements-historical-acquisition.txt` when needed.
+For authorized research, the default is the central registry. Override `GOLDEDGE_REGISTRY_DB` only for an explicitly isolated test or approved exceptional workflow; never set it globally. `setup.cmd` and CI route regression tests to isolated databases; CLI smoke and synthetic audit use disposable registries. Direct unittest invocations must likewise set an isolated test registry. Use existing dependency pins in `requirements-historical-acquisition.txt` when needed.
 
 ## Research discipline
 

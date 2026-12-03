@@ -56,10 +56,10 @@ def run(study, archive, qualification, output):
     plan_path = ledger.ROOT / "experiments" / f"{slug}.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     output.mkdir(parents=True, exist_ok=False)
-    registry = output / "registry.sqlite3"
+    registry = ledger.DB
     fingerprint = {"plan_sha256": digest(plan_path), "code_sha256": ledger.code_hash()}
     ledger.register(plan, registry)
-    attempt = ledger.start(plan["id"], fingerprint, registry)
+    attempt = ledger.start(plan["id"], fingerprint, registry, once=True)
     started = time.monotonic()
     try:
         detail, days, trades, paths = analyze(archive, qualification)

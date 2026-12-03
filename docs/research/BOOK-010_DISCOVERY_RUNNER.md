@@ -12,6 +12,12 @@ Build the restricted EURUSD input and replay/reporting infrastructure for the pr
 - Long and reversed-direction comparison market fills use the strategy's realized entry/exit event interval and identical quantity, commissions and adverse market-fill slippage. These are descriptive ex-post exposure-matched controls, not independent deployable strategies or fully risk-matched placebo simulations. Market exit costs differ from resting target execution; do not infer statistical superiority from these controls alone.
 - `tests/test_price_action_discovery.py`: 15 synthetic test methods, including in-memory Parquet, costs/mark accounting, incomplete-day handling and fail-closed release. Expected total 500 tests (CI not yet verified).
 
+## Operator-reported synthetic throughput
+
+Benchmark revision `0ce57b4fca85ecfe979e2b0eff5a48fe246d07f0`: 16 synthetic days, 16,000 fabricated quotes per day, 14 variants. 1/4/8/16 workers took 19.958/5.420/2.880/2.196 seconds, with identical report fingerprint `aa60bbc39003f638bb29b844c4dc4b6b91c2c6819ddb75cf557fe4f9d7d03369`. Peak tested speedup 9.086x. Linear extrapolation to 29.45M raw ticks at 16 workers is 0.0702 hours (4.21 minutes), not a measured market-data runtime. Fabricated chart and trade complexity, process scheduling, decoding and durable writes can affect throughput.
+
+The internal batch now defaults to 16 workers, bounded batches of at most 32 day tasks, ordered results and parent-only evidence writes. Added synthetic parity coverage of the actual worker/loader path. Two earlier CI attempts failed three accounting assertions; first a warmup gap mismatch, then absent expected fixture trades after a timing adjustment. The latest correction reuses the already qualified 120s fixture for accounting and separately tests the compressed 60s trading fixture. Do not claim the correction passed until latest CI verifies it. The historical matrix and source data are unchanged.
+
 ## Outstanding release gates
 
 1. Review and verify new CI. Independently qualify implementation and source fidelity; keep Gate 0 immutable.

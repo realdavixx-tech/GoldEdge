@@ -10,6 +10,10 @@
 - Existing code supports `GOLDEDGE_REGISTRY_DB`, but legacy runners with explicitly selected registries and safe test isolation still require review.
 - Local OHLC worktree changes and other unpublished files were backed up before removal. Their evidence has not yet been integrated into the canonical GitHub reports. The reported exploratory screen had 25 completed configurations, five coverage-blocked and an empty shortlist; exact report provenance remains to be verified.
 
+## Reset engineering checkpoint
+
+Operator-reported isolated Windows regression on reset commit `17d5fba`: 317 tests in 18.744 seconds, OK, exit 0; returned to main and verified central registry unchanged. This validates only that revision. The subsequent retirement of standalone performance prototypes and their dedicated benchmark tests requires a new regression run; shared execution and frozen historical evidence are retained.
+
 ## Research boundaries
 
 HYP-002 and HYP-004 remain rejected and closed. The retail quote-recovery study had zero viable candidates, and the US100 closing-demand and daily gold EMA explorations failed their priority thresholds. See [retail results](docs/research/RETAIL_EXPLORATORY_RESULTS.md), [data qualification](docs/research/DISCOVERY_DATA_QUALIFICATION.md) and [acquisition runbook](docs/HISTORICAL_ACQUISITION.md). FX and US100 coverage/cost qualification limitations remain; no inference of FTMO readiness. All acquisition/provenance details must be reviewed before resumption.

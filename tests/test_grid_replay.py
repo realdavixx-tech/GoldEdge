@@ -5,7 +5,6 @@ from goldedge.grid_replay import units,grid_price,grid_widen,GridScenarioRun
 from goldedge.fast_replay import rounded_price,widened_prices
 from goldedge.benchmark_replay import fixture,replay_fixture
 from goldedge.hyp002_runner import ScenarioRun
-from goldedge.benchmark_grid import run
 
 
 class GridReplayTests(unittest.TestCase):
@@ -46,5 +45,3 @@ class GridReplayTests(unittest.TestCase):
             self.assertEqual(replay_fixture(data,GridScenarioRun),
                              replay_fixture(data,ScenarioRun))
 
-    def test_gzip_benchmark(self):
-        self.assertEqual(run(1,20,"diverse",1)["status"],"synthetic_exact_match")

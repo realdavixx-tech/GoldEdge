@@ -35,6 +35,9 @@ def weekdays():
 
 def checked_path(root, relative):
     root = Path(root).resolve(strict=True)
+    relative = Path(relative)
+    check(not relative.is_absolute() and not relative.anchor
+          and ".." not in relative.parts, "Nonrelative discovery path")
     path = root / relative
     check(path.resolve(strict=True) == path,
           "Redirected or noncanonical discovery path")

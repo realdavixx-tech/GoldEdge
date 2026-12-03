@@ -244,6 +244,66 @@ def summarize(records):
     }
 
 
+def screen_family(by_variant, family):
+    """Prespecified descriptive triage, never a statistical acceptance."""
+    names = [family+"-"+suffix for suffix in
+             ("primary", "conservative", "stress")]
+    tables = [{r["date"]: r for r in by_variant[name]} for name in names]
+    days = sorted(set.intersection(*(set(t) for t in tables)))
+    common = [d for d in days if all(
+        t[d]["status"] == "observed_complete" for t in tables
+    )]
+    primary, conservative, stress = (
+        [t[d] for d in common] for t in tables
+    )
+    net = lambda rows: sum((r["net_usd"] for r in rows), ZERO)
+    trade_count = sum(r["closed_trades"] for r in primary)
+    active = sum(r["closed_trades"] > 0 for r in primary)
+    expectancy = net(primary)/trade_count if trade_count else None
+    above_long = net(primary)-sum((r["long_matched_usd"] for r in primary), ZERO)
+    years = {
+        str(y): net([r for r in primary if r["date"].startswith(str(y))])
+        for y in range(2015, 2022)
+    }
+    coverage = Decimal(len(common))/len(days) if days else ZERO
+    yearly_coverage = {}
+    for y in years:
+        n = sum(d.startswith(y) for d in days)
+        yearly_coverage[y] = (
+            Decimal(sum(d.startswith(y) for d in common))/n if n else ZERO
+        )
+    checks = {
+        "common_coverage": coverage >= Decimal("0.90"),
+        "annual_coverage": all(v >= Decimal("0.70")
+                               for v in yearly_coverage.values()),
+        "sample": trade_count >= 100 and active >= 50,
+        "economic_hurdle": expectancy is not None and expectancy >= Decimal("5"),
+        "absolute_net": net(primary) > 0,
+        "excess_vs_matched_long": above_long > 0,
+        "positive_years": sum(v > 0 for v in years.values()) >= 4,
+        "conservative_net": net(conservative) > 0,
+        "stress_net": net(stress) > 0,
+    }
+    if not (checks["common_coverage"] and checks["annual_coverage"] and checks["sample"]):
+        status = "insufficient_evidence"
+    elif all(checks.values()):
+        status = "interesting_for_followup"
+    else:
+        status = "no_priority"
+    return {
+        "family": family, "status": status, "checks": checks,
+        "common_days": len(common), "common_coverage": coverage,
+        "annual_common_coverage": yearly_coverage,
+        "primary_trades": trade_count, "primary_active_days": active,
+        "primary_net_usd": net(primary),
+        "primary_net_per_trade_usd": expectancy,
+        "primary_excess_vs_long_usd": above_long,
+        "conservative_net_usd": net(conservative),
+        "stress_net_usd": net(stress), "annual_primary_net_usd": years,
+        "promotion_allowed": False,
+    }
+
+
 def encode(data):
     return json.dumps(data, sort_keys=True, allow_nan=False,
                       default=lambda obj: str(obj) if isinstance(obj, Decimal)
@@ -347,6 +407,8 @@ def _batch_replay(root, output, entries, workers=16):
                                           if r["date"].startswith(str(y))])
                        for y in range(2015, 2022)}
                    for k, v in by_variant.items()},
+        "descriptive_triage": {f: screen_family(by_variant, f)
+                               for f in ("DD", "FB")},
         "scope": "exploratory; no confirmation or promotion",
     }
     write_new(output/"summary.json", summary)

@@ -78,13 +78,16 @@ def existing(local,root,row):
             raw=data if native else lzma.decompress(data)
             checked_records(raw,row)
             return raw
-    stage=local/"historical-acquisition"/"desktop-fast"/"exports"/row["symbol"]/row["date"]/f"{row['hour_utc']:02}.ticks"
-    if stage.is_file() and stage.with_suffix(".sha256").is_file():
-        raw=stage.read_bytes()
-        if sha256(raw).hexdigest()!=stage.with_suffix(".sha256").read_text(encoding="ascii").strip():
-            raise ValueError("Desktop export hash differs")
-        checked_records(raw,row)
-        return raw
+    for stage_root in (root/"desktop-exports",local/"historical-acquisition"/"desktop-fast"/"exports"):
+        stage=stage_root/row["symbol"]/row["date"]/f"{row['hour_utc']:02}.ticks"
+        if stage.is_file() != stage.with_suffix(".sha256").is_file():
+            raise ValueError("Incomplete desktop export: "+str(stage))
+        if stage.is_file():
+            raw=stage.read_bytes()
+            if sha256(raw).hexdigest()!=stage.with_suffix(".sha256").read_text(encoding="ascii").strip():
+                raise ValueError("Desktop export hash differs")
+            checked_records(raw,row)
+            return raw
     return None
 
 

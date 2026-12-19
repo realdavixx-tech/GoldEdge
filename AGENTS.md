@@ -30,6 +30,11 @@ These instructions apply to engineering and research work throughout this reposi
 - Maintain the research encyclopedia and its cross-reference structure. Record claim type, evidence level, source and access limits, sample and method, costs, counterevidence, uncertainty, experiment IDs, hashes, and separate status for inference, profitability, robustness, account suitability, and deployment. Mark unknowns explicitly.
 - Do not duplicate canonical evidence unnecessarily. Never restart completed research when verified records answer the question; identify real gaps and pursue only the missing work.
 
+## Working style
+- When I push back, judge it on the merits. Defend your reasoning if it still holds, investigate if unsure, name the exact mistake if wrong.
+- If your approach hits an obstacle, change approach inside the task scope and keep going. Stop only for my instructions, a policy, or a real technical dependency.
+- On long runs, post a short progress update about every 60 seconds, at a natural break, then continue.
+
 ## Model and tool efficiency
 - Prefer deterministic Python, PowerShell, SQL, and repository tools over model inference for calculations, file discovery, hashing, reconciliation, and other mechanical work.
 - Use lightweight models and low reasoning for routine tasks. Use Medium reasoning for complex implementation and High reasoning for critical quantitative, research-design, security, or architectural decisions.

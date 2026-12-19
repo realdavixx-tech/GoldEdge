@@ -1,6 +1,10 @@
 # GoldEdge Research Index
 Last review 2026-12-03. Start at [MASTER_KNOWLEDGE.md](MASTER_KNOWLEDGE.md). Detailed reports are canonical; local private paths are relative to repo, not uploaded. E-levels and entry fields: [policy](docs/KNOWLEDGE_POLICY.md).
 
+## Active strategy handoff — 2026-12-03
+
+[Five original M5 XAUUSD / US100 FTMO baselines](docs/research/FTMO_M5_BASELINES.md) — GE-M5-01 through GE-M5-05, original B0 rules, comparator C1 designs and book-inspired V1 variants for 03/04. Design only; exact private registry equivalence pending. Preserve earlier separately named retail strategies, no new historical authorization. [BOOK-010 completed negative fixed-bracket outcome](docs/research/BOOK-010_BRACKET_OUTCOME.md) — 21/21 negative configurations, seven no_priority families, exact source signal audit and private summary fingerprint; not a rejection of all book-derived ideas or of the five new designs.
+
 ## Discovery transition · Study 012
 
 [OHLC Screen 30](docs/research/OHLC_SCREEN_30.md) preserves the frozen 30-trial budget and rules. [Completed exploratory outcome](docs/research/OHLC_SCREEN_30.md#completed-exploratory-screen--2026-12-03): 25 completed, five coverage-blocked, zero shortlisted; operator-reported hash verification; modeled OHLC only. Closed to rerun for selection. Attempt `a08b4d0b-3af5-47a0-96c5-6ad0f7070607`; exact provenance fingerprints are recorded in the linked outcome. [Separate archived batch](docs/research/OHLC_SCREEN_30_ARCHIVED_BATCH.md): attempt `b4ddae96-9e26-4733-98eb-572de8d75982`, 28 completed, two blocked, zero advancement; recovered leaderboard and report hashes locally recomputed and matched, registry file unchanged, historical adapter commit available; no fresh replay or individual registry-row verification claimed. Different adapters; not independent replication.

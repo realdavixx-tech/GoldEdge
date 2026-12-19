@@ -1,6 +1,6 @@
 # GoldEdge status — 2026-12-03
 
-**Current milestone: Stage 1 — BOOK-010 EURUSD qualification and replay preparation.** Stage 0 closure is recorded by approved integration of this checkpoint. No strategy is validated or approved. Historical outcomes, new acquisition, autonomous controllers and live orders remain blocked. See [BOOK-010 Gate 1 evidence](docs/research/BOOK-010_GATE1.md) for merged Gate 0, current dataset fingerprints and operator-reported diagnostics.
+**Current milestone: five M5 XAUUSD / US100 baseline handoff, design only.** Stage 0 is closed. Earlier BOOK-010 EURUSD fixed-bracket screen completed: 5,834 reference trades across independent arms, all 21 configurations negative, all seven families no_priority. See [completed outcome](docs/research/BOOK-010_BRACKET_OUTCOME.md) and [new five-baseline handoff](docs/research/FTMO_M5_BASELINES.md). Exact five new baselines and both book variants remain untested per operator handoff; related prior evidence and private-registry equivalence remain to be reconciled. No strategy validated or approved. Historical runs, new acquisition, sealed access, autonomous controllers and orders remain blocked pending separate authorization. Earlier reset counts/hashes below are historical checkpoints, not current registry totals.
 
 ## Operator-reported and verified through local script output
 
